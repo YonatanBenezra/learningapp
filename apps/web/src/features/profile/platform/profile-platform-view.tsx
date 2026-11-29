@@ -229,6 +229,7 @@ export function ProfilePlatformView() {
                   xp={data.xp}
                   xpMax={data.xpToNext}
                   rankName={data.rank}
+                  points={data.points}
                   grade={data.grade}
                 />
                 <XpActivityCard brand={brand.name} weeks={activityWeeks} />

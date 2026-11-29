@@ -16,9 +16,10 @@ import {
   buildXpDays,
   computePracticeRating,
   mergeMetaSkills,
-  qualifiedDaysFromPasses,
+  totalXpFrom,
 } from './profile-workspace';
-import { calendarDateKey } from '../progress/calendar';
+import { calendarDateKey, resolveTimeZone } from '../progress/calendar';
+import { badgesFromPasses } from '../progress/badges';
 import { computeStreak } from '../progress/streak';
 import { toSkillScoreView } from '../skills/skill-decay';
 import {
@@ -33,6 +34,10 @@ import {
 } from './profile-slug';
 import { toPublicVerifiedResult } from '../assessments/public-verified-result';
 import { toolPointsByUser } from '../practice/tools/tools.service';
+import {
+  publishedExercises,
+  publishedExerciseSlugs,
+} from '../catalogue/exercises/published-slugs';
 
 @Injectable()
 export class ProfilesService {
@@ -130,8 +135,12 @@ export class ProfilesService {
     const now = new Date();
     const recentCutoff = new Date(now.getTime() - RECENT_PASS_WINDOW_MS);
     let recentPasses = 0;
+    const live = await publishedExerciseSlugs(this.prisma);
     for (const row of passRows) {
       const exercise = row.run.submission.attempt.exercise;
+      if (!live.has(exercise.slug)) {
+        continue;
+      }
       if (!solved.has(exercise.slug)) {
         solved.set(exercise.slug, {
           slug: exercise.slug,
@@ -159,7 +168,8 @@ export class ProfilesService {
       displayName: publicDisplayName(user.displayName),
       solves: solved.size,
       attempts: attemptCount,
-      rating: contestRating ?? practiceRating,
+      // The practice rating, as on the leaderboard; contests have their own.
+      rating: practiceRating,
       contestRating,
       practiceRating,
       streak: {
@@ -176,7 +186,8 @@ export class ProfilesService {
     };
   }
 
-  async getWorkspace(userId: string) {
+  async getWorkspace(userId: string, timezone?: string) {
+    const tz = resolveTimeZone(timezone);
     const user = await this.prisma.user.findFirst({
       where: { id: userId, deletedAt: null },
     });
@@ -220,24 +231,40 @@ export class ProfilesService {
         this.prisma.attempt.count({ where: { userId } }),
       ]);
 
-    const solvedSlugs = new Set<string>();
-    for (const row of passWithExercise) {
-      solvedSlugs.add(row.run.submission.attempt.exercise.slug);
-    }
+    // Solves and rating as the leaderboard counts them: passes on any
+    // version of a live exercise. Streak and XP count every pass.
+    const catalogue = await publishedExercises(this.prisma);
+    const live = new Set(catalogue.keys());
     const passRows = passWithExercise;
+    const livePasses = passRows.filter((row) =>
+      live.has(row.run.submission.attempt.exercise.slug),
+    );
+    const solvedSlugs = new Set(
+      livePasses.map((row) => row.run.submission.attempt.exercise.slug),
+    );
 
     const now = new Date();
     const { rating } = computePracticeRating(
       solvedSlugs.size,
-      passRows,
+      livePasses,
       now,
       await this.hintPoints(userId, solvedSlugs),
     );
-    const contestRating = await this.bestContestRating(userId);
-    const effectiveRating = contestRating ?? rating;
 
-    const qualifiedDays = qualifiedDaysFromPasses(passRows);
-    const streak = computeStreak(qualifiedDays, calendarDateKey(now, 'UTC'));
+    // Day streak and badges on the learner's calendar, as on the dashboard.
+    const qualifiedDays = passRows.map((row) =>
+      calendarDateKey(row.createdAt, tz),
+    );
+    const streak = computeStreak(qualifiedDays, calendarDateKey(now, tz));
+    const badges = badgesFromPasses({
+      passes: passRows.map((row) => ({
+        slug: row.run.submission.attempt.exercise.slug,
+        at: row.createdAt,
+      })),
+      published: catalogue,
+      timeZone: tz,
+      now,
+    });
 
     const meta = parseProfileMeta(user.profileMeta);
     const skillNames = skills.map((row) => toSkillScoreView(row, now).name);
@@ -257,10 +284,11 @@ export class ProfilesService {
       meta: mergedMeta,
       solves: solvedSlugs.size,
       attempts: attemptCount,
-      rating: effectiveRating,
+      rating,
+      totalXp: totalXpFrom(attemptCount, passRows.length),
       streakCurrent: streak.current,
-      streakLongest: streak.longest,
       xpDays,
+      badges,
       tier: account.tier,
     });
   }

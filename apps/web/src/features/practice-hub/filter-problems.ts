@@ -10,6 +10,8 @@ export function filterPracticeProblems(
     list = list.filter((p) => p.simulator === "rag");
   } else if (tab === "guardrails") {
     list = list.filter((p) => p.simulator === "guardrails");
+  } else if (tab === "agent") {
+    list = list.filter((p) => p.simulator === "agent");
   } else if (tab === "solved") {
     list = list.filter((p) => p.cleared);
   } else if (tab === "todo") {
@@ -34,6 +36,7 @@ export function practiceTabCounts(items: PracticeProblemCard[]): Record<Practice
     all: items.length,
     rag: 0,
     guardrails: 0,
+    agent: 0,
     solved: 0,
     todo: 0,
   };
@@ -43,6 +46,9 @@ export function practiceTabCounts(items: PracticeProblemCard[]): Record<Practice
     }
     if (p.simulator === "guardrails") {
       counts.guardrails += 1;
+    }
+    if (p.simulator === "agent") {
+      counts.agent += 1;
     }
     if (p.cleared) {
       counts.solved += 1;

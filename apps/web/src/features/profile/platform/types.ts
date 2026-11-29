@@ -34,6 +34,8 @@ export type ProfileWorkspace = {
   xpToNext: number;
   totalXp: number;
   rank: string;
+  /** Ranking points, as on the leaderboard; the rank title comes from them. */
+  points?: number;
   grade: 1 | 2 | 3;
   summary: string;
   xpHistory: XpDay[];

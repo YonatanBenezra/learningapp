@@ -29,7 +29,7 @@ import { progressApi } from "@/features/progress/progress-api";
 import {
   attemptingCount,
   difficultyBreakdown,
-  passedSlugs,
+  solvedSlugSet,
 } from "@/features/progress/progress-stats";
 import { profileWorkspaceApi } from "@/features/profile/platform/profile-workspace-api";
 import type { ProfileWorkspace } from "@/features/profile/platform/types";
@@ -126,7 +126,7 @@ export function DashboardFigmaView() {
   const ready = Boolean(user && progress && problems.length > 0);
 
   const solvedSet = useMemo(
-    () => (progress ? passedSlugs(progress.items) : new Set<string>()),
+    () => (progress ? solvedSlugSet(progress) : new Set<string>()),
     [progress],
   );
 
@@ -423,6 +423,7 @@ export function DashboardFigmaView() {
               : null
           }
           drillExerciseBrief={drillExercise?.briefMd ?? null}
+          badges={progress?.badges ?? []}
         />
       </div>
     </div>

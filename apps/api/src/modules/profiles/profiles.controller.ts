@@ -1,9 +1,10 @@
-import { Body, Controller, Get, Param, Patch } from '@nestjs/common';
+import { Body, Controller, Get, Param, Patch, Query } from '@nestjs/common';
 import { CurrentUser } from '../../common/decorators/current-user.decorator';
 import { Public } from '../../common/decorators/public.decorator';
 import type { AuthenticatedUser } from '../../common/types/authenticated-user';
 import { UpdateProfileDto } from './dto/update-profile.dto';
 import { UpdateProfileMetaDto } from './dto/update-profile-meta.dto';
+import { ProgressQuery } from '../progress/dto/progress.query';
 import { ProfilesService } from './profiles.service';
 
 @Controller()
@@ -17,8 +18,13 @@ export class ProfilesController {
   }
 
   @Get('me/profile/workspace')
-  workspace(@CurrentUser() user: AuthenticatedUser) {
-    return this.profiles.getWorkspace(user.id);
+  workspace(
+    @CurrentUser() user: AuthenticatedUser,
+    @Query() query: ProgressQuery,
+  ) {
+    // The time zone puts the day streak and badges on the same days as the
+    // dashboard.
+    return this.profiles.getWorkspace(user.id, query.timezone);
   }
 
   @Patch('me/profile')

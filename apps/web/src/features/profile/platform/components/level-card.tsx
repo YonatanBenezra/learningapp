@@ -8,6 +8,8 @@ export type LevelCardProps = {
   xp: number;
   xpMax: number;
   rankName: string;
+  /** Ranking points the rank comes from (the leaderboard's points). */
+  points?: number;
   /** Filled diamond count 0–3 */
   grade: number;
   emblemSrc?: string;
@@ -33,6 +35,7 @@ export function LevelCard({
   xp,
   xpMax,
   rankName,
+  points,
   grade,
   emblemSrc = "/emblem.svg",
   className,
@@ -122,7 +125,9 @@ export function LevelCard({
               style={{ background: "rgba(16,25,39,0.45)" }}
             >
               <p className="text-lg font-medium text-[#F4F4F4]">{rankName}</p>
-              <p className="mt-1.5 text-xs text-[#8799B5]">Rank</p>
+              <p className="mt-1.5 text-xs text-[#8799B5]">
+                {points === undefined ? "Rank" : `Rank · ${points.toLocaleString("en-US")} points`}
+              </p>
             </div>
             <div
               className="flex flex-1 flex-col items-start justify-center rounded-md px-4 py-5"

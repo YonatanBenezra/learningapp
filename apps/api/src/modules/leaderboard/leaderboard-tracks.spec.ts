@@ -19,13 +19,23 @@ describe('leaderboard tracks', () => {
     expect(strongestTracksFromCounts(counts)).toEqual(['rag', 'guard']);
   });
 
-  it('computes streak ending on latest pass day', () => {
+  it('counts the current day streak, ending today or yesterday', () => {
     const dates = [
       new Date('2026-10-10T12:00:00.000Z'),
       new Date('2026-10-11T08:00:00.000Z'),
       new Date('2026-10-12T20:00:00.000Z'),
     ];
-    expect(streakDaysFromPassDates(dates)).toBe(3);
-    expect(streakDaysFromPassDates([dates[0], dates[2]])).toBe(1);
+    const sameDay = new Date('2026-10-12T22:00:00.000Z');
+    const nextDay = new Date('2026-10-13T09:00:00.000Z');
+    expect(streakDaysFromPassDates(dates, sameDay)).toBe(3);
+    expect(streakDaysFromPassDates(dates, nextDay)).toBe(3);
+    expect(streakDaysFromPassDates([dates[0], dates[2]], sameDay)).toBe(1);
+  });
+
+  it('shows no streak once a day is missed', () => {
+    const dates = [new Date('2026-10-10T12:00:00.000Z')];
+    expect(
+      streakDaysFromPassDates(dates, new Date('2026-10-13T09:00:00.000Z')),
+    ).toBe(0);
   });
 });

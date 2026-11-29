@@ -14,7 +14,7 @@ import { ProblemTabs } from "@/features/practice-hub/components/problem-tabs";
 import { usePracticeProblems } from "@/features/practice-hub/use-practice-problems";
 import type { PracticeTab } from "@/features/practice-hub/types";
 
-const TAB_IDS: PracticeTab[] = ["all", "rag", "guardrails", "todo", "solved"];
+const TAB_IDS: PracticeTab[] = ["all", "rag", "guardrails", "agent", "todo", "solved"];
 
 function parseTab(raw: string | null): PracticeTab {
   if (raw && TAB_IDS.includes(raw as PracticeTab)) {
@@ -27,6 +27,7 @@ const SEARCH_PLACEHOLDER: Record<PracticeTab, string> = {
   all: "Search hands-on labs and challenges",
   rag: "Search RAG labs",
   guardrails: "Search guardrails labs",
+  agent: "Search agent labs",
   todo: "Search labs you have not cleared",
   solved: "Search labs you solved",
 };

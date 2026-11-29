@@ -1,4 +1,4 @@
-export type PracticeTab = "all" | "rag" | "guardrails" | "solved" | "todo";
+export type PracticeTab = "all" | "rag" | "guardrails" | "agent" | "solved" | "todo";
 
 export type PracticeBannerVariant = "navy-grid" | "lime-dark" | "blue-bright" | "purple-soft";
 
