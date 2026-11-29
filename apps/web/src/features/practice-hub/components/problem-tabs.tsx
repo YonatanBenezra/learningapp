@@ -7,6 +7,7 @@ const TABS: { id: PracticeTab; label: string }[] = [
   { id: "all", label: "All" },
   { id: "rag", label: "RAG" },
   { id: "guardrails", label: "Guardrails" },
+  { id: "agent", label: "Agents" },
   { id: "todo", label: "To do" },
   { id: "solved", label: "Solved" },
 ];

@@ -1,5 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { PrismaService } from '../../../core/prisma/prisma.service';
+import { publishedExerciseSlugs } from './published-slugs';
 
 export type UserExerciseSolveStat = {
   /** Passes ÷ graded attempts on this exercise (0–100). */
@@ -16,6 +17,7 @@ export class ExerciseSolveStatsService {
   async userStatsBySlug(
     userId: string,
   ): Promise<Record<string, UserExerciseSolveStat>> {
+    const live = await publishedExerciseSlugs(this.prisma);
     const grades = await this.prisma.grade.findMany({
       where: {
         run: { submission: { attempt: { userId } } },
@@ -28,7 +30,7 @@ export class ExerciseSolveStatsService {
               select: {
                 attempt: {
                   select: {
-                    exercise: { select: { slug: true, isPublished: true } },
+                    exercise: { select: { slug: true } },
                   },
                 },
               },
@@ -41,7 +43,8 @@ export class ExerciseSolveStatsService {
     const acc = new Map<string, { pass: number; total: number }>();
     for (const grade of grades) {
       const exercise = grade.run.submission.attempt.exercise;
-      if (!exercise.isPublished) {
+      // Any version of a live exercise; not only the current version.
+      if (!live.has(exercise.slug)) {
         continue;
       }
       const row = acc.get(exercise.slug) ?? { pass: 0, total: 0 };

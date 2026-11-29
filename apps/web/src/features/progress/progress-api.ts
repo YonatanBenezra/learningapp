@@ -1,7 +1,7 @@
 import { apiClient } from "@/lib/api-client";
 import type { Progress } from "@/types/progress";
 
-function browserTimeZone(): string {
+export function browserTimeZone(): string {
   try {
     return Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
   } catch {

@@ -17,7 +17,7 @@ import {
   groupSkills,
   languageUsage,
   maxStreakFromHeatmap,
-  passedSlugs,
+  solvedSlugSet,
   totalSubmissions,
 } from "@/features/progress/progress-stats";
 import { ApiError } from "@/lib/api-client";
@@ -238,7 +238,7 @@ export function ProgressView() {
   }, []);
 
   const solvedSet = useMemo(
-    () => (progress ? passedSlugs(progress.items) : new Set<string>()),
+    () => (progress ? solvedSlugSet(progress) : new Set<string>()),
     [progress],
   );
 

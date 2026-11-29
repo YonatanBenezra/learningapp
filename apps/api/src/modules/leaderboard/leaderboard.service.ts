@@ -16,6 +16,8 @@ import {
   type LeaderboardTrackKey,
 } from './leaderboard-tracks';
 import { toolPointsByUser } from '../practice/tools/tools.service';
+import { publishedExerciseSlugs } from '../catalogue/exercises/published-slugs';
+import { parseProfileMeta } from '../profiles/profile-meta';
 
 export type LeaderboardEntry = {
   rank: number;
@@ -29,6 +31,8 @@ export type LeaderboardEntry = {
   streakDays: number;
   trackPasses: Record<LeaderboardTrackKey, number>;
   strongestTracks: LeaderboardTrackKey[];
+  /** From the learner's profile; empty when not set. */
+  country: string;
 };
 
 @Injectable()
@@ -57,6 +61,7 @@ export class LeaderboardService {
         id: true,
         displayName: true,
         profileSlug: true,
+        profileMeta: true,
       },
     });
     if (candidates.length === 0) {
@@ -64,6 +69,7 @@ export class LeaderboardService {
     }
 
     const cutoff = new Date(now.getTime() - RECENT_PASS_WINDOW_MS);
+    const live = await publishedExerciseSlugs(this.prisma);
     const passes = await this.prisma.grade.findMany({
       where: {
         verdict: 'pass',
@@ -144,7 +150,8 @@ export class LeaderboardService {
     }
     for (const row of passes) {
       const attempt = row.run.submission.attempt;
-      if (!attempt.exercise.isPublished) {
+      // Any version of a live exercise counts, as everywhere else.
+      if (!live.has(attempt.exercise.slug)) {
         continue;
       }
       const bucket = byUser.get(attempt.userId);
@@ -198,9 +205,10 @@ export class LeaderboardService {
               stats.recentPasses,
               hintPoints,
             ),
-            streakDays: streakDaysFromPassDates(stats.passDates),
+            streakDays: streakDaysFromPassDates(stats.passDates, now),
             trackPasses,
             strongestTracks,
+            country: parseProfileMeta(candidate.profileMeta).country ?? '',
           };
         })
         .filter((row) => row.solves > 0),
@@ -219,6 +227,7 @@ export class LeaderboardService {
         streakDays: row.streakDays,
         trackPasses: row.trackPasses,
         strongestTracks: row.strongestTracks,
+        country: row.country,
       })),
     };
   }

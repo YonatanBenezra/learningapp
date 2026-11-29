@@ -4,7 +4,8 @@ import {
 } from '../leaderboard/leaderboard-rank';
 import { calendarDateKey } from '../progress/calendar';
 import { computeStreak } from '../progress/streak';
-import type { ProfileMeta } from './profile-meta';
+import type { BadgeView } from '../progress/badges';
+import type { ProfileBadge, ProfileMeta } from './profile-meta';
 
 const XP_PER_PASS = 100;
 const XP_PER_ATTEMPT = 5;
@@ -24,6 +25,11 @@ export function gradeFromRating(rating: number): 1 | 2 | 3 {
   if (rating >= 2500) return 3;
   if (rating >= 800) return 2;
   return 1;
+}
+
+/** XP for everything ever done: every attempt and every pass. */
+export function totalXpFrom(attempts: number, passes: number): number {
+  return attempts * XP_PER_ATTEMPT + passes * XP_PER_PASS;
 }
 
 export function levelFromXp(xp: number) {
@@ -102,8 +108,49 @@ export function mergeMetaSkills(
   return { ...meta, skills: [...merged].slice(0, 24) };
 }
 
-export function streakWeeksFromDays(streakDays: number) {
-  return Math.floor(streakDays / 7);
+export const WEEKLY_XP_GOAL = 200;
+
+/** XP per calendar week (Monday to Sunday, UTC), oldest first. */
+export function weeklyXpTotals(days: XpDay[]): number[] {
+  const weeks: number[] = [];
+  let current: string | null = null;
+  for (const day of days) {
+    const date = new Date(`${day.date}T00:00:00Z`);
+    const monday = new Date(date);
+    monday.setUTCDate(date.getUTCDate() - ((date.getUTCDay() + 6) % 7));
+    const key = monday.toISOString().slice(0, 10);
+    if (key !== current) {
+      weeks.push(0);
+      current = key;
+    }
+    weeks[weeks.length - 1] += day.xp;
+  }
+  return weeks;
+}
+
+/**
+ * The weekly streak: weeks in a row that reached the weekly goal. The week
+ * in progress counts once it reaches the goal and never breaks the streak
+ * before it ends.
+ */
+export function weeklyStreak(days: XpDay[], goal = WEEKLY_XP_GOAL) {
+  const weeks = weeklyXpTotals(days);
+  const thisWeek = weeks[weeks.length - 1] ?? 0;
+  let current = thisWeek >= goal ? 1 : 0;
+  for (
+    let index = weeks.length - 2;
+    index >= 0 && weeks[index] >= goal;
+    index -= 1
+  ) {
+    current += 1;
+  }
+  let best = 0;
+  let run = 0;
+  for (const total of weeks) {
+    run = total >= goal ? run + 1 : 0;
+    best = Math.max(best, run);
+  }
+  return { current, best: Math.max(best, current), thisWeek };
 }
 
 export function buildWorkspacePayload(input: {
@@ -116,9 +163,12 @@ export function buildWorkspacePayload(input: {
   solves: number;
   attempts: number;
   rating: number;
+  /** All-time XP: every attempt and pass (see totalXpFrom). */
+  totalXp: number;
   streakCurrent: number;
-  streakLongest: number;
   xpDays: XpDay[];
+  /** Worked out from activity; the earned ones join the profile's badges. */
+  badges?: BadgeView[];
   tier: string;
 }) {
   const name =
@@ -126,9 +176,21 @@ export function buildWorkspacePayload(input: {
     input.email.split('@')[0]?.replace(/[._-]+/g, ' ') ||
     'Learner';
   const username = input.profileSlug ?? input.email.split('@')[0] ?? 'learner';
-  const xpTotal = input.rating;
+  // Level and XP come from activity, the same XP the history counts; the
+  // rank title comes from the rating, as on the leaderboard.
+  const xpTotal = Math.max(input.totalXp, xpGainedInRange(input.xpDays));
   const level = levelFromXp(xpTotal);
   const yearXp = xpGainedInRange(input.xpDays);
+  const weekly = weeklyStreak(input.xpDays);
+  const earned: ProfileBadge[] = (input.badges ?? [])
+    .filter((badge) => badge.earned)
+    .map((badge) => ({
+      id: badge.id,
+      name: badge.name,
+      earnedAt: badge.earnedAt,
+      category: badge.category,
+    }));
+  const earnedIds = new Set(earned.map((badge) => badge.id));
 
   return {
     name,
@@ -151,17 +213,19 @@ export function buildWorkspacePayload(input: {
     xpToNext: level.xpToNext,
     totalXp: xpTotal,
     rank: rankTitleFromRating(input.rating),
+    /** The ranking points the rank title comes from, as on the leaderboard. */
+    points: input.rating,
     grade: gradeFromRating(input.rating),
     summary: input.meta.summary ?? '',
     xpHistory: input.xpDays,
     xpGainedLastYear: yearXp,
     weeklyAverageXp: weeklyAverageXp(input.xpDays),
     weeksActive: weeksActive(input.xpDays),
-    streakWeeks: streakWeeksFromDays(input.streakCurrent),
-    weeklyXp: Math.min(yearXp, 200),
-    weeklyGoal: 200,
+    streakWeeks: weekly.current,
+    weeklyXp: Math.min(weekly.thisWeek, WEEKLY_XP_GOAL),
+    weeklyGoal: WEEKLY_XP_GOAL,
     streakSavers: 3,
-    personalBestWeeks: streakWeeksFromDays(input.streakLongest),
+    personalBestWeeks: weekly.best,
     streakDays: input.streakCurrent,
     solves: input.solves,
     attempts: input.attempts,
@@ -173,7 +237,10 @@ export function buildWorkspacePayload(input: {
     certifications: input.meta.certifications,
     achievements: input.meta.achievements,
     events: input.meta.events,
-    badges: input.meta.badges,
+    badges: [
+      ...earned,
+      ...input.meta.badges.filter((badge) => !earnedIds.has(badge.id)),
+    ],
     accountSettings: input.meta.accountSettings ?? {},
   };
 }

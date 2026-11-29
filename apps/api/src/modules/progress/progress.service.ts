@@ -2,6 +2,7 @@ import { Injectable } from '@nestjs/common';
 import type { AuthenticatedUser } from '../../common/types/authenticated-user';
 import { ExerciseSolveStatsService } from '../catalogue/exercises/exercise-solve-stats.service';
 import { PrismaService } from '../../core/prisma/prisma.service';
+import { badgesFromPasses } from './badges';
 import { calendarDateKey, resolveTimeZone } from './calendar';
 import { drillPool, pickDailyDrill } from './daily-drill';
 import { HISTORY_LIMIT } from './progress.constants';
@@ -92,12 +93,17 @@ export class ProgressService {
       };
     });
 
+    // Solved: a pass on any version of a live exercise (as on every page).
+    // Streak days count every pass.
+    const live = new Set(published.map((row) => row.slug));
     const solvedSlugs = new Set<string>();
     const qualifiedDays: string[] = [];
     const passedToday = new Set<string>();
     for (const row of passRows) {
       const slug = row.run.submission.attempt.exercise.slug;
-      solvedSlugs.add(slug);
+      if (live.has(slug)) {
+        solvedSlugs.add(slug);
+      }
       const day = calendarDateKey(row.createdAt, tz);
       qualifiedDays.push(day);
       if (day === todayKey) {
@@ -113,10 +119,34 @@ export class ProgressService {
 
     const picked = pickDailyDrill(drillPool(published), todayKey);
     const streak = computeStreak(qualifiedDays, todayKey);
+    const catalogue = new Map<
+      string,
+      { simulator: string; difficulty: string }
+    >();
+    for (const row of published) {
+      // Newest version first: keep the first row of each slug.
+      if (!catalogue.has(row.slug)) {
+        catalogue.set(row.slug, {
+          simulator: row.simulator,
+          difficulty: row.difficulty,
+        });
+      }
+    }
+    const badges = badgesFromPasses({
+      passes: passRows.map((row) => ({
+        slug: row.run.submission.attempt.exercise.slug,
+        at: row.createdAt,
+      })),
+      published: catalogue,
+      timeZone: tz,
+      now,
+    });
 
     return {
       attempts: attemptCount,
       solves: solvedSlugs.size,
+      /** The live exercises this learner has solved. */
+      solvedSlugs: [...solvedSlugs],
       items,
       skills: skills.map((row) => toSkillScoreView(row, now)),
       streak: {
@@ -126,6 +156,7 @@ export class ProgressService {
         today: todayKey,
         lastQualifiedDate: streak.lastQualifiedDate,
       },
+      badges,
       dailyDrill: picked
         ? {
             date: todayKey,

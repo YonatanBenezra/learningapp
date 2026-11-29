@@ -37,11 +37,29 @@ export type DailyDrill = {
   completed: boolean;
 };
 
+/** Worked out from activity on the API; the profile shows the earned ones. */
+export type Badge = {
+  id: string;
+  name: string;
+  description: string;
+  category: "labs";
+  target: number;
+  /** Toward the target, never above it. */
+  progress: number;
+  earned: boolean;
+  /** YYYY-MM-DD in the learner's time zone. */
+  earnedAt?: string;
+};
+
 export type Progress = {
   attempts: number;
   solves: number;
+  /** Live exercises solved (a pass on any version); `solves` is its size. */
+  solvedSlugs?: string[];
+  /** The most recent attempts only. */
   items: ProgressItem[];
   skills: SkillScore[];
   streak: Streak;
   dailyDrill: DailyDrill | null;
+  badges?: Badge[];
 };

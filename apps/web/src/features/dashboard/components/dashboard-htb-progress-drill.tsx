@@ -3,19 +3,28 @@
 import Link from "next/link";
 import {
   ArrowRight,
+  Award,
+  Bot,
+  CalendarCheck,
   Check,
   Clock,
+  Crown,
+  Database,
+  Flag,
   Flame,
-  Loader2,
   Lock,
+  Medal,
+  Mountain,
+  Search,
   Shield,
-  Sparkles,
-  Zap,
+  ShieldCheck,
+  Trophy,
 } from "lucide-react";
 import { useEffect, useState, type ComponentType, type ReactNode } from "react";
 import { routes } from "@/config/routes";
 import { DASHBOARD_TRACK_LABEL, simulatorToDashboardTrack } from "@/features/dashboard/dashboard-figma-utils";
 import { cn } from "@/lib/utils";
+import type { Badge } from "@/types/progress";
 
 /** Design tokens (HTB-style dashboard home) */
 const C = {
@@ -86,13 +95,11 @@ export type DailyDrillCardProps = {
   durationLabel: string;
   ctaLabel: string;
   tags?: { rag?: string };
+  badges: Badge[];
 };
 
 export type BadgeGridProps = {
-  earned: number;
-  total: number;
-  streakForMilestone: number;
-  milestoneDays: number;
+  badges: Badge[];
 };
 
 function monoClass() {
@@ -321,6 +328,7 @@ export function DailyDrillCard({
   difficultyLabel,
   durationLabel,
   ctaLabel,
+  badges,
 }: DailyDrillCardProps) {
   const { h, m } = useUtcCountdown();
 
@@ -395,65 +403,131 @@ export function DailyDrillCard({
         </Link>
       </div>
 
-      <BadgeGrid earned={0} total={12} streakForMilestone={0} milestoneDays={3} />
+      {badges.length > 0 ? <BadgeGrid badges={badges} /> : null}
     </section>
   );
 }
 
-export function BadgeGrid({ earned, total, streakForMilestone, milestoneDays }: BadgeGridProps) {
-  const filled = Math.min(milestoneDays, streakForMilestone);
-  const lockedIcons = [Shield, Sparkles, Zap, Loader2] as const;
+const BADGE_ICONS: Record<string, ComponentType<{ className?: string }>> = {
+  "first-solve": Flag,
+  "rag-first": Search,
+  "guard-first": Shield,
+  "streak-3": Flame,
+  "solves-5": Medal,
+  "hard-first": Mountain,
+  "agent-first": Bot,
+  "solves-10": Trophy,
+  "streak-7": CalendarCheck,
+  "rag-10": Database,
+  "guard-10": ShieldCheck,
+  "solves-25": Crown,
+};
+
+const BADGE_CELLS = 6;
+
+/** The unearned badge closest to done; the earlier one on a tie. */
+export function nextBadge(badges: Badge[]): Badge | null {
+  let best: Badge | null = null;
+  for (const badge of badges) {
+    if (badge.earned) continue;
+    if (!best || badge.progress / badge.target > best.progress / best.target) {
+      best = badge;
+    }
+  }
+  return best;
+}
+
+export function BadgeGrid({ badges }: BadgeGridProps) {
+  const earned = badges.filter((badge) => badge.earned);
+  const next = nextBadge(badges);
+  const rest = badges.filter((badge) => !badge.earned && badge.id !== next?.id);
+  // The next badge leads, so it stays in view however many are earned.
+  const ordered = [...(next ? [next] : []), ...earned, ...rest];
+  const overflow = ordered.length > BADGE_CELLS ? ordered.length - (BADGE_CELLS - 1) : 0;
+  const shown = overflow > 0 ? ordered.slice(0, BADGE_CELLS - 1) : ordered;
+  const segments = next && next.target <= 10 ? next.target : 0;
 
   return (
     <div className="border-t border-[#1F2C42] pt-5">
       <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
         <h3 className="text-base font-semibold text-[#F2F5FA]">Badges</h3>
         <p className={cn("text-[11px] font-semibold uppercase tracking-[0.12em] text-[#8597B3]", monoClass())}>
-          {earned} / {total} earned
+          {earned.length} / {badges.length} earned
         </p>
       </div>
-      <div className="grid grid-cols-6 gap-2">
-        <div
-          className={cn(
-            "relative flex aspect-square items-center justify-center rounded-xl border-2 border-[#FF4D4D] bg-[#0E1626]",
-          )}
-        >
-          <Loader2 className="h-5 w-5 animate-spin text-[#FF4D4D]" aria-hidden />
-          <span className="sr-only">Next badge</span>
-        </div>
-        {lockedIcons.map((Ic, i) => (
-          <div
-            key={i}
-            className="relative flex aspect-square items-center justify-center rounded-xl border border-[#1F2C42] bg-[#0E1626] text-[#5B6C88]"
+      <ul className="grid grid-cols-6 gap-2">
+        {shown.map((badge) => {
+          const Icon = BADGE_ICONS[badge.id] ?? Award;
+          const isNext = badge.id === next?.id;
+          const label = badge.earned
+            ? `${badge.name}: earned${badge.earnedAt ? ` on ${badge.earnedAt}` : ""}`
+            : `${badge.name}: ${badge.description} (${badge.progress}/${badge.target})`;
+          return (
+            <li
+              key={badge.id}
+              title={label}
+              aria-label={label}
+              className={cn(
+                "relative flex aspect-square items-center justify-center rounded-xl bg-[#0E1626]",
+                badge.earned
+                  ? "border border-[#FF4D4D]/60 bg-[#FF4D4D]/10 text-[#FF4D4D]"
+                  : isNext
+                    ? "border-2 border-dashed border-[#FF4D4D] text-[#F2F5FA]"
+                    : "border border-[#1F2C42] text-[#5B6C88]",
+              )}
+            >
+              <Icon className={cn("h-5 w-5", !badge.earned && !isNext && "opacity-70")} aria-hidden />
+              {badge.earned ? (
+                <Check className="absolute bottom-1 right-1 h-3 w-3" aria-hidden />
+              ) : isNext ? null : (
+                <Lock className="absolute bottom-1 right-1 h-3 w-3 text-[#8597B3]" aria-hidden />
+              )}
+            </li>
+          );
+        })}
+        {overflow > 0 ? (
+          <li
+            className="flex aspect-square items-center justify-center rounded-xl border border-[#2A3A55] bg-[#0E1626] text-sm font-bold text-[#8597B3]"
+            aria-label={`${overflow} more badges`}
           >
-            <Ic className="h-5 w-5 opacity-70" aria-hidden />
-            <Lock className="absolute bottom-1 right-1 h-3 w-3 text-[#8597B3]" aria-hidden />
-          </div>
-        ))}
-        <div className="flex aspect-square items-center justify-center rounded-xl border border-[#2A3A55] bg-[#0E1626] text-sm font-bold text-[#8597B3]">
-          +7
-        </div>
-      </div>
+            +{overflow}
+          </li>
+        ) : null}
+      </ul>
       <div className="mt-4 space-y-2">
-        <p className={cn("text-[11px] font-medium text-[#8597B3]", monoClass())}>
-          Next: {milestoneDays}-day streak
-        </p>
-        <div className="flex items-center gap-3">
-          <div className="flex flex-1 gap-1">
-            {Array.from({ length: milestoneDays }, (_, i) => (
-              <div
-                key={i}
-                className={cn(
-                  "h-2 flex-1 rounded-sm",
-                  i < filled ? "bg-[#FF4D4D]" : "bg-[#1F2C42]",
-                )}
-              />
-            ))}
-          </div>
-          <span className={cn("text-[11px] tabular-nums text-[#5B6C88]", monoClass())}>
-            {filled}/{milestoneDays}
-          </span>
-        </div>
+        {next ? (
+          <>
+            <p className={cn("text-[11px] font-medium text-[#8597B3]", monoClass())}>
+              Next: {next.name} · {next.description}
+            </p>
+            <div className="flex items-center gap-3">
+              {segments > 0 ? (
+                <div className="flex flex-1 gap-1">
+                  {Array.from({ length: segments }, (_, i) => (
+                    <div
+                      key={i}
+                      className={cn("h-2 flex-1 rounded-sm", i < next.progress ? "bg-[#FF4D4D]" : "bg-[#1F2C42]")}
+                    />
+                  ))}
+                </div>
+              ) : (
+                <div className="h-2 flex-1 overflow-hidden rounded-sm bg-[#1F2C42]">
+                  <div
+                    className="h-full rounded-sm bg-[#FF4D4D]"
+                    style={{ width: `${(next.progress / next.target) * 100}%` }}
+                  />
+                </div>
+              )}
+              <span className={cn("text-[11px] tabular-nums text-[#5B6C88]", monoClass())}>
+                {next.progress}/{next.target}
+              </span>
+            </div>
+          </>
+        ) : (
+          <p className={cn("text-[11px] font-medium text-[#8597B3]", monoClass())}>
+            Every badge earned.
+          </p>
+        )}
       </div>
     </div>
   );
@@ -469,6 +543,7 @@ export function DashboardHtbProgressDrillRow({
   progressAttempts,
   drill,
   drillExerciseBrief,
+  badges,
 }: {
   totalProblems: number;
   solvedCount: number;
@@ -484,6 +559,7 @@ export function DashboardHtbProgressDrillRow({
     completed: boolean;
   } | null;
   drillExerciseBrief: string | null;
+  badges: Badge[];
 }) {
   const acceptancePct =
     progressAttempts > 0 ? Math.min(100, Math.round((solvedCount / progressAttempts) * 100)) : 0;
@@ -520,6 +596,7 @@ export function DashboardHtbProgressDrillRow({
           difficultyLabel={diffLabel}
           durationLabel="~8 min"
           ctaLabel={ctaLabel}
+          badges={badges}
         />
       </div>
     </div>

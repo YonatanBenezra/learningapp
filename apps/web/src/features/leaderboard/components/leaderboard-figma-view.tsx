@@ -98,14 +98,10 @@ function RankTrendArrow({ trend }: { trend: Trend }) {
   );
 }
 
-function HtbStatCell({ value, sub }: { value: number; sub: number }) {
+function StatCell({ children }: { children: ReactNode }) {
   return (
     <span className="lp-lb-htb-stat">
-      <span className="lp-lb-htb-stat-main">{value.toLocaleString("en-US")}</span>
-      <span className="lp-lb-htb-stat-pwn" aria-hidden>
-        <span className="lp-lb-htb-stat-pwn-icon" />
-        <span className="lp-lb-htb-stat-sub">{sub.toLocaleString("en-US")}</span>
-      </span>
+      <span className="lp-lb-htb-stat-main">{children}</span>
     </span>
   );
 }
@@ -351,20 +347,26 @@ function RankingTableRow({
               <span className="lp-lb-learner-name">{row.name}</span>
               {row.isYou ? <span className="lp-lb-you-chip">YOU</span> : null}
             </div>
-            <span className="lp-lb-learner-rank-title">{rankTitleFromRating(row.rating)}</span>
+            <span className="lp-lb-learner-rank-title">
+              {/* The handle tells apart two learners with the same name. */}
+              {row.handle} · {rankTitleFromRating(row.rating)}
+              {totalTrackPasses(row.trackPasses) > 0
+                ? ` · strongest in ${primaryTrackLabel(row.trackPasses)}`
+                : ""}
+            </span>
           </div>
         </div>
         <span className="lp-lb-col-country">
           <span className="lp-lb-country-flag" aria-hidden />
-          {primaryTrackLabel(row.trackPasses)}
+          {row.country || "—"}
         </span>
         <span className={`lp-lb-col-points${row.isYou ? " lp-lb-col-points--you" : ""}`}>
           {row.rating.toLocaleString("en-US")}
         </span>
-        <HtbStatCell value={row.solves} sub={row.solves} />
-        <HtbStatCell value={row.recent} sub={row.recent} />
-        <HtbStatCell value={totalTrackPasses(row.trackPasses)} sub={row.solves} />
-        <HtbStatCell value={row.recent} sub={totalTrackPasses(row.trackPasses)} />
+        <StatCell>{row.solves.toLocaleString("en-US")}</StatCell>
+        <StatCell>{row.recent.toLocaleString("en-US")}</StatCell>
+        <StatCell>{row.spent > 0 ? `−${row.spent.toLocaleString("en-US")}` : "0"}</StatCell>
+        <StatCell>{row.streakDays > 0 ? `${row.streakDays}d` : "—"}</StatCell>
       </Link>
     </motion.div>
   );
@@ -428,7 +430,9 @@ function PodiumCard({
               <p className="lp-lb-podium-name">{learner.name}</p>
               {isYou ? <span className="lp-lb-you-chip">YOU</span> : null}
             </div>
-            <p className="lp-lb-podium-handle">{learner.handle}</p>
+            <p className="lp-lb-podium-handle">
+              {learner.handle} · {rankTitleFromRating(learner.rating)}
+            </p>
           </div>
           {isFirst ? (
             <span className="lp-lb-podium-rank-chip">♛ #1</span>
@@ -901,7 +905,7 @@ export function LeaderboardFigmaView() {
           <FadeUp delay={0.33}>
             <div className="lp-lb-stat lp-lb-stat--rules">
               <p className="lp-lb-stat-rules-kicker">How ranking works</p>
-              <p className="lp-lb-stat-code">rating = solves×100 + passes(30d)</p>
+              <p className="lp-lb-stat-code">points = solved×100 + passes(30d) − spent</p>
               <p className="lp-lb-stat-rules-note">{LEADERBOARD_SUMMARY_COPY}</p>
             </div>
           </FadeUp>
@@ -980,10 +984,10 @@ export function LeaderboardFigmaView() {
                     <span>Player</span>
                     <span>Country</span>
                     <span>Points</span>
-                    <span>Users</span>
-                    <span>Systems</span>
-                    <span>Challenges</span>
-                    <span>Fortresses</span>
+                    <span>Solved</span>
+                    <span>Passes · 30d</span>
+                    <span title="Points spent on hints and early tools">Spent</span>
+                    <span>Streak</span>
                   </div>
 
                   <LayoutGroup>

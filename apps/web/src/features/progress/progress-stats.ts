@@ -19,6 +19,19 @@ export type HeatmapDay = {
   count: number;
 };
 
+/**
+ * Every live exercise solved. Falls back to the recent attempts for an
+ * older API that does not send `solvedSlugs`.
+ */
+export function solvedSlugSet(progress: {
+  solvedSlugs?: string[];
+  items: ProgressItem[];
+}): Set<string> {
+  return progress.solvedSlugs
+    ? new Set(progress.solvedSlugs)
+    : passedSlugs(progress.items);
+}
+
 export function passedSlugs(items: ProgressItem[]): Set<string> {
   const slugs = new Set<string>();
   for (const item of items) {

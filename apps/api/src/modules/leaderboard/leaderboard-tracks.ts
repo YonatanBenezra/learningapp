@@ -1,4 +1,6 @@
 import type { Simulator } from '@prisma/client';
+import { calendarDateKey } from '../progress/calendar';
+import { computeStreak } from '../progress/streak';
 
 export type LeaderboardTrackKey = 'rag' | 'eval' | 'guard' | 'prompt';
 
@@ -39,23 +41,16 @@ export function strongestTracksFromCounts(
     .slice(0, limit);
 }
 
-/** Longest streak of consecutive calendar days with ≥1 pass, ending on the latest pass day. */
-export function streakDaysFromPassDates(dates: Date[]): number {
-  if (dates.length === 0) {
-    return 0;
-  }
-  const dayKeys = [
-    ...new Set(dates.map((d) => d.toISOString().slice(0, 10))),
-  ].sort();
-  let streak = 1;
-  for (let i = dayKeys.length - 1; i > 0; i -= 1) {
-    const cur = Date.parse(`${dayKeys[i]}T00:00:00.000Z`);
-    const prev = Date.parse(`${dayKeys[i - 1]}T00:00:00.000Z`);
-    if ((cur - prev) / 86_400_000 === 1) {
-      streak += 1;
-    } else {
-      break;
-    }
-  }
-  return streak;
+/**
+ * The current day streak (UTC days), as the dashboard counts it: days in a
+ * row with a pass, ending today or yesterday. An older run is no streak.
+ */
+export function streakDaysFromPassDates(
+  dates: Date[],
+  now = new Date(),
+): number {
+  return computeStreak(
+    dates.map((date) => calendarDateKey(date, 'UTC')),
+    calendarDateKey(now, 'UTC'),
+  ).current;
 }

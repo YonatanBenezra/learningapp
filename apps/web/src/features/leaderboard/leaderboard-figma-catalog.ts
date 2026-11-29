@@ -19,7 +19,10 @@ export const HTB_RANKING_TABS_PLACEHOLDER = [
   { id: "vip", label: "Vip" },
 ] as const;
 
-/** Display tier under player name (HTB rank title). */
+/**
+ * Display tier under player name. Mirrors the API's rankTitleFromRating
+ * (profile-workspace.ts) so the leaderboard and the profile agree.
+ */
 export function rankTitleFromRating(rating: number): string {
   if (rating >= 5000) return "Omniscient";
   if (rating >= 3500) return "Guru";
@@ -27,7 +30,7 @@ export function rankTitleFromRating(rating: number): string {
   if (rating >= 1500) return "Expert";
   if (rating >= 800) return "Pro";
   if (rating >= 400) return "Script Kiddie";
-  return "Noob";
+  return "Beginner";
 }
 
 export function primaryTrackLabel(trackPasses: Record<TrackId, number>): string {
@@ -88,9 +91,14 @@ export type RankingRow = {
   solves: number;
   recent: number;
   rating: number;
+  /** Points spent on hints and early tools; the rating already takes them off. */
+  spent: number;
+  streakDays: number;
   trackPasses: Record<TrackId, number>;
   trend: Trend;
   isYou?: boolean;
+  /** From the learner's profile; empty when not set. */
+  country?: string;
 };
 
 export type PodiumLearner = {
@@ -176,9 +184,12 @@ export function mapLeaderboardEntry(entry: LeaderboardEntry, isYou = false): Ran
     solves: entry.solves,
     recent: entry.recentPasses,
     rating: entry.rating,
+    spent: entry.hintPoints ?? 0,
+    streakDays: entry.streakDays ?? 0,
     trackPasses,
     trend: displayTrendForSlug(entry.slug),
     isYou,
+    country: entry.country ?? "",
   };
 }
 
@@ -232,15 +243,14 @@ export function sortEntriesForPeriod(
   period: PeriodFilter,
 ): LeaderboardEntry[] {
   const copy = [...items];
-  if (period === "all") {
+  if (period === "30d") {
+    // The default view keeps the API's order, so the rank everywhere is the
+    // rating rank.
+    copy.sort((a, b) => a.rank - b.rank);
+  } else if (period === "all") {
     copy.sort((a, b) => b.rating - a.rating || b.solves - a.solves);
   } else if (period === "season") {
     copy.sort((a, b) => b.solves - a.solves || b.rating - a.rating);
-  } else {
-    copy.sort(
-      (a, b) =>
-        b.solves - a.solves || b.recentPasses - a.recentPasses || a.slug.localeCompare(b.slug),
-    );
   }
   return copy.map((row, index) => ({ ...row, rank: index + 1 }));
 }
