@@ -28,7 +28,7 @@ describe('Tool ladder (e2e)', () => {
 
   async function user(label: string): Promise<string> {
     // The sign-in helper builds a username of at most 32 characters from this.
-    const email = `tl-${label}-${String(stamp).slice(-6)}@labpath.test`;
+    const email = `tl-${label}-${String(stamp).slice(-6)}@ai-warss.test`;
     emails.push(email);
     return signInPro(app, email);
   }

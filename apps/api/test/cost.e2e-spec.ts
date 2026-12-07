@@ -10,7 +10,7 @@ describe('Cost + budget (e2e)', () => {
 
   beforeAll(async () => {
     app = await createApiApp({ withWorker: false });
-    cookies = await signIn(app, `cost-${Date.now()}@labpath.test`);
+    cookies = await signIn(app, `cost-${Date.now()}@ai-warss.test`);
   });
 
   afterAll(async () => {
@@ -49,6 +49,6 @@ describe('Cost + budget (e2e)', () => {
       .set('Cookie', cookies)
       .expect(200);
     expect(summary.body.killedBudget).toBeGreaterThanOrEqual(1);
-    expect(summary.body.model).toBe('labpath-fake-v1');
+    expect(summary.body.model).toBe('ai-warss-fake-v1');
   });
 });

@@ -1,24 +1,24 @@
-# LabPath Practice Report  
+# AI Warss Practice Report  
 ## End-to-End Completion of the Published Problem Catalogue
 
 | | |
 |---|---|
 | **Author** | Jewel Mia |
 | **Date** | 12 October 2026 |
-| **Platform** | LabPath — [labpath-prod](http://34.165.94.58/) |
+| **Platform** | AI Warss — [ai-warss-prod](http://34.165.94.58/) |
 | **Scope** | All **30** live problems (18 RAG · 11 Guardrails · 1 Agent) |
 
 ---
 
 ## Executive summary
 
-I completed the full published LabPath catalogue: thirty graded exercises across retrieval (RAG), LLM security (Guardrails), and one agentic workflow lab. Each item runs inside a **simulator** with **automated graders** and a **hidden evaluation set**; pass/fail is objective, not self-assessed.
+I completed the full published AI Warss catalogue: thirty graded exercises across retrieval (RAG), LLM security (Guardrails), and one agentic workflow lab. Each item runs inside a **simulator** with **automated graders** and a **hidden evaluation set**; pass/fail is objective, not self-assessed.
 
 This report documents (1) **what the problems are like** in practice, (2) **how I worked through the catalogue**, (3) **where I lost time**, and (4) **what I took away** as an engineer shipping RAG and guarded LLM systems.
 
 ---
 
-## 1. What LabPath problems are like (format & expectations)
+## 1. What AI Warss problems are like (format & expectations)
 
 Across tracks, problems share the same shape — closer to a **production ticket + staging environment** than a quiz.
 
@@ -145,5 +145,5 @@ Below is what stuck after clearing the full catalogue — grouped by track, then
 
 ## 8. Conclusion
 
-I **completed all 30 published LabPath problems** and prepared this report from that full run. The problems are uniformly **simulator-based, gate-graded, and hidden-eval backed** — demanding in the moment, but clear in retrospect about what still failed.
+I **completed all 30 published AI Warss problems** and prepared this report from that full run. The problems are uniformly **simulator-based, gate-graded, and hidden-eval backed** — demanding in the moment, but clear in retrospect about what still failed.
 

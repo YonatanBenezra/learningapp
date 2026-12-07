@@ -1,6 +1,6 @@
 import type { AssessmentResult } from '../assessment-result';
 
-/** Payload signed by LabPath — public-safe, no hidden eval. */
+/** Payload signed by AI Warss — public-safe, no hidden eval. */
 export type SignedAssessmentPayload = {
   v: 1;
   resultId: string;

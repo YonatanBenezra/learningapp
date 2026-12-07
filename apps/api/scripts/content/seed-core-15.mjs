@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 /**
- * Upserts the LabPath Core 15 exercises, guided path, and championship contest into Postgres.
+ * Upserts the AI Warss Core 15 exercises, guided path, and championship contest into Postgres.
  * Content already lives under content/exercises/* — this syncs DB rows from meta.json.
  *
- * Usage: npm run content:seed-core-15 -w @labpath/api
+ * Usage: npm run content:seed-core-15 -w @ai-warss/api
  */
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
@@ -17,7 +17,7 @@ const require = createRequire(import.meta.url);
 const { PrismaClient } = require('@prisma/client');
 
 const collectionName =
-  process.env.LABPATH_CONTEST_COLLECTION ?? 'ctf-tryout-15';
+  process.env.AIWARSS_CONTEST_COLLECTION ?? 'ctf-tryout-15';
 const COLLECTION_FILE = path.join(
   contentRoot,
   'collections',

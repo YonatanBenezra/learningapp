@@ -18,7 +18,7 @@ const HELP_LINKS: HelpLink[] = [
   {
     id: "help-center",
     label: "Help center",
-    href: "https://github.com/Bina-Labs/Labpath#documentation",
+    href: "https://github.com/YonatanBenezra/learningapp#documentation",
     external: true,
     icon: LifeBuoy,
   },

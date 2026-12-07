@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { LabpathLogo } from "@/components/brand/labpath-logo";
+import { AiWarssLogo } from "@/components/brand/ai-warss-logo";
 import { routes } from "@/config/routes";
 
 type FootLink = { label: string; href: string };
@@ -40,8 +40,8 @@ const FOOT_COLUMNS: readonly FootGroup[][] = [
     {
       heading: "Resources",
       links: [
-        { label: "Documentation", href: "https://github.com/Bina-Labs/Labpath" },
-        { label: "Changelog", href: "https://github.com/Bina-Labs/Labpath/releases" },
+        { label: "Documentation", href: "https://github.com/YonatanBenezra/learningapp" },
+        { label: "Changelog", href: "https://github.com/YonatanBenezra/learningapp/releases" },
         { label: "RAG demo", href: routes.demoRagWorkspace },
         { label: "Help", href: "mailto:hello@aiwarss.com" },
       ],
@@ -49,8 +49,8 @@ const FOOT_COLUMNS: readonly FootGroup[][] = [
     {
       heading: "Community",
       links: [
-        { label: "GitHub", href: "https://github.com/Bina-Labs/Labpath" },
-        { label: "Report an issue", href: "https://github.com/Bina-Labs/Labpath/issues" },
+        { label: "GitHub", href: "https://github.com/YonatanBenezra/learningapp" },
+        { label: "Report an issue", href: "https://github.com/YonatanBenezra/learningapp/issues" },
       ],
     },
   ],
@@ -77,7 +77,7 @@ const FOOT_COLUMNS: readonly FootGroup[][] = [
 const SOCIAL_LINKS = [
   {
     label: "GitHub",
-    href: "https://github.com/Bina-Labs/Labpath",
+    href: "https://github.com/YonatanBenezra/learningapp",
   },
   {
     label: "LinkedIn",
@@ -153,7 +153,7 @@ export function HomeLandingFooter() {
           <div className="lp-home-foot-grid">
             <div className="lp-home-foot-brand">
               <Link href={routes.home} className="lp-home-foot-logo-link">
-                <LabpathLogo size="md" withTagline />
+                <AiWarssLogo size="md" withTagline />
               </Link>
               <p className="lp-home-foot-desc">
                 The practice platform for AI engineering teams—graded labs, hidden

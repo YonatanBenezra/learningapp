@@ -82,7 +82,7 @@ function RegisterFormFields() {
               autoComplete="username"
               value={username}
               onChange={(event) => setUsername(event.target.value)}
-              placeholder="labpath-dev"
+              placeholder="ai-warss-dev"
               className="lc-auth-input"
             />
           </AuthInputWrap>

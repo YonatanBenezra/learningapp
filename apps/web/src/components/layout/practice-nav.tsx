@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { ArrowLeft, FlaskConical, Radio } from "lucide-react";
-import { LabpathLogo } from "@/components/brand/labpath-logo";
+import { AiWarssLogo } from "@/components/brand/ai-warss-logo";
 import { brand } from "@/config/brand";
 import { routes } from "@/config/routes";
 import { simulatorLabel } from "@/config/simulators";
@@ -93,7 +93,7 @@ export function PracticeNav() {
             All problems
           </Link>
           <Link href={routes.home} aria-label={brand.name}>
-            <LabpathLogo size="sm" />
+            <AiWarssLogo size="sm" />
           </Link>
         </div>
       </div>

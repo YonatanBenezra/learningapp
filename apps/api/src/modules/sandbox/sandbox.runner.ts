@@ -104,8 +104,8 @@ export async function runSandboxJob(
   input: SandboxJobInput,
 ): Promise<SandboxJobResult> {
   const started = Date.now();
-  const workDir = await mkdtemp(path.join(tmpdir(), 'labpath-sandbox-'));
-  const containerName = `labpath-sbx-${randomBytes(6).toString('hex')}`;
+  const workDir = await mkdtemp(path.join(tmpdir(), 'ai-warss-sandbox-'));
+  const containerName = `ai-warss-sbx-${randomBytes(6).toString('hex')}`;
   const maxMemoryMb = input.maxMemoryMb ?? SANDBOX_DEFAULTS.maxMemoryMb;
   const maxWallClockS = input.maxWallClockS ?? SANDBOX_DEFAULTS.maxWallClockS;
   const image = input.image ?? SANDBOX_DEFAULTS.image;

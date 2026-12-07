@@ -1,9 +1,9 @@
 {
-  "name": "@labpath/api",
+  "name": "@ai-warss/api",
   "version": "0.1.0",
   "private": true,
   "license": "UNLICENSED",
-  "description": "LabPath HTTP API and grading worker",
+  "description": "AI Warss HTTP API and grading worker",
   "scripts": {
     "build": "nest build",
     "start": "nest start",

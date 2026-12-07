@@ -22,7 +22,7 @@ function fakeGateway(): ModelGateway {
   return {
     judge: async () => ({
       text: 'FAKE_JUDGE:deadbeef',
-      modelVersion: 'labpath-fake-judge-v1',
+      modelVersion: 'ai-warss-fake-judge-v1',
       tokensIn: 1,
       tokensOut: 1,
       costEurMicros: 4,

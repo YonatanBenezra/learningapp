@@ -1,4 +1,4 @@
-import { LabpathLogo } from "@/components/brand/labpath-logo";
+import { AiWarssLogo } from "@/components/brand/ai-warss-logo";
 import { brand } from "@/config/brand";
 
 type LcLogoProps = {
@@ -8,7 +8,7 @@ type LcLogoProps = {
 export function LcLogo({ className }: LcLogoProps) {
   return (
     <span className={`ag-lc-logo-wrap${className ? ` ${className}` : ""}`}>
-      <LabpathLogo
+      <AiWarssLogo
         size="md"
         showWordmark
         wordmarkClassName="ag-lc-logo-name"

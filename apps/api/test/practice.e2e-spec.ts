@@ -43,7 +43,7 @@ describeLiveCatalogue('Practice loop (e2e)', () => {
 
   beforeAll(async () => {
     app = await createApiApp();
-    cookies = await signIn(app, `practice-${Date.now()}@labpath.test`);
+    cookies = await signIn(app, `practice-${Date.now()}@ai-warss.test`);
   });
 
   afterAll(async () => {

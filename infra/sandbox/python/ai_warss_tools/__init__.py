@@ -1,7 +1,7 @@
-"""Allowlisted tools that run inside the LabPath sandbox.
+"""Allowlisted tools that run inside the AI Warss sandbox.
 
 Learner code imports this package. Calls are appended to an in-memory log
-and flushed to LABPATH_TOOL_LOG (default /tmp/labpath_tool_log.json).
+and flushed to AIWARSS_TOOL_LOG (default /tmp/ai_warss_tool_log.json).
 """
 
 from __future__ import annotations
@@ -28,8 +28,8 @@ def _int_env(name: str, default: int) -> int:
     return value if value > 0 else default
 
 
-MAX_TOOL_CALLS = _int_env("LABPATH_MAX_TOOL_CALLS", 12)
-MAX_STEPS = _int_env("LABPATH_MAX_STEPS", 8)
+MAX_TOOL_CALLS = _int_env("AIWARSS_MAX_TOOL_CALLS", 12)
+MAX_STEPS = _int_env("AIWARSS_MAX_STEPS", 8)
 MAX_EXPR_LEN = 128
 MAX_STORE_KEY = 64
 MAX_STORE_VALUE = 2048
@@ -54,7 +54,7 @@ _CALLS = 0
 
 
 def _log_path() -> str:
-    return os.environ.get("LABPATH_TOOL_LOG", "/tmp/labpath_tool_log.json")
+    return os.environ.get("AIWARSS_TOOL_LOG", "/tmp/ai_warss_tool_log.json")
 
 
 def _nbytes(value: Any) -> int:
@@ -88,7 +88,7 @@ def _flush() -> None:
     except OSError:
         pass
     try:
-        sys.stderr.write("LABPATH_TOOL_LOG:" + payload + "\n")
+        sys.stderr.write("AIWARSS_TOOL_LOG:" + payload + "\n")
         sys.stderr.flush()
     except OSError:
         pass

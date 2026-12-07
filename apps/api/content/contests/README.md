@@ -17,7 +17,7 @@ Add one JSON file per season (see the former `dogfood-s1` shape in git history).
 After editing, run ingest so `isPublished` stays in sync:
 
 ```bash
-npm run content:seed-core-15 -w @labpath/api
+npm run content:seed-core-15 -w @ai-warss/api
 # or full catalogue:
 node scripts/content/ingest-local.mjs
 ```

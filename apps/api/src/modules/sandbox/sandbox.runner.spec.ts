@@ -28,7 +28,7 @@ describe('sandbox runner helpers', () => {
 
   it('builds hardened docker args with gVisor runtime and limits', () => {
     const args = buildDockerRunArgs({
-      containerName: 'labpath-sbx-test',
+      containerName: 'ai-warss-sbx-test',
       workDir: '/tmp/work',
       image: SANDBOX_DEFAULTS.image,
       runtime: 'runsc',
@@ -76,7 +76,7 @@ describe('sandbox runner helpers', () => {
   it('rejects hidden eval and secret files in the workspace', () => {
     expect(() =>
       assertWorkspaceSafe({
-        'labpath_tools.py': 'def calculator(x): return 0',
+        'ai_warss_tools.py': 'def calculator(x): return 0',
       }),
     ).toThrow(/forbidden file/);
     expect(() =>
@@ -137,7 +137,7 @@ describe('sandbox runner helpers', () => {
 
   it('strips tool-log markers from stderr', () => {
     const { stderr, toolLog } = splitToolLogStderr(
-      'warn\nLABPATH_TOOL_LOG:[{"name":"calculator","args":{"expr":"1"},"ok":true,"durationMs":0,"result":1}]\n',
+      'warn\nAIWARSS_TOOL_LOG:[{"name":"calculator","args":{"expr":"1"},"ok":true,"durationMs":0,"result":1}]\n',
     );
     expect(stderr.trim()).toBe('warn');
     expect(toolLog).toEqual([

@@ -130,7 +130,7 @@ export const FILLED_PREVIEW_WORKSPACE: ProfileWorkspace = {
   streakDays: 14,
   solves: 12,
   attempts: 48,
-  socials: [{ platform: "GitHub", url: "https://github.com/labpath" }],
+  socials: [{ platform: "GitHub", url: "https://github.com/ai-warss" }],
   interests: ["RAG", "Prompt injection", "Evals"],
   skills: ["Retrieval", "Chunking", "Guardrails"],
   tools: ["LangChain", "OpenAI API"],

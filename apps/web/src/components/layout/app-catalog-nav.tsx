@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useLayoutEffect, useState } from "react";
 import { ChevronRight, Menu, X } from "lucide-react";
 import { NavbarMenu } from "@/components/aceternity/navbar-menu";
-import { LabpathLogo } from "@/components/brand/labpath-logo";
+import { AiWarssLogo } from "@/components/brand/ai-warss-logo";
 import { brand } from "@/config/brand";
 import { catalogNavItems } from "@/config/product-nav";
 import { routes } from "@/config/routes";
@@ -66,7 +66,7 @@ export function AppCatalogNav() {
       <div className="lp-site-nav-inner lp-site-nav-inner--htb lp-dash-nav-inner">
         <div className="lp-site-nav-zone lp-site-nav-zone--brand">
           <Link href={routes.home} className="lp-site-nav-brand" aria-label={brand.name}>
-            <LabpathLogo
+            <AiWarssLogo
               size="md"
               showWordmark
               wordmarkClassName="lp-site-nav-wordmark--htb max-[420px]:hidden"

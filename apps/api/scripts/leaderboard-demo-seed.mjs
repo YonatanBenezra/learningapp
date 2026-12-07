@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 /**
  * Seed 5 public demo learners with multi-track passes (leaderboard-visible).
- * Emails use @labpath.demo (not excluded like @labpath.test).
+ * Emails use @ai-warss.demo (not excluded like @ai-warss.test).
  *
- * Usage: npm run leaderboard:demo-seed -w @labpath/api
+ * Usage: npm run leaderboard:demo-seed -w @ai-warss/api
  */
 import { Prisma } from '@prisma/client';
 import { hash } from 'bcryptjs';
@@ -21,7 +21,7 @@ const DEMO_PASSWORD = 'demo-leaderboard-2026';
 /** @type {DemoLearner[]} */
 const DEMO_LEARNERS = [
   {
-    email: 'ayesha.demo@labpath.demo',
+    email: 'ayesha.demo@ai-warss.demo',
     slug: 'ayesha.r',
     displayName: 'Ayesha Rahman',
     passes: [
@@ -36,7 +36,7 @@ const DEMO_LEARNERS = [
     ],
   },
   {
-    email: 'tvidal.demo@labpath.demo',
+    email: 'tvidal.demo@ai-warss.demo',
     slug: 'tvidal',
     displayName: 'Tomás Vidal',
     passes: [
@@ -48,7 +48,7 @@ const DEMO_LEARNERS = [
     ],
   },
   {
-    email: 'meilin.demo@labpath.demo',
+    email: 'meilin.demo@ai-warss.demo',
     slug: 'meilin',
     displayName: 'Mei Lin',
     passes: [
@@ -59,7 +59,7 @@ const DEMO_LEARNERS = [
     ],
   },
   {
-    email: 'sam.demo@labpath.demo',
+    email: 'sam.demo@ai-warss.demo',
     slug: 'sam.k',
     displayName: 'Sam Kim',
     passes: [
@@ -71,7 +71,7 @@ const DEMO_LEARNERS = [
     ],
   },
   {
-    email: 'nora.demo@labpath.demo',
+    email: 'nora.demo@ai-warss.demo',
     slug: 'nora.p',
     displayName: 'Nora Patel',
     passes: [
@@ -89,7 +89,7 @@ async function ensurePass(userId, slug, at) {
   });
   if (!exercise) {
     throw new Error(
-      `Exercise "${slug}" not found. Run: npm run content:sync-catalogue -w @labpath/api`,
+      `Exercise "${slug}" not found. Run: npm run content:sync-catalogue -w @ai-warss/api`,
     );
   }
 

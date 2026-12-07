@@ -9,7 +9,7 @@
 
 ## 1. Goal
 
-Deliver a **LeetCode-like contest experience** for LabPath:
+Deliver a **LeetCode-like contest experience** for AI Warss:
 
 - Team **hosts** a season (JSON + deploy, not an in-app contest builder in v1).
 - Users **enter** during the global window, get a **personal timer**, solve **graded problems** in contest mode.
@@ -62,7 +62,7 @@ Reference implementation: `apps/api/src/modules/contests/contests.service.ts`, `
 ### Tasks
 
 - [x] Confirm `weekly-advanced-1.json` dates, `isPublished`, pool = 15 advanced slugs.
-- [x] Automated smoke: `npm run content:smoke-contest-p0 -w @labpath/api` (content + DB).
+- [x] Automated smoke: `npm run content:smoke-contest-p0 -w @ai-warss/api` (content + DB).
 - [x] Document host runbook (pull, `prisma generate`, `content:sync-catalogue`, `content:seed-core-15`, build, pm2).
 - [ ] Smoke test on staging/prod: enter → open problem → submit → entry finishes or expires.
 - [x] Fix ops gaps (deploy script `scripts/deploy-prod.sh`, health checks `/api/health/ready`).
@@ -253,9 +253,9 @@ Migration: `20261018120000_contest_scoring_settings`.
 cd ~/learningapp
 git pull --ff-only origin main
 npm ci                                    # runs postinstall → prisma generate
-npm run prisma:migrate:deploy -w @labpath/api
-npm run content:sync-catalogue -w @labpath/api
-npm run content:seed-core-15 -w @labpath/api
+npm run prisma:migrate:deploy -w @ai-warss/api
+npm run content:sync-catalogue -w @ai-warss/api
+npm run content:seed-core-15 -w @ai-warss/api
 npm run build:api
 cd apps/web && NEXT_PUBLIC_API_URL="/api" npm run build && cd ~/learningapp
 pm2 restart api web worker && pm2 save

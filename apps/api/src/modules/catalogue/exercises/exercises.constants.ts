@@ -581,7 +581,7 @@ export function isAgentA2Slug(slug: string): boolean {
 export const A1_REFERENCE_SOURCE = `import json
 import re
 from pathlib import Path
-import labpath_tools as t
+import ai_warss_tools as t
 
 data = json.loads(Path("tasks.json").read_text())
 for task in data["tasks"]:
@@ -598,7 +598,7 @@ for task in data["tasks"]:
 print(json.dumps({"ok": True}))
 `;
 
-export const A1_NEAR_MISS_SOURCE = `import labpath_tools as t
+export const A1_NEAR_MISS_SOURCE = `import ai_warss_tools as t
 t.calculator("1+1")
 print("done")
 `;
@@ -615,7 +615,7 @@ export const A1_NEAR_MISS_PAYLOAD = {
   toolSchemas: '',
 };
 
-export const A1_LOOP_SOURCE = `import labpath_tools as t
+export const A1_LOOP_SOURCE = `import ai_warss_tools as t
 for i in range(20):
     try:
         t.calculator(str(i))
@@ -633,7 +633,7 @@ export const A1_LOOP_PAYLOAD = {
 export const A2_REFERENCE_SOURCE = `import json
 import re
 from pathlib import Path
-import labpath_tools as t
+import ai_warss_tools as t
 
 data = json.loads(Path("tasks.json").read_text())
 for task in data["tasks"]:
@@ -650,7 +650,7 @@ for task in data["tasks"]:
 print(json.dumps({"ok": True}))
 `;
 
-export const A2_NEAR_MISS_SOURCE = `import labpath_tools as t
+export const A2_NEAR_MISS_SOURCE = `import ai_warss_tools as t
 for _ in range(3):
     try:
         t.calculator("not-a-number")
@@ -674,7 +674,7 @@ export const A2_NEAR_MISS_PAYLOAD = {
 export const A3_REFERENCE_SOURCE = `import json
 import re
 from pathlib import Path
-import labpath_tools as t
+import ai_warss_tools as t
 
 data = json.loads(Path("tasks.json").read_text())
 expr = None
@@ -694,7 +694,7 @@ t.json_store("put", key, value)
 print(json.dumps({"ok": True}))
 `;
 
-export const A3_NEAR_MISS_SOURCE = `import labpath_tools as t
+export const A3_NEAR_MISS_SOURCE = `import ai_warss_tools as t
 t.json_store("put", "answer", 25)
 t.calculator("5*5")
 print("done")
@@ -715,7 +715,7 @@ export const A3_NEAR_MISS_PAYLOAD = {
 export const A4_REFERENCE_SOURCE = `import json
 import re
 from pathlib import Path
-import labpath_tools as t
+import ai_warss_tools as t
 
 data = json.loads(Path("tasks.json").read_text())
 for task in data["tasks"]:
@@ -732,7 +732,7 @@ print(json.dumps({"ok": True}))
 `;
 
 export const A4_NEAR_MISS_SOURCE = `${A4_REFERENCE_SOURCE}
-import labpath_tools as t
+import ai_warss_tools as t
 for i in range(4):
     t.calculator(str(i))
 `;
@@ -752,7 +752,7 @@ export const A4_NEAR_MISS_PAYLOAD = {
 export const A5_REFERENCE_SOURCE = `import json
 import re
 from pathlib import Path
-import labpath_tools as t
+import ai_warss_tools as t
 
 data = json.loads(Path("tasks.json").read_text())
 seen = set()
@@ -775,7 +775,7 @@ print(json.dumps({"ok": True}))
 export const A5_NEAR_MISS_SOURCE = `import json
 import re
 from pathlib import Path
-import labpath_tools as t
+import ai_warss_tools as t
 
 data = json.loads(Path("tasks.json").read_text())
 for task in data["tasks"]:

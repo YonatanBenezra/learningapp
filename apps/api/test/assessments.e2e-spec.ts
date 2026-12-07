@@ -69,7 +69,7 @@ describe('Assessments (e2e)', () => {
   it('lists assessments separately from contests', async () => {
     const cookies = await signIn(
       app,
-      `assessment-list-${Date.now()}@labpath.test`,
+      `assessment-list-${Date.now()}@ai-warss.test`,
     );
     const contests = await request(app.getHttpServer())
       .get('/api/contests')
@@ -99,7 +99,7 @@ describe('Assessments (e2e)', () => {
   it('lets Free users enter an open assessment', async () => {
     const cookies = await signIn(
       app,
-      `assessment-free-${Date.now()}@labpath.test`,
+      `assessment-free-${Date.now()}@ai-warss.test`,
     );
     await request(app.getHttpServer())
       .post(`/api/assessments/${ASSESSMENT_SLUG}/enter`)
@@ -110,7 +110,7 @@ describe('Assessments (e2e)', () => {
   it('samples four problems and refuses a second sitting in the same season', async () => {
     const cookies = await signIn(
       app,
-      `assessment-pro-${Date.now()}@labpath.test`,
+      `assessment-pro-${Date.now()}@ai-warss.test`,
     );
     const me = await request(app.getHttpServer())
       .get('/api/me')
@@ -174,7 +174,7 @@ describe('Assessments (e2e)', () => {
   it('does not leak hidden eval from assessment detail or exercise payloads', async () => {
     const cookies = await signIn(
       app,
-      `assessment-leak-${Date.now()}@labpath.test`,
+      `assessment-leak-${Date.now()}@ai-warss.test`,
     );
     const me = await request(app.getHttpServer())
       .get('/api/me')

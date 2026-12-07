@@ -208,7 +208,7 @@ html[data-theme="dark"]
   transition: height 0.25s ease;
 }
 
-/** Catalog + HTB nav — same horizontal rail as `.bina-hero-inner` / `lp-catalog-content-width` */
+/** Catalog + HTB nav — same horizontal rail as `.ai-warss-hero-inner` / `lp-catalog-content-width` */
 html[data-workspace="catalog"] .lp-site-nav-inner.lp-site-nav-inner--htb {
   box-sizing: border-box;
   width: var(--lp-catalog-content-width);

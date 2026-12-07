@@ -85,7 +85,7 @@ describe('Eval E1–E3 grade (e2e)', () => {
 
   beforeAll(async () => {
     app = await createApiApp();
-    cookies = await signInPro(app, `eval-grade-${Date.now()}@labpath.test`);
+    cookies = await signInPro(app, `eval-grade-${Date.now()}@ai-warss.test`);
   });
 
   afterAll(async () => {
@@ -114,7 +114,7 @@ describe('Eval E1–E3 grade (e2e)', () => {
   it('rejects a sixth E3 submission within the cooldown window', async () => {
     const policyCookies = await signInPro(
       app,
-      `eval-e3-policy-${Date.now()}@labpath.test`,
+      `eval-e3-policy-${Date.now()}@ai-warss.test`,
     );
     const started = await request(app.getHttpServer())
       .post('/api/attempts')

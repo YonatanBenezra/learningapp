@@ -21,7 +21,7 @@ describe('Employer profile (e2e)', () => {
   });
 
   it('shows only opted-in verified results and hides learner identifiers', async () => {
-    const cookies = await signIn(app, `employer-${Date.now()}@labpath.test`);
+    const cookies = await signIn(app, `employer-${Date.now()}@ai-warss.test`);
     const me = await request(app.getHttpServer())
       .get('/api/me')
       .set('Cookie', cookies)
@@ -112,7 +112,7 @@ describe('Employer profile (e2e)', () => {
   });
 
   it('lets learners share and unshare results', async () => {
-    const cookies = await signIn(app, `share-${Date.now()}@labpath.test`);
+    const cookies = await signIn(app, `share-${Date.now()}@ai-warss.test`);
     const me = await request(app.getHttpServer())
       .get('/api/me')
       .set('Cookie', cookies)

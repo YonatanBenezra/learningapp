@@ -4,8 +4,8 @@ import { AnimatePresence, motion } from "motion/react";
 import { useEffect } from "react";
 import { createPortal } from "react-dom";
 import {
-  LABPATH_CHANGELOG_RSS_URL,
-  LABPATH_CHANGELOG_URL,
+  AIWARSS_CHANGELOG_RSS_URL,
+  AIWARSS_CHANGELOG_URL,
   platformUpdates,
 } from "@/features/dashboard/data/platform-updates";
 
@@ -101,7 +101,7 @@ export function DashboardNotificationsPanel({
               <span className="lp-dash-updates-foot-muted">AI Warss changelog</span>
               <span className="lp-dash-updates-foot-links">
                 <a
-                  href={LABPATH_CHANGELOG_RSS_URL}
+                  href={AIWARSS_CHANGELOG_RSS_URL}
                   className="lp-dash-updates-foot-link"
                   target="_blank"
                   rel="noopener noreferrer"
@@ -110,7 +110,7 @@ export function DashboardNotificationsPanel({
                   RSS
                 </a>
                 <a
-                  href={LABPATH_CHANGELOG_URL}
+                  href={AIWARSS_CHANGELOG_URL}
                   className="lp-dash-updates-foot-link"
                   target="_blank"
                   rel="noopener noreferrer"

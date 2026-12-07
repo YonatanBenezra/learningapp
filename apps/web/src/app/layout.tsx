@@ -70,7 +70,7 @@ export default function RootLayout({
         ) : null}
       </head>
       <body className="flex min-h-full flex-col font-sans">
-        <Script id="labpath-theme-init" src={themeInitPublicPath} strategy="beforeInteractive" />
+        <Script id="ai-warss-theme-init" src={themeInitPublicPath} strategy="beforeInteractive" />
         <QueryProvider>
           <PostHogProvider>
             <RootNav />

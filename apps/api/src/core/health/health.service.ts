@@ -7,12 +7,12 @@ export type CheckState = 'up' | 'down';
 
 export type LivenessResponse = {
   status: 'ok';
-  service: 'labpath-api';
+  service: 'ai-warss-api';
 };
 
 export type ReadinessResponse = {
   status: HealthStatus;
-  service: 'labpath-api';
+  service: 'ai-warss-api';
   checks: {
     postgres: CheckState;
     redis: CheckState;
@@ -27,7 +27,7 @@ export class HealthService {
   ) {}
 
   liveness(): LivenessResponse {
-    return { status: 'ok', service: 'labpath-api' };
+    return { status: 'ok', service: 'ai-warss-api' };
   }
 
   async readiness(): Promise<ReadinessResponse> {
@@ -38,7 +38,7 @@ export class HealthService {
 
     return {
       status: postgresUp && redisUp ? 'ok' : 'unavailable',
-      service: 'labpath-api',
+      service: 'ai-warss-api',
       checks: {
         postgres: postgresUp ? 'up' : 'down',
         redis: redisUp ? 'up' : 'down',

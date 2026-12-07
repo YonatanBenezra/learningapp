@@ -316,7 +316,7 @@ export function DashboardFigmaView() {
               </div>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/dashboard/labpath-academy-hero.jpg"
+                src="/dashboard/ai-warss-academy-hero.jpg"
                 alt=""
                 className="lp-dash-htb-product-promo-art"
                 width={440}
@@ -340,7 +340,7 @@ export function DashboardFigmaView() {
               </div>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/dashboard/labpath-labs-hero.png"
+                src="/dashboard/ai-warss-labs-hero.png"
                 alt=""
                 className="lp-dash-htb-product-promo-art"
                 width={440}
@@ -354,7 +354,7 @@ export function DashboardFigmaView() {
               <div className="lp-dash-htb-product-leaderboard-shine" aria-hidden />
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/dashboard/labpath-leaderboard-hero.jpg"
+                src="/dashboard/ai-warss-leaderboard-hero.jpg"
                 alt=""
                 className="lp-dash-htb-product-leaderboard-art"
                 width={320}
@@ -390,7 +390,7 @@ export function DashboardFigmaView() {
               </div>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/dashboard/labpath-contests-hero.jpg"
+                src="/dashboard/ai-warss-contests-hero.jpg"
                 alt=""
                 className="lp-dash-htb-product-promo-art"
                 width={440}

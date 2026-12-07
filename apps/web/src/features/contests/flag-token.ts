@@ -13,5 +13,5 @@ export function flagTokenForExercise(
     return sc.flagToken;
   }
   const inner = exerciseSlug.replace(/[^a-z0-9]+/gi, "_").replace(/^_|_$/g, "");
-  return `LABPATH{${inner || "capture"}_ok}`;
+  return `AIWARSS{${inner || "capture"}_ok}`;
 }

@@ -169,7 +169,7 @@ print(json.dumps({
 
   it('runs an agent tool loop and collects a tool log without hidden eval', async () => {
     const result = await runSandboxJob({
-      source: `import labpath_tools as t
+      source: `import ai_warss_tools as t
 print(t.calculator("2+3*4"))
 print(t.fixture_fetch("/fixtures/ping.json").strip())
 `,
@@ -193,7 +193,7 @@ print(t.fixture_fetch("/fixtures/ping.json").strip())
 
   it('blocks fixture_fetch and urllib from leaving the gateway', async () => {
     const result = await runSandboxJob({
-      source: `import labpath_tools as t
+      source: `import ai_warss_tools as t
 try:
     t.fixture_fetch("http://example.com/")
     print("tool-leaked")
@@ -225,7 +225,7 @@ except Exception:
   }, 30_000);
 
   it('builds the sandbox image when missing', async () => {
-    const tag = 'labpath-sandbox:integration-tmp';
+    const tag = 'ai-warss-sandbox:integration-tmp';
     await execFileAsync('docker', ['rmi', '-f', tag]).catch(() => undefined);
     await ensureSandboxImage(tag, dockerfileDir);
     expect(await dockerImageExists(tag)).toBe(true);

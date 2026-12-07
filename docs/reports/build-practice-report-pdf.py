@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build LabPath-Practice-Report.pdf from report content."""
+"""Build AI Warss-Practice-Report.pdf from report content."""
 
 from pathlib import Path
 
@@ -17,7 +17,7 @@ from reportlab.platypus import (
     TableStyle,
 )
 
-OUT = Path(__file__).resolve().parent / "LabPath-Practice-Report.pdf"
+OUT = Path(__file__).resolve().parent / "AI Warss-Practice-Report.pdf"
 
 styles = getSampleStyleSheet()
 styles.add(
@@ -109,7 +109,7 @@ def main():
     )
     s = []
 
-    s.append(Paragraph("LabPath Practice Report", styles["DocTitle"]))
+    s.append(Paragraph("AI Warss Practice Report", styles["DocTitle"]))
     s.append(
         Paragraph(
             "End-to-End Completion of the Published Problem Catalogue",
@@ -122,7 +122,7 @@ def main():
                 ["Author", "Jewel Mia"],
                 ["Date", "12 October 2026"],
                 ["Scope", "30 live problems — 18 RAG · 11 Guardrails · 1 Agent"],
-                ["Platform", "LabPath (simulator + hidden eval graders)"],
+                ["Platform", "AI Warss (simulator + hidden eval graders)"],
             ],
             [28 * mm, 130 * mm],
         )
@@ -132,7 +132,7 @@ def main():
     s.append(Paragraph("Executive Summary", styles["SecH1"]))
     s.append(
         Paragraph(
-            "I completed the full published LabPath catalogue. Each exercise uses a production-style brief, "
+            "I completed the full published AI Warss catalogue. Each exercise uses a production-style brief, "
             "an interactive simulator, structured submission, and automated graders with a hidden evaluation set. "
             "This report covers what the problems are like, how I executed the catalogue, challenges encountered, "
             "and outcomes.",
@@ -321,7 +321,7 @@ def main():
     s.append(Paragraph("8. Conclusion", styles["SecH1"]))
     s.append(
         Paragraph(
-            "I completed all 30 published LabPath problems. The catalogue covers retrieval engineering, generation "
+            "I completed all 30 published AI Warss problems. The catalogue covers retrieval engineering, generation "
             "policy, eval discipline, offensive and defensive LLM security, and agent loop recovery. The learnings "
             "above are what I would apply on the next production RAG or agent launch.",
             styles["Body"],

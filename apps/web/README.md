@@ -1,4 +1,4 @@
-# @labpath/web
+# @ai-warss/web
 
 Next.js App Router. Phase 0 screens only.
 

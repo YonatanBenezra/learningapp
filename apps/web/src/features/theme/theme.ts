@@ -1,6 +1,6 @@
 export type Theme = "light" | "dark";
 
-export const THEME_KEY = "labpath-theme";
+export const THEME_KEY = "ai-warss-theme";
 
 const listeners = new Set<() => void>();
 

@@ -1,6 +1,6 @@
 (function () {
   try {
-    var k = "labpath-theme";
+    var k = "ai-warss-theme";
     var t = localStorage.getItem(k);
     var theme = t === "light" || t === "dark" ? t : "dark";
     var r = document.documentElement;

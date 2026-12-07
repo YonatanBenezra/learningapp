@@ -11,7 +11,7 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { LabpathLogo } from "@/components/brand/labpath-logo";
+import { AiWarssLogo } from "@/components/brand/ai-warss-logo";
 import { brand } from "@/config/brand";
 import { workspaceContests, workspacePractice, workspaceRanking } from "@/config/product-nav";
 import { routes } from "@/config/routes";
@@ -51,7 +51,7 @@ export function DashboardHtbNav({ user }: DashboardHtbNavProps) {
       <div className="lp-dash-htb-nav-inner">
         <div className="lp-dash-htb-nav-start">
           <Link href={routes.home} className="lp-dash-htb-nav-brand" aria-label={brand.name}>
-            <LabpathLogo size="sm" showWordmark wordmarkClassName="max-sm:hidden" />
+            <AiWarssLogo size="sm" showWordmark wordmarkClassName="max-sm:hidden" />
           </Link>
           <span className="lp-dash-htb-nav-divider" aria-hidden />
 

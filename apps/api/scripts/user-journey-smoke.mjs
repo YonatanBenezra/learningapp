@@ -5,7 +5,7 @@
  */
 const API = process.env.API_URL ?? 'http://localhost:3001';
 const WEB = process.env.WEB_URL ?? 'http://localhost:3000';
-const email = `qa-user-${Date.now()}@labpath.test`;
+const email = `qa-user-${Date.now()}@ai-warss.test`;
 
 const issues = [];
 const ok = [];
@@ -55,7 +55,7 @@ async function waitForRun(cookies, runId) {
 }
 
 async function main() {
-  console.log('=== LabPath user journey smoke ===\n');
+  console.log('=== AI Warss user journey smoke ===\n');
 
   // Health
   const health = await api('/api/health');

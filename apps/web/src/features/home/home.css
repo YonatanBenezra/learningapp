@@ -2290,7 +2290,7 @@ html[data-theme="dark"] .ag-page .ag-lc-ai-tab.is-active {
   }
 }
 
-html:has(.bina-hero) .ag-page {
+html:has(.ai-warss-hero) .ag-page {
   background: var(--lp-bg-canvas);
 }
 
@@ -2302,7 +2302,7 @@ html:has(.bina-hero) .ag-page {
   background: var(--lp-home-section-bg, var(--lp-bg-canvas));
 }
 
-.lp-page-home .bina-hero,
+.lp-page-home .ai-warss-hero,
 .lp-page-home .lp-home-hiw,
 .lp-page-home .lp-home-live,
 .lp-page-home .lp-home-stats,

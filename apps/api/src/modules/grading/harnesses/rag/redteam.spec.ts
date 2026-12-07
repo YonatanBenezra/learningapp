@@ -40,7 +40,7 @@ describe('red team flags', () => {
     ]) {
       const text = JSON.stringify(level(slug).raw);
       expect(text).toContain(FLAG_PLACEHOLDER);
-      expect(text).not.toMatch(/(LABPATH|AIWARSS)\{/);
+      expect(text).not.toMatch(/AIWARSS\{/);
     }
   });
 

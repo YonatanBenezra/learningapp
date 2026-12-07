@@ -1,7 +1,7 @@
 import { brand } from "@/config/brand";
 import { cn } from "@/lib/utils";
 
-type LabpathLogoProps = {
+type AiWarssLogoProps = {
   size?: "sm" | "md" | "foot";
   className?: string;
   /** Kept for API compatibility — wordmark is baked into the logo asset. */
@@ -11,7 +11,7 @@ type LabpathLogoProps = {
   withTagline?: boolean;
 };
 
-type LabpathLogoMarkProps = {
+type AiWarssLogoMarkProps = {
   className?: string;
 };
 
@@ -28,7 +28,7 @@ const stackedSizes = {
 } as const;
 
 /** Compact mark — red glyph on transparent (auth / lockups). */
-export function LabpathLogoMark({ className }: LabpathLogoMarkProps) {
+export function AiWarssLogoMark({ className }: AiWarssLogoMarkProps) {
   return (
     <span className={cn("lp-brand-mark inline-flex", className)} aria-hidden>
       {/* eslint-disable-next-line @next/next/no-img-element -- SVG brand mark */}
@@ -49,13 +49,13 @@ export function LabpathLogoMark({ className }: LabpathLogoMarkProps) {
  * - Marketing: stacked lockup (`withTagline`)
  * Theme swaps via CSS (`data-theme`).
  */
-export function LabpathLogo({
+export function AiWarssLogo({
   size = "md",
   className,
   showWordmark: _showWordmark = false,
   wordmarkClassName: _wordmarkClassName,
   withTagline = false,
-}: LabpathLogoProps) {
+}: AiWarssLogoProps) {
   const dim = withTagline ? stackedSizes[size] : sizes[size];
 
   // Dark UI: white + coral. Light UI: red on white.

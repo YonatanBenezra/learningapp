@@ -29,7 +29,7 @@ describe('Guided paths (e2e)', () => {
   });
 
   it('lists no paths when path content is empty', async () => {
-    const cookies = await signIn(app, `paths-${Date.now()}@labpath.test`);
+    const cookies = await signIn(app, `paths-${Date.now()}@ai-warss.test`);
     const listed = await request(app.getHttpServer())
       .get('/api/paths')
       .set('Cookie', cookies)
@@ -47,7 +47,7 @@ describe('Guided paths (e2e)', () => {
     it('lists the RAG path and jumps to the next unsolved step', async () => {
       const cookies = await signIn(
         app,
-        `paths-live-${Date.now()}@labpath.test`,
+        `paths-live-${Date.now()}@ai-warss.test`,
       );
       const listed = await request(app.getHttpServer())
         .get('/api/paths')
@@ -78,7 +78,7 @@ describe('Guided paths (e2e)', () => {
     it('marks the RAG path complete after the last step passes', async () => {
       const cookies = await signIn(
         app,
-        `paths-done-${Date.now()}@labpath.test`,
+        `paths-done-${Date.now()}@ai-warss.test`,
       );
       const me = await request(app.getHttpServer())
         .get('/api/me')

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Phase 0 — LeetCode-style contest readiness (content + optional DB).
- * Usage: npm run content:smoke-contest-p0 -w @labpath/api
+ * Usage: npm run content:smoke-contest-p0 -w @ai-warss/api
  */
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
@@ -123,7 +123,7 @@ async function main() {
     await assertDb();
   } catch (e) {
     console.warn(`WARN  DB check skipped or failed: ${e.message}`);
-    console.warn('      Run: npm run content:seed-core-15 -w @labpath/api');
+    console.warn('      Run: npm run content:seed-core-15 -w @ai-warss/api');
     process.exitCode = 1;
     return;
   }

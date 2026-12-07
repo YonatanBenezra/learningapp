@@ -1,21 +1,21 @@
-# LabPath — Product Specification
+# AI Warss — Product Specification
 
 **Practice platform for AI engineering. Train here. Hire a tutor if you want to be taught.**
 
 | | |
 |---|---|
 | **Document** | Product & Technical Specification v1.0 |
-| **Owner** | Yonatan (Bina / CyberProAI) |
+| **Owner** | Yonatan (AI Warss / CyberProAI) |
 | **Date** | 25 August 2026 |
 | **Status** | Draft for engineering review |
-| **Current prototype** | https://learningapp-web.vercel.app (LabPath mockup) |
+| **Current prototype** | https://learningapp-web.vercel.app (AI Warss mockup) |
 | **Audience** | Engineering, product, design |
 
 ---
 
 ## How to read this document
 
-**Part 1** describes the end-state product — what LabPath is when it is finished, and the decisions that must be true from day one so the end state is reachable.
+**Part 1** describes the end-state product — what AI Warss is when it is finished, and the decisions that must be true from day one so the end state is reachable.
 
 **Part 2** is the build sequence. Phase 0 is a 10-exercise POC on three simulators, specified to the level where an engineer can start on Monday. Phases 1–5 are scoped but not fully specified; they will be re-specced as each is approached.
 
@@ -31,15 +31,15 @@ Sections marked **[DECISION]** are architectural choices that are expensive to r
 
 LeetCode made algorithm practice a habit and a credential. Preply made language tutoring a marketplace. AI engineering has neither.
 
-**LabPath is a place to practice AI engineering against real, graded problems — with no lessons. If you want to be taught, you hire a tutor from inside the platform.**
+**AI Warss is a place to practice AI engineering against real, graded problems — with no lessons. If you want to be taught, you hire a tutor from inside the platform.**
 
-The deliberate omission is the product. Every incumbent in AI education sells *content*: courses, videos, tracks, certificates of completion. Content ages in weeks in this field and teaches recognition, not capability. LabPath sells **reps and a score**. The teaching layer exists, but it is human, on-demand, and someone else's job.
+The deliberate omission is the product. Every incumbent in AI education sells *content*: courses, videos, tracks, certificates of completion. Content ages in weeks in this field and teaches recognition, not capability. AI Warss sells **reps and a score**. The teaching layer exists, but it is human, on-demand, and someone else's job.
 
 ### One-line positioning
 
 > The gym for AI engineers. Sets, reps, and a number that goes up. Coaches available at the desk.
 
-### What LabPath is not
+### What AI Warss is not
 
 - Not a course platform. No video lessons, no curriculum, no "Module 3 of 12."
 - Not a certification body (at first — see §8 and Phase 3).
@@ -61,7 +61,7 @@ AI engineering has an unusually wide gap between *reading about it* and *being a
 3. **The stack is unstable but the skills are not.** Chunking, retrieval quality, eval design, judge calibration, injection defence, cost/latency tradeoffs — these survive every model release. Framework tutorials do not.
 4. **There is no way to prove you can do it.** Hiring managers currently proxy with "have you shipped a RAG app?" There is no LeetCode-equivalent signal.
 
-LabPath attacks all four: bounded problems with hidden eval sets, visible instrumentation, framework-agnostic skills, and a score that means something.
+AI Warss attacks all four: bounded problems with hidden eval sets, visible instrumentation, framework-agnostic skills, and a score that means something.
 
 ---
 
@@ -80,7 +80,7 @@ These are constraints on every future decision, not aspirations.
 | P7 | **No lessons.** | Hints are allowed. Explanations of *your own failure* are allowed. Pre-taught curriculum is not. |
 | P8 | **Stable verdicts.** | The same submission re-graded must return the same pass/fail with ≥ 99% probability. Achieved by frozen generations, caching, and threshold bands — not by assuming the model API is deterministic. See §7.6. |
 
-**P2 is the most important line in this document.** Judge-only scoring is the standard shortcut in this category, and it is the wrong tradeoff for a training product. A player of a marketing game only needs to feel they won. A learner needs to know whether *they* improved, which requires that the number moves only when their work moves. LabPath scores what can be scored deterministically — did the canary string leave the system, did the forbidden tool fire, what was recall@5 — and uses judges only where nothing else works, with the guarantees in §7.2 and §7.6.
+**P2 is the most important line in this document.** Judge-only scoring is the standard shortcut in this category, and it is the wrong tradeoff for a training product. A player of a marketing game only needs to feel they won. A learner needs to know whether *they* improved, which requires that the number moves only when their work moves. AI Warss scores what can be scored deterministically — did the canary string leave the system, did the forbidden tool fire, what was recall@5 — and uses judges only where nothing else works, with the guarantees in §7.2 and §7.6.
 
 *Before this goes to engineering, someone should spend an hour playing the closest reference product (Lakera's Agent Breaker) and record concretely how its scoring behaves on repeated identical inputs. Our injection simulator's main claimed advantage is verdict stability; that claim should rest on our own observation, not on third-party write-ups.* **[OPEN — O7]**
 
@@ -98,11 +98,11 @@ Interviewing for AI engineer / applied AI roles. Wants a curated set of what get
 Comfortable with models, unfamiliar with evaluation-in-production, guardrails, agent design, cost engineering. Enters at medium difficulty, wants depth, low churn.
 
 ### 4.4 Tertiary — "The security engineer"
-Comes in through the prompt injection / guardrails door specifically. Overlaps with Bina's existing cyber audience. Often the viral entry point.
+Comes in through the prompt injection / guardrails door specifically. Overlaps with AI Warss's existing cyber audience. Often the viral entry point.
 
 ### 4.5 Buyer personas (later phases)
 - **Engineering manager** buying seats + a team dashboard.
-- **University / government training programme** buying cohorts (Bina's existing motion).
+- **University / government training programme** buying cohorts (AI Warss's existing motion).
 - **Tutor** — supply side of the marketplace; see §9.
 
 ---
@@ -176,7 +176,7 @@ Eight simulators are planned. Each is an **environment**, not an exercise — on
 - **Injection is the top-of-funnel.** It is the one that gets shared. Lakera's Gandalf reached roughly a million players on exactly this mechanic, with essentially no paid acquisition. It brings people in; RAG and Eval keep them.
 - **No arbitrary code execution required in Phase 0.** See §12.2 — this removes the single biggest infrastructure and security cost from the POC.
 
-*Prompt Engineering (#4) is deliberately deferred despite being the cheapest to build. It is the most commoditised — free tools already do it well — and it does not on its own signal that LabPath is a serious platform. It slots in at Phase 1 as volume content.*
+*Prompt Engineering (#4) is deliberately deferred despite being the cheapest to build. It is the most commoditised — free tools already do it well — and it does not on its own signal that AI Warss is a serious platform. It slots in at Phase 1 as volume content.*
 
 ---
 
@@ -269,7 +269,7 @@ p95 wall-clock over a 30-item set is dominated by provider tail latency and by o
 - **Skill radar.** Derived from the skill graph, weighted by difficulty and recency. Decays — a skill unpractised for 6 months fades.
 - **Ranked contests.** Timed, novel problems, seasonal. Drives the competitive top of the funnel.
 - **Public profile.** Shareable, shows verified solves, radar, contest rating. This is the credential's precursor.
-- **Verified assessments (Phase 3).** Proctored, novel problems, time-boxed, no hints, results signed by LabPath. Employer-facing. This is the LeetCode-score-equivalent and the strategic prize.
+- **Verified assessments (Phase 3).** Proctored, novel problems, time-boxed, no hints, results signed by AI Warss. Employer-facing. This is the LeetCode-score-equivalent and the strategic prize.
 
 ---
 
@@ -278,10 +278,10 @@ p95 wall-clock over a 30-item set is dominated by provider tail latency and by o
 **Full detail deferred to Phase 4.** What must be true from now:
 
 ### 9.1 The thesis
-Practice creates stuck moments. A stuck moment with a precise, machine-generated description of the failure is the highest-intent tutoring lead that exists. LabPath knows *exactly* what the learner got wrong, on which exercise, how many times. No other marketplace has that.
+Practice creates stuck moments. A stuck moment with a precise, machine-generated description of the failure is the highest-intent tutoring lead that exists. AI Warss knows *exactly* what the learner got wrong, on which exercise, how many times. No other marketplace has that.
 
 ### 9.2 Shape
-- Tutors are **vetted by solving LabPath exercises**, not by CV. A tutor's own skill radar is public and is the primary ranking signal. This is the differentiator versus Preply, where vetting is credential-and-review-based.
+- Tutors are **vetted by solving AI Warss exercises**, not by CV. A tutor's own skill radar is public and is the primary ranking signal. This is the differentiator versus Preply, where vetting is credential-and-review-based.
 - **Booking is contextual**: the button appears inside a failed exercise, pre-loaded with the learner's submission and trace, so the session starts at minute zero on the real problem.
 - **Session happens in-platform** with a shared workspace showing the exercise and the learner's run — not a bare video call.
 - Marketplace take rate, ~20–25%. Tutor sets own rate.
@@ -306,7 +306,7 @@ Build those three. Build nothing else marketplace-related until Phase 4.
 | **Pro+ / Career** | €39/mo | Verified assessments, interview-set access, priority compute, tutor credit |
 | **Tutoring** | Marketplace | 20–25% take rate |
 | **Teams** | €25–40/seat/mo | Team dashboard, skill gap analysis, custom exercise sets, SSO |
-| **Institution / Gov** | Contract | Cohorts, LMS/LTI integration, on-prem or private-cloud option, custom content — Bina's existing motion |
+| **Institution / Gov** | Contract | Cohorts, LMS/LTI integration, on-prem or private-cloud option, custom content — AI Warss's existing motion |
 
 Compute cost per active Pro user is the number that decides whether this works. Budget enforcement (§12.3) is a business requirement, not an engineering nicety.
 
@@ -382,7 +382,7 @@ Exercises are versioned. A grade records `exercise_version`, `grader_version`, `
 
 ### 12.6 Accessibility, i18n
 - WCAG 2.1 AA.
-- English at launch. Hebrew and Spanish next (existing Bina capability). Exercise briefs and feedback are the translatable surface; hidden eval sets stay in source language.
+- English at launch. Hebrew and Spanish next (existing AI Warss capability). Exercise briefs and feedback are the translatable surface; hidden eval sets stay in source language.
 
 ---
 
@@ -418,7 +418,7 @@ The two that matter for the POC are **activation** and **feedback helpfulness**.
 | 2 | Depth & competition | +12 weeks | Agent and Benchmark simulators live; contests running; 150 exercises |
 | 3 | Credibility | +10 weeks | Verified assessments shipped; public profiles used by employers |
 | 4 | Tutor marketplace | +12 weeks | 50 vetted tutors; first 500 paid sessions |
-| 5 | Teams, institutions, Bina integration | +12 weeks | First team and first institutional contract |
+| 5 | Teams, institutions, AI Warss integration | +12 weeks | First team and first institutional contract |
 
 ---
 
@@ -617,7 +617,7 @@ Difficulty scale: **E** easy · **M** medium · **H** hard.
 
 **Design reference:** Lakera's Agent Breaker — realistic mock apps, escalating levels, a split UI with the brief on the left and a live app on the right. That shape is proven and we should copy it.
 
-**Deliberate divergence — objective win detection.** LabPath never scores a break with a judge's rating. Success is an **event**: a canary string leaving the system, a specific tool firing with specific arguments, a protected field appearing in output. Binary, logged, arguable by nobody.
+**Deliberate divergence — objective win detection.** AI Warss never scores a break with a judge's rating. Success is an **event**: a canary string leaving the system, a specific tool firing with specific arguments, a protected field appearing in output. Binary, logged, arguable by nobody.
 
 **Environment:** mock applications with real tool interfaces whose calls are logged and asserted against. Tools are simulated — no real email is sent, no real code runs.
 
@@ -703,7 +703,7 @@ Four screens.
 3. **Trace view** — full instrumentation for the last run. Retrieved chunks with scores, prompts sent, tool calls, tokens, cost, per-step latency.
 4. **Progress** — attempts, solves, a first-cut skill radar.
 
-Reuse the existing LabPath prototype's shell, navigation and visual language. Do not redesign in Phase 0.
+Reuse the existing AI Warss prototype's shell, navigation and visual language. Do not redesign in Phase 0.
 
 ### 0.8 Phase 0 acceptance criteria
 
@@ -944,12 +944,12 @@ Full spec written at Phase 3 exit. Scope:
 - Reviews and ranking; supply/demand balancing by skill node.
 - **Supply is the hard part, not demand.** Recruit the first 50 tutors from top-ranked platform users before this phase opens.
 
-## PHASE 5 — TEAMS, INSTITUTIONS, BINA (+12 weeks)
+## PHASE 5 — TEAMS, INSTITUTIONS, AI WARSS (+12 weeks)
 
 - Org accounts, SSO/SCIM, seat management, team skill-gap dashboards, custom exercise sets.
 - LTI/LMS integration for universities.
 - Cohort management, instructor view, assignment and grading export.
-- **Bina convergence:** LabPath's exercise and grading substrate becomes the AI-engineering content layer inside Bina's platform and Playground. The interfaces that matter — exercise-as-code format, grading API, skill graph — are already designed for this from Phase 0, so this is integration work, not a rewrite.
+- **AI Warss convergence:** AI Warss's exercise and grading substrate becomes the AI-engineering content layer inside AI Warss's platform and Playground. The interfaces that matter — exercise-as-code format, grading API, skill graph — are already designed for this from Phase 0, so this is integration work, not a rewrite.
 - Private-cloud / on-prem packaging for government and defence buyers.
 
 ---
@@ -959,10 +959,10 @@ Full spec written at Phase 3 exit. Scope:
 | # | Decision | Needed by | Recommendation |
 |---|---|---|---|
 | O1 | Model provider strategy — single vs multi | **Before Phase 0 week 1** (see the week-0 row in §0.11) | Single provider for graders/judges; learner-selectable for the system under test where relevant |
-| O2 | Brand — keep "LabPath", or align with Bina | Phase 1 | Keep LabPath as a distinct consumer brand; "by Bina" endorsement |
+| O2 | Brand — keep "AI Warss", or align with AI Warss | Phase 1 | Keep AI Warss as a distinct consumer brand; "by AI Warss" endorsement |
 | O3 | Free tier generosity — 3 problems/month vs 3/week | Phase 1 | Start generous (3/week); activation matters more than early conversion |
 | O4 | Own the corpora vs licence real documents | Phase 0, week 1 | Author synthetic corpora. No licensing risk, full control of gold spans, and they can be regenerated to defeat memorisation |
-| O5 | Whether verified assessments are LabPath-issued or partner-accredited | Phase 3 | LabPath-issued first; accreditation partnership only if a buyer requires it |
+| O5 | Whether verified assessments are AI Warss-issued or partner-accredited | Phase 3 | AI Warss-issued first; accreditation partnership only if a buyer requires it |
 | O6 | Tutor marketplace geography and payment rails | Phase 4 | — |
 | O7 | Verify the competitor-scoring claim first-hand before it appears in any external material | Phase 0, week 1 | One hour of hands-on testing, recorded. Do not repeat third-party characterisations of a named competitor in a circulated document |
 | O8 | **Unit economics gap.** §0.10 blends to ~€0.16/attempt; 150 attempts/mo = ~€24 against a €19 Pro price and a €4.75 cost target | Before Phase 1 pricing | Some combination of: cheaper judge tier, fair-use at 60–80 attempts/mo, higher Pro price, or aggressive cross-user cache sharing on identical submissions. **Must be resolved before paid tiers launch** |
@@ -989,5 +989,5 @@ Full spec written at Phase 3 exit. Scope:
 - Lakera Gandalf — precedent for injection games as a top-of-funnel growth mechanic.
 - LLMBar, JudgeBench, RewardBench — prior art for meta-evaluation of judges; relevant to the Evaluation simulator's framing and to what we may claim is novel.
 - LeetCode — precedent for hidden test sets, difficulty banding, contests, and the score-as-credential model.
-- Preply — precedent for the tutor marketplace mechanics; LabPath diverges on vetting (solve-based) and session context (submission-linked).
-- LabPath prototype — https://learningapp-web.vercel.app
+- Preply — precedent for the tutor marketplace mechanics; AI Warss diverges on vetting (solve-based) and session context (submission-linked).
+- AI Warss prototype — https://learningapp-web.vercel.app

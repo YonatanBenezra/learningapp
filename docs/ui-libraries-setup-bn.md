@@ -54,7 +54,7 @@ Hero/landing-এ optional background; workspace-এ sparingly (performance)।
 
 ## Theme + dark mode
 
-LabPath uses `data-theme="dark"` **and** `.dark` class (shadcn/Magic UI compatible).  
+AI Warss uses `data-theme="dark"` **and** `.dark` class (shadcn/Magic UI compatible).  
 Toggle: `applyTheme()` in `src/features/theme/theme.ts`.
 
 ## Import barrel

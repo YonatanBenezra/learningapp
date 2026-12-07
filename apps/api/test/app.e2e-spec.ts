@@ -14,7 +14,7 @@ describe('Health (e2e)', () => {
     return request(app.getHttpServer())
       .get('/api/health')
       .expect(200)
-      .expect({ status: 'ok', service: 'labpath-api' });
+      .expect({ status: 'ok', service: 'ai-warss-api' });
   });
 
   it('GET /api/health/ready reports postgres and redis', async () => {
@@ -24,7 +24,7 @@ describe('Health (e2e)', () => {
 
     expect([200, 503]).toContain(response.status);
     expect(response.body).toMatchObject({
-      service: 'labpath-api',
+      service: 'ai-warss-api',
       checks: {
         postgres: expect.stringMatching(/^(up|down)$/),
         redis: expect.stringMatching(/^(up|down)$/),

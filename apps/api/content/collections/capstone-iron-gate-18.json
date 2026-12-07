@@ -1,7 +1,7 @@
 {
   "slug": "capstone-iron-gate-18",
   "title": "Iron Gate — 18-Stage Production Marathon",
-  "description": "Capstone track framed as one mission (~2–3 hours): build and harden a RAG stack, then red-team and blue-team the assistant. Each stage is a graded LabPath exercise; the path preserves order and progress. Not a single combined grader (yet).",
+  "description": "Capstone track framed as one mission (~2–3 hours): build and harden a RAG stack, then red-team and blue-team the assistant. Each stage is a graded AI Warss exercise; the path preserves order and progress. Not a single combined grader (yet).",
   "version": 1,
   "estimatedMinutes": {
     "min": 120,

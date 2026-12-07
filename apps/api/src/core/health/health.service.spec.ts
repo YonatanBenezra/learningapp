@@ -14,7 +14,7 @@ describe('HealthService', () => {
   it('liveness does not depend on infra', () => {
     expect(service.liveness()).toEqual({
       status: 'ok',
-      service: 'labpath-api',
+      service: 'ai-warss-api',
     });
   });
 
@@ -24,7 +24,7 @@ describe('HealthService', () => {
 
     await expect(service.readiness()).resolves.toEqual({
       status: 'ok',
-      service: 'labpath-api',
+      service: 'ai-warss-api',
       checks: { postgres: 'up', redis: 'up' },
     });
   });
@@ -35,7 +35,7 @@ describe('HealthService', () => {
 
     await expect(service.readiness()).resolves.toEqual({
       status: 'unavailable',
-      service: 'labpath-api',
+      service: 'ai-warss-api',
       checks: { postgres: 'down', redis: 'up' },
     });
   });

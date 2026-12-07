@@ -6,7 +6,7 @@ import {
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
-import { LabpathLogo } from "@/components/brand/labpath-logo";
+import { AiWarssLogo } from "@/components/brand/ai-warss-logo";
 import { brand } from "@/config/brand";
 import { routes } from "@/config/routes";
 import { useAuthSession } from "@/features/auth/use-auth-session";
@@ -46,7 +46,7 @@ export function HubNavbar({ hubHref, hubSuffix, ariaLabel, items, primaryAction 
       <div className="lp-dash-htb-nav-inner">
         <div className="lp-dash-htb-nav-start">
           <Link href={hubHref} className="lp-dash-htb-nav-brand flex items-center gap-2" aria-label={brand.name}>
-            <LabpathLogo size="sm" showWordmark wordmarkClassName="max-sm:hidden" />
+            <AiWarssLogo size="sm" showWordmark wordmarkClassName="max-sm:hidden" />
             <span className="hub-nav-suffix hidden items-baseline font-normal text-platform-muted sm:inline-flex">
               {hubSuffix}
             </span>

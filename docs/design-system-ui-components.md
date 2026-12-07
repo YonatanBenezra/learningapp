@@ -1,6 +1,6 @@
 # UI components & navbar states (Figma handoff)
 
-Reference for the **LabPath marketing + catalog** shell. Tokens live in `apps/web/src/app/tokens.css` and `typography.css`. Implementation pass: **components first, then navbar states on home hero**.
+Reference for the **AI Warss marketing + catalog** shell. Tokens live in `apps/web/src/app/tokens.css` and `typography.css`. Implementation pass: **components first, then navbar states on home hero**.
 
 ---
 
@@ -8,7 +8,7 @@ Reference for the **LabPath marketing + catalog** shell. Tokens live in `apps/we
 
 | Component | Variants / states | Notes |
 |-----------|-------------------|--------|
-| **Logo lockup** | Wordmark + mark; light / on-tint | `LabpathLogo`, optional “by Bina” |
+| **Logo lockup** | Wordmark + mark; light / on-tint | `AiWarssLogo`, optional “by AI Warss” |
 | **Button primary** | Default, hover, disabled | Ember fill, `on-ember` text (light) |
 | **Button secondary** | Outline ember | Ghost on dark |
 | **Button ghost** | Text + subtle hover | “Sign in”, tertiary actions |

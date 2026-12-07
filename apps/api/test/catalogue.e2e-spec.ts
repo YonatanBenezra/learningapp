@@ -18,7 +18,7 @@ describe('Catalogue (e2e)', () => {
 
   beforeAll(async () => {
     app = await createApiApp();
-    cookies = await signIn(app, `catalogue-${Date.now()}@labpath.test`);
+    cookies = await signIn(app, `catalogue-${Date.now()}@ai-warss.test`);
   });
 
   afterAll(async () => {

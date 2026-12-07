@@ -1,5 +1,5 @@
 /* Flush with fixed navbar — no #141D2B strip (nav #1E2939 vs old hero bg) */
-html[data-workspace="catalog"]:has(.bina-hero) {
+html[data-workspace="catalog"]:has(.ai-warss-hero) {
   --lp-dash-nav-gap: 0;
 }
 
@@ -7,9 +7,9 @@ html[data-workspace="catalog"]:has(.bina-hero) {
  * Pull the section up under the fixed nav (full-bleed bg) but keep copy below the bar:
  * border-top ends up ~`-navH` in the viewport, so padding-top must be 2×navH for content to start at +navH.
  */
-.bina-hero {
+.ai-warss-hero {
   /* Space above hero photo (below nav) — push art + scrims down */
-  --bina-hero-media-inset-top: clamp(2.75rem, 8.5vw, 6rem);
+  --ai-warss-hero-media-inset-top: clamp(2.75rem, 8.5vw, 6rem);
   margin-top: calc(-1 * var(--lp-dash-nav-h, 85px));
   padding-top: calc(2 * var(--lp-dash-nav-h, 85px));
   background-color: var(--lp-home-section-bg, var(--lp-bg-canvas));
@@ -17,18 +17,18 @@ html[data-workspace="catalog"]:has(.bina-hero) {
 
 /**
  * Photo/scrim layers must not use `inset-0`: absolutely positioned children ignore
- * block padding, so they were flush under the nav. Offset `top` by --bina-hero-media-inset-top.
+ * block padding, so they were flush under the nav. Offset `top` by --ai-warss-hero-media-inset-top.
  */
-.bina-hero-media-layer {
+.ai-warss-hero-media-layer {
   position: absolute;
-  top: var(--bina-hero-media-inset-top);
+  top: var(--ai-warss-hero-media-inset-top);
   right: 0;
   bottom: 0;
   left: 0;
 }
 
 /* Same left edge as .lp-home-hiw-inner and other 1320px sections */
-.bina-hero-inner {
+.ai-warss-hero-inner {
   width: var(--lp-catalog-content-width);
   max-width: none;
   margin-inline: auto;
@@ -37,25 +37,25 @@ html[data-workspace="catalog"]:has(.bina-hero) {
 }
 
 /* Tighter hero: align copy to top (not vertically centered) so less dead space above How it works */
-.bina-hero-inner--layout {
+.ai-warss-hero-inner--layout {
   min-height: clamp(26rem, 58vh, 40rem);
-  /* Extra air below fixed nav + headline (in addition to `.bina-hero` 2× nav offset) */
+  /* Extra air below fixed nav + headline (in addition to `.ai-warss-hero` 2× nav offset) */
   padding-top: clamp(3.25rem, 9vw, 6rem);
   padding-bottom: clamp(2.25rem, 5vw, 3.25rem);
 }
 
 @media (max-width: 639px) {
-  .bina-hero-inner--layout {
+  .ai-warss-hero-inner--layout {
     min-height: min(32rem, 78svh);
   }
 }
 
-html:has(.bina-hero) .lp-site-nav--catalog {
+html:has(.ai-warss-hero) .lp-site-nav--catalog {
   box-shadow: none;
 }
 
 /* Scrim — lighter toward bottom so section canvas can show through */
-.bina-hero-overlay-scrim {
+.ai-warss-hero-overlay-scrim {
   background: linear-gradient(
     to bottom,
     rgb(0 0 0 / 38%) 0%,
@@ -66,7 +66,7 @@ html:has(.bina-hero) .lp-site-nav--catalog {
 }
 
 @media (max-width: 639px) {
-  .bina-hero-overlay-scrim {
+  .ai-warss-hero-overlay-scrim {
     background: linear-gradient(
       to bottom,
       rgb(0 0 0 / 52%) 0%,
@@ -78,32 +78,32 @@ html:has(.bina-hero) .lp-site-nav--catalog {
 
 /* Fade hero photo into the next section (--lp-bg-canvas) */
 /* Subtle photo entrance — keeps focus on copy; respects reduced motion */
-.bina-hero-bg-wrap {
+.ai-warss-hero-bg-wrap {
   z-index: 0;
 }
 
-.bina-hero-bg-img {
+.ai-warss-hero-bg-img {
   transform: scale(1.045);
   opacity: 0;
-  animation: bina-hero-bg-in 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: ai-warss-hero-bg-in 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
   /* Nudge focal crop slightly down vs default right/center */
   object-position: 78% 46%;
 }
 
 @media (max-width: 639px) {
-  .bina-hero-bg-img {
+  .ai-warss-hero-bg-img {
     object-position: 70% 48%;
   }
 }
 
-@keyframes bina-hero-bg-in {
+@keyframes ai-warss-hero-bg-in {
   to {
     opacity: 1;
     transform: scale(1);
   }
 }
 
-.bina-hero-blend-bottom {
+.ai-warss-hero-blend-bottom {
   z-index: 8;
   height: min(38vh, 360px);
   background: linear-gradient(
@@ -120,7 +120,7 @@ html:has(.bina-hero) .lp-site-nav--catalog {
   z-index: 1;
 }
 
-@keyframes bina-hero-rise {
+@keyframes ai-warss-hero-rise {
   from {
     opacity: 0;
     transform: translateY(14px);
@@ -132,27 +132,27 @@ html:has(.bina-hero) .lp-site-nav--catalog {
   }
 }
 
-.bina-hero-anim {
+.ai-warss-hero-anim {
   opacity: 0;
-  animation: bina-hero-rise 640ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: ai-warss-hero-rise 640ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-.bina-hero-anim-delay-1 {
+.ai-warss-hero-anim-delay-1 {
   animation-delay: 120ms;
 }
 
-.bina-hero-anim-delay-2 {
+.ai-warss-hero-anim-delay-2 {
   animation-delay: 220ms;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .bina-hero-bg-img {
+  .ai-warss-hero-bg-img {
     animation: none;
     opacity: 1;
     transform: none;
   }
 
-  .bina-hero-anim {
+  .ai-warss-hero-anim {
     animation: none;
     opacity: 1;
     transform: none;

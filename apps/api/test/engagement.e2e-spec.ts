@@ -26,7 +26,7 @@ describe('Engagement (e2e)', () => {
   });
 
   it('surfaces today’s drill as a published Easy exercise', async () => {
-    const cookies = await signIn(app, `drill-${Date.now()}@labpath.test`);
+    const cookies = await signIn(app, `drill-${Date.now()}@ai-warss.test`);
     const progress = await request(app.getHttpServer())
       .get('/api/me/progress?timezone=UTC')
       .set('Cookie', cookies)
@@ -61,7 +61,7 @@ describe('Engagement (e2e)', () => {
   });
 
   it('returns the same drill on repeat requests the same day', async () => {
-    const cookies = await signIn(app, `rotate-${Date.now()}@labpath.test`);
+    const cookies = await signIn(app, `rotate-${Date.now()}@ai-warss.test`);
     const first = await request(app.getHttpServer())
       .get('/api/me/progress?timezone=UTC')
       .set('Cookie', cookies)
@@ -75,7 +75,7 @@ describe('Engagement (e2e)', () => {
   });
 
   it('increments streak on a pass today and marks the drill complete', async () => {
-    const cookies = await signIn(app, `streak-inc-${Date.now()}@labpath.test`);
+    const cookies = await signIn(app, `streak-inc-${Date.now()}@ai-warss.test`);
     const me = await request(app.getHttpServer())
       .get('/api/me')
       .set('Cookie', cookies)
@@ -117,7 +117,7 @@ describe('Engagement (e2e)', () => {
   });
 
   it('does not increment streak or complete the drill on a fail', async () => {
-    const cookies = await signIn(app, `streak-fail-${Date.now()}@labpath.test`);
+    const cookies = await signIn(app, `streak-fail-${Date.now()}@ai-warss.test`);
     const me = await request(app.getHttpServer())
       .get('/api/me')
       .set('Cookie', cookies)
@@ -145,7 +145,7 @@ describe('Engagement (e2e)', () => {
   it('resets the streak when a calendar day is missed', async () => {
     const cookies = await signIn(
       app,
-      `streak-reset-${Date.now()}@labpath.test`,
+      `streak-reset-${Date.now()}@ai-warss.test`,
     );
     const me = await request(app.getHttpServer())
       .get('/api/me')
@@ -180,7 +180,7 @@ describe('Engagement (e2e)', () => {
   });
 
   it('accepts an IANA timezone and falls back to UTC when invalid', async () => {
-    const cookies = await signIn(app, `streak-tz-${Date.now()}@labpath.test`);
+    const cookies = await signIn(app, `streak-tz-${Date.now()}@ai-warss.test`);
     const me = await request(app.getHttpServer())
       .get('/api/me')
       .set('Cookie', cookies)
@@ -211,7 +211,7 @@ describe('Engagement (e2e)', () => {
   });
 
   it('caps solve history at the last N attempts', async () => {
-    const cookies = await signIn(app, `history-${Date.now()}@labpath.test`);
+    const cookies = await signIn(app, `history-${Date.now()}@ai-warss.test`);
     const me = await request(app.getHttpServer())
       .get('/api/me')
       .set('Cookie', cookies)

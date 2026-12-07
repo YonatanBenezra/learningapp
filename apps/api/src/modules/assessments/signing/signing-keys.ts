@@ -17,7 +17,7 @@ export type SigningKeyringConfig = {
   publicKeysJson: string;
 };
 
-export function generateDevSigningKeyring(keyId = 'labpath-dev-01'): {
+export function generateDevSigningKeyring(keyId = 'ai-warss-dev-01'): {
   activeKeyId: string;
   privateKeyDerBase64: string;
   publicKeysJson: string;
@@ -42,7 +42,7 @@ export function loadSigningKeyring(
   const publicKeys = parsePublicKeys(config.publicKeysJson);
   if (!publicKeys.has(config.activeKeyId)) {
     throw new Error(
-      `Active signing key ${config.activeKeyId} is missing from LABPATH_SIGNING_PUBLIC_KEYS`,
+      `Active signing key ${config.activeKeyId} is missing from AIWARSS_SIGNING_PUBLIC_KEYS`,
     );
   }
 
@@ -64,10 +64,10 @@ export function parsePublicKeys(json: string): Map<string, KeyObject> {
   try {
     parsed = JSON.parse(json);
   } catch {
-    throw new Error('LABPATH_SIGNING_PUBLIC_KEYS must be valid JSON');
+    throw new Error('AIWARSS_SIGNING_PUBLIC_KEYS must be valid JSON');
   }
   if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
-    throw new Error('LABPATH_SIGNING_PUBLIC_KEYS must be a JSON object');
+    throw new Error('AIWARSS_SIGNING_PUBLIC_KEYS must be a JSON object');
   }
 
   const map = new Map<string, KeyObject>();

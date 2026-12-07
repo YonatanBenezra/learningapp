@@ -1,5 +1,5 @@
-import { BinaHero } from "@/features/home/components/bina-hero";
+import { AiWarssHero } from "@/features/home/components/ai-warss-hero";
 
 export function HomeHero() {
-  return <BinaHero />;
+  return <AiWarssHero />;
 }

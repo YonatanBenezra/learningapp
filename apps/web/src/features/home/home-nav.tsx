@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
-import { LabpathLogo } from "@/components/brand/labpath-logo";
+import { AiWarssLogo } from "@/components/brand/ai-warss-logo";
 import { brand } from "@/config/brand";
 import { routes } from "@/config/routes";
 import { HomeNavAuthCta } from "@/components/layout/nav-auth-slot";
@@ -123,7 +123,7 @@ export function HomeNav() {
     <header ref={headerRef} className={headerClass}>
       <div className={`ag-nav${menuOpen ? " is-open" : ""}`}>
         <Link href={routes.home} className="ag-logo" aria-label={brand.name}>
-          <LabpathLogo size="sm" showWordmark wordmarkClassName="ag-logo-name" />
+          <AiWarssLogo size="sm" showWordmark wordmarkClassName="ag-logo-name" />
         </Link>
 
         <div className="ag-nav-end">

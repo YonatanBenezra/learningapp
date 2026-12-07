@@ -275,7 +275,7 @@ function contentPipelineGateway(): ModelGateway {
     complete: (input: { prompt: string }) =>
       Promise.resolve({
         text: `FAKE:deadbeef:${input.prompt.length}`,
-        modelVersion: 'labpath-fake-v1',
+        modelVersion: 'ai-warss-fake-v1',
         tokensIn: 1,
         tokensOut: 1,
         costEurMicros: 4,
@@ -284,7 +284,7 @@ function contentPipelineGateway(): ModelGateway {
     judge: () =>
       Promise.resolve({
         text: 'FAKE_JUDGE:deadbeef',
-        modelVersion: 'labpath-fake-judge-v1',
+        modelVersion: 'ai-warss-fake-judge-v1',
         tokensIn: 1,
         tokensOut: 1,
         costEurMicros: 4,

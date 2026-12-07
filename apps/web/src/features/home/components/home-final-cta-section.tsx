@@ -17,7 +17,7 @@ const E: Transition["ease"] = [0.2, 0, 0, 1];
 const HEADING = "Prove it on data you can\u2019t see.";
 const HEADING_WORDS = HEADING.split(/(\s+)/);
 
-const DOCS_HREF = "https://github.com/Bina-Labs/Labpath";
+const DOCS_HREF = "https://github.com/YonatanBenezra/learningapp";
 
 export function HomeFinalCtaSection() {
   const sectionRef = useRef<HTMLElement>(null);

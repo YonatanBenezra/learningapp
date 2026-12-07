@@ -74,7 +74,7 @@ describe('P1 prompt engineering grade (e2e)', () => {
 
   beforeAll(async () => {
     app = await createApiApp();
-    cookies = await signIn(app, `pe-grade-${Date.now()}@labpath.test`);
+    cookies = await signIn(app, `pe-grade-${Date.now()}@ai-warss.test`);
   });
 
   afterAll(async () => {

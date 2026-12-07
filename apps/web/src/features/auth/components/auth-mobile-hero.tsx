@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { motion, useReducedMotion } from "motion/react";
-import { LabpathLogoMark } from "@/components/brand/labpath-logo";
+import { AiWarssLogoMark } from "@/components/brand/ai-warss-logo";
 import { routes } from "@/config/routes";
 import { AuthEmbeddingField } from "./auth-embedding-field";
 
@@ -26,7 +26,7 @@ export function AuthMobileHero() {
         transition={{ duration: 0.55, ease: E }}
       >
         <Link href={routes.home} className="lp-auth-figma-logo-row">
-          <LabpathLogoMark />
+          <AiWarssLogoMark />
           <span className="lp-auth-figma-wordmark">AI Warss</span>
         </Link>
 
