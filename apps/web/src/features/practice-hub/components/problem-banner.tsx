@@ -32,7 +32,7 @@ export function ProblemBanner({ title, variant, className }: ProblemBannerProps)
           backgroundSize: "24px 24px",
         }}
       />
-      <p className="absolute inset-0 flex items-center justify-center px-4 text-center font-[family-name:var(--font-oswald)] text-[1.5rem] font-bold uppercase leading-tight tracking-tight text-platform-text">
+      <p className="absolute inset-0 flex items-center justify-center px-4 text-center font-[family-name:var(--font-oswald)] text-[1.5rem] font-bold uppercase leading-tight tracking-tight text-white drop-shadow-[0_1px_8px_rgba(0,0,0,0.45)]">
         {title.split(" ").slice(0, 4).join(" ")}
       </p>
     </div>

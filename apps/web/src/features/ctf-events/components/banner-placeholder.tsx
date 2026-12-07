@@ -33,7 +33,7 @@ export function BannerPlaceholder({ title, variant, className }: BannerPlacehold
       {variant === "lime-dark" ? (
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_30%,rgb(159_239_0_/_22%),transparent_55%)]" />
       ) : null}
-      <p className="absolute inset-0 flex items-center justify-center px-4 text-center font-[family-name:var(--font-oswald)] text-[2rem] font-bold uppercase leading-tight tracking-tight text-platform-text">
+      <p className="absolute inset-0 flex items-center justify-center px-4 text-center font-[family-name:var(--font-oswald)] text-[1.5rem] font-bold uppercase leading-tight tracking-tight text-white drop-shadow-[0_1px_8px_rgba(0,0,0,0.45)]">
         {title.split(" ").slice(0, 3).join(" ")}
       </p>
     </div>

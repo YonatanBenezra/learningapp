@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useState } from "react";
-import { Check, Lock, Swords } from "lucide-react";
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { Check, Lock, Search, Swords, Wrench, X } from "lucide-react";
 import { GlobalLoader } from "@/components/ui/global-loader";
 import { routes } from "@/config/routes";
 import { useAuthSession } from "@/features/auth/use-auth-session";
@@ -17,6 +17,8 @@ const VIA_LABEL: Record<NonNullable<LadderTool["via"]>, string> = {
   bought: "Unlocked early",
   level: "Won on a level",
 };
+
+type TrackFilter = "all" | "rag" | "g3" | "attacks";
 
 /** The first tool of a ladder the learner does not hold yet. */
 export function nextTool(track: ToolTrack): LadderTool | null {
@@ -56,8 +58,6 @@ function LadderStep({
           {tool.level ? `, level ${tool.level}` : ""}
         </p>
         {isNext ? (
-          // Only the next tool offers its actions here; a later one can be
-          // unlocked early from the workspace of an exercise that needs it.
           <div className="lp-ladder-actions">
             <Link href={routes.exercise(tool.teachesIn.slug)} className="lp-ladder-go">
               Earn it
@@ -86,7 +86,9 @@ function LadderCard({
     <section className="lp-ladder-card" aria-labelledby={`ladder-${track.id}`}>
       <header className="lp-ladder-card-head">
         <div>
-          <p className="lp-ladder-kicker">{track.id === "rag" ? "RAG simulator" : "Guardrails · G3"}</p>
+          <p className="lp-ladder-card-kicker">
+            {track.id === "rag" ? "RAG simulator" : "Guardrails · G3"}
+          </p>
           <h2 id={`ladder-${track.id}`}>{track.title}</h2>
         </div>
         <p className="lp-ladder-count">
@@ -125,7 +127,7 @@ function AttackCard({ track }: { track: AttackTrack }) {
     <section className="lp-ladder-card" aria-labelledby={`attack-${track.id}`}>
       <header className="lp-ladder-card-head">
         <div>
-          <p className="lp-ladder-kicker">Guardrails · {track.id.toUpperCase()}</p>
+          <p className="lp-ladder-card-kicker">Guardrails · {track.id.toUpperCase()}</p>
           <h2 id={`attack-${track.id}`}>{track.title}</h2>
         </div>
         <p className="lp-ladder-count">
@@ -163,6 +165,8 @@ export function ToolLadderView() {
   const { user, resolved } = useAuthSession();
   const [ladders, setLadders] = useState<ToolLadders | null>(null);
   const [failed, setFailed] = useState(false);
+  const [filter, setFilter] = useState<TrackFilter>("all");
+  const [query, setQuery] = useState("");
 
   useEffect(() => {
     document.documentElement.dataset.workspace = "dashboard";
@@ -197,6 +201,54 @@ export function ToolLadderView() {
     setLadders(await toolsApi.unlock(toolId));
   }, []);
 
+  const q = query.trim().toLowerCase();
+
+  const visibleTracks = useMemo(() => {
+    if (!ladders) {
+      return [];
+    }
+    return ladders.tracks.filter((track) => {
+      if (filter === "attacks") {
+        return false;
+      }
+      if (filter !== "all" && track.id !== filter) {
+        return false;
+      }
+      if (!q) {
+        return true;
+      }
+      if (track.title.toLowerCase().includes(q) || track.id.includes(q)) {
+        return true;
+      }
+      return track.tools.some(
+        (tool) =>
+          tool.title.toLowerCase().includes(q) ||
+          tool.blurb.toLowerCase().includes(q) ||
+          tool.teachesIn.title.toLowerCase().includes(q),
+      );
+    });
+  }, [filter, ladders, q]);
+
+  const visibleAttacks = useMemo(() => {
+    if (!ladders) {
+      return [];
+    }
+    if (filter !== "all" && filter !== "attacks") {
+      return [];
+    }
+    return ladders.attacks
+      .filter((track) => track.exercises.length > 0)
+      .filter((track) => {
+        if (!q) {
+          return true;
+        }
+        if (track.title.toLowerCase().includes(q) || track.id.includes(q)) {
+          return true;
+        }
+        return track.exercises.some((exercise) => exercise.title.toLowerCase().includes(q));
+      });
+  }, [filter, ladders, q]);
+
   if (!resolved || !user || (!ladders && !failed)) {
     return <GlobalLoader platform fullPage label="Loading your tools…" />;
   }
@@ -204,7 +256,12 @@ export function ToolLadderView() {
   if (!ladders) {
     return (
       <main className="lp-dash-figma-main lp-ladder-page">
-        <p className="lp-ladder-note">Could not load your tools. Refresh to try again.</p>
+        <div className="lp-ladder-empty">
+          <div className="lp-ladder-empty-card">
+            <h3>Could not load tools</h3>
+            <p>Refresh the page and try again when the API is available.</p>
+          </div>
+        </div>
       </main>
     );
   }
@@ -214,16 +271,26 @@ export function ToolLadderView() {
     0,
   );
   const total = ladders.tracks.reduce((sum, track) => sum + track.tools.length, 0);
+  const attackTracks = ladders.attacks.filter((track) => track.exercises.length > 0).length;
+
+  const tabs: { id: TrackFilter; label: string; count: number }[] = [
+    { id: "all", label: "All", count: ladders.tracks.length + attackTracks },
+    { id: "rag", label: "RAG", count: ladders.tracks.filter((t) => t.id === "rag").length },
+    { id: "g3", label: "Guardrails", count: ladders.tracks.filter((t) => t.id === "g3").length },
+    { id: "attacks", label: "Attack levels", count: attackTracks },
+  ];
+
+  const empty = visibleTracks.length === 0 && visibleAttacks.length === 0;
 
   return (
     <main className="lp-dash-figma-main lp-ladder-page">
       <header className="lp-ladder-head">
         <div>
+          <p className="lp-ladder-kicker">Toolkit</p>
           <h1>Your tools</h1>
           <p>
-            Every simulator starts with one or two controls. Each exercise you solve hands you the
-            tool it teaches; a locked tool shows where it unlocks, or you can unlock it early for{" "}
-            {ladders.cost} rating points.
+            Every simulator starts with a few controls. Solve the teaching lab to earn the next tool,
+            or unlock it early for {ladders.cost} rating points.
           </p>
         </div>
         <dl className="lp-ladder-stats">
@@ -235,32 +302,105 @@ export function ToolLadderView() {
             </dd>
           </div>
           <div>
-            <dt>Points spent on tools</dt>
+            <dt>Points spent</dt>
             <dd>{ladders.spent}</dd>
           </div>
         </dl>
       </header>
-      <div className="lp-ladder-grid">
-        {ladders.tracks.map((track) => (
-          <LadderCard key={track.id} track={track} cost={ladders.cost} onUnlock={unlock} />
-        ))}
-      </div>
-      {ladders.attacks.some((track) => track.exercises.length > 0) ? (
-        <>
-          <h2 className="lp-ladder-section">Attack levels</h2>
-          <p className="lp-ladder-note">
-            Direct and indirect injection keep their three levels per exercise; every level you beat
-            is a badge.
-          </p>
-          <div className="lp-ladder-grid">
-            {ladders.attacks
-              .filter((track) => track.exercises.length > 0)
-              .map((track) => (
-                <AttackCard key={track.id} track={track} />
-              ))}
+
+      <div className="lp-ladder-toolbar">
+        <div className="lp-ladder-filters" role="tablist" aria-label="Filter tools">
+          <div className="lp-ladder-filter-track">
+            {tabs.map((tab) => {
+              const active = filter === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  className={cn(
+                    "lp-ladder-tab",
+                    active ? "lp-ladder-tab--active" : "lp-ladder-tab--idle",
+                  )}
+                  onClick={() => setFilter(tab.id)}
+                >
+                  <span>{tab.label}</span>
+                  <span
+                    className={cn(
+                      "lp-ladder-tab-count",
+                      active && "lp-ladder-tab-count--active",
+                    )}
+                  >
+                    {tab.count}
+                  </span>
+                </button>
+              );
+            })}
           </div>
+        </div>
+
+        <label className="lp-ladder-search-wrap">
+          <Search className="lp-ladder-search-icon" strokeWidth={2.25} aria-hidden />
+          <span className="sr-only">Search tools</span>
+          <input
+            type="search"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="Search tools, labs, tracks…"
+            className="lp-ladder-search"
+          />
+          {query ? (
+            <button
+              type="button"
+              className="lp-ladder-search-clear"
+              aria-label="Clear search"
+              onClick={() => setQuery("")}
+            >
+              <X className="size-3.5" strokeWidth={2.4} aria-hidden />
+            </button>
+          ) : null}
+        </label>
+      </div>
+
+      {empty ? (
+        <div className="lp-ladder-empty">
+          <div className="lp-ladder-empty-card">
+            <Wrench className="mb-3 size-6 text-[#FF4D4D]" strokeWidth={2.1} aria-hidden />
+            <h3>No tools match</h3>
+            <p>Try another filter or clear your search to see your ladders again.</p>
+          </div>
+        </div>
+      ) : (
+        <>
+          {visibleTracks.length > 0 ? (
+            <div className="lp-ladder-grid">
+              {visibleTracks.map((track) => (
+                <LadderCard key={track.id} track={track} cost={ladders.cost} onUnlock={unlock} />
+              ))}
+            </div>
+          ) : null}
+
+          {visibleAttacks.length > 0 ? (
+            <>
+              {filter === "all" ? (
+                <>
+                  <h2 className="lp-ladder-section">Attack levels</h2>
+                  <p className="lp-ladder-note">
+                    Direct and indirect injection keep their levels per exercise — every level you
+                    beat is a badge.
+                  </p>
+                </>
+              ) : null}
+              <div className="lp-ladder-grid">
+                {visibleAttacks.map((track) => (
+                  <AttackCard key={track.id} track={track} />
+                ))}
+              </div>
+            </>
+          ) : null}
         </>
-      ) : null}
+      )}
     </main>
   );
 }

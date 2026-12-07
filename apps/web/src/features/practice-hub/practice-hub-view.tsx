@@ -36,7 +36,7 @@ export function PracticeHubView() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const tab = parseTab(searchParams.get("tab"));
-  const [query, setQuery] = useState("");
+  const [query, setQuery] = useState(() => searchParams.get("q")?.trim() ?? "");
   const { user: sessionUser, resolved: sessionResolved } = useAuthSession();
   const { problems, error, loading } = usePracticeProblems();
 
@@ -77,12 +77,18 @@ export function PracticeHubView() {
 
   return (
     <main className="lp-dash-figma-main lp-practice-hub !gap-0 !pb-16 !pt-6">
-      <ProblemTabs tab={tab} counts={tabCounts ?? undefined} onTab={setTab} />
-      <ProblemSearch
-        value={query}
-        onChange={setQuery}
-        placeholder={SEARCH_PLACEHOLDER[tab]}
-      />
+      <div className="lp-practice-hub-toolbar flex flex-row items-center gap-3">
+        <div className="min-w-0 shrink overflow-hidden">
+          <ProblemTabs tab={tab} counts={tabCounts ?? undefined} onTab={setTab} />
+        </div>
+        <div className="ml-auto shrink-0">
+          <ProblemSearch
+            value={query}
+            onChange={setQuery}
+            placeholder={SEARCH_PLACEHOLDER[tab]}
+          />
+        </div>
+      </div>
       {error ? (
         <p className="py-16 text-center text-sm text-platform-muted">
           Could not load problems. Check the API and refresh.

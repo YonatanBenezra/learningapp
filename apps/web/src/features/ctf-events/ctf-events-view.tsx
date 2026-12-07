@@ -74,17 +74,23 @@ export function CtfEventsView() {
 
   return (
     <main className="lp-dash-figma-main lp-ctf-events !gap-0 !pb-16 !pt-6">
-      <EventTabs tab={tab} counts={tabCounts ?? undefined} onTab={setTab} />
+      <div className="lp-ctf-toolbar flex flex-row items-center gap-3">
+        <div className="min-w-0 shrink overflow-hidden">
+          <EventTabs tab={tab} counts={tabCounts ?? undefined} onTab={setTab} />
+        </div>
+        <div className="ml-auto shrink-0">
+          <EventSearch
+            value={query}
+            onChange={setQuery}
+            placeholder={SEARCH_PLACEHOLDER[tab]}
+          />
+        </div>
+      </div>
       {apiFailed ? (
-        <p className="mt-4 rounded border border-platform-border bg-platform-card px-3 py-2 text-sm text-platform-muted">
+        <p className="mt-4 rounded-sm border border-platform-border bg-platform-card px-3 py-2 text-sm text-platform-muted">
           Could not reach the contest API. Refresh when the API is back.
         </p>
       ) : null}
-      <EventSearch
-        value={query}
-        onChange={setQuery}
-        placeholder={SEARCH_PLACEHOLDER[tab]}
-      />
       {error ? (
         <p className="py-16 text-center text-sm text-platform-muted">
           Could not load contests. Check the API and refresh.

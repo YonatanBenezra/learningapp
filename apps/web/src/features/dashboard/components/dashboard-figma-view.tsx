@@ -214,88 +214,103 @@ export function DashboardFigmaView() {
 
   return (
     <div className="lp-dash-figma-page">
-      <div className="lp-dash-figma-main">
-        <header className="lp-dash-htb-welcome">
-          <div>
-            <h1 className="lp-dash-htb-welcome-title">Welcome, {welcomeHandle}</h1>
+      <div className="lp-dash-figma-main flex w-full flex-col gap-8 lg:gap-10">
+        {/* Content — welcome + recommendations */}
+        <section className="flex flex-col gap-6" aria-label="Overview">
+          <header className="lp-dash-htb-welcome">
+            <p className="lp-dash-htb-welcome-kicker">Dashboard</p>
+            <h1 className="lp-dash-htb-welcome-title">
+              Welcome, <span className="lp-dash-htb-welcome-name">{welcomeHandle}</span>
+            </h1>
             <p className="lp-dash-htb-welcome-role">
-              Your title:{" "}
               {designation ? (
-                <span className="lp-dash-htb-welcome-role-accent font-medium">{designation}</span>
+                <>
+                  <span className="lp-dash-htb-welcome-role-label">Title</span>
+                  <span className="lp-dash-htb-welcome-role-accent">{designation}</span>
+                </>
               ) : (
                 <Link
                   href={`${routes.dashboardSettings}#career`}
-                  className="lp-dash-htb-welcome-role-accent font-medium underline decoration-[#FF4D4D]/35 underline-offset-2 hover:decoration-[#FF4D4D]/70"
+                  className="lp-dash-htb-welcome-role-accent"
                 >
-                  Add in settings
+                  Add your title in settings
                 </Link>
-              )}{" "}
+              )}
+              <span className="lp-dash-htb-welcome-sep" aria-hidden>
+                ·
+              </span>
               <Link href={routes.dashboardProfile} className="lp-dash-htb-welcome-add">
-                + add focus areas
+                Add focus areas
               </Link>
             </p>
-          </div>
-          {profileSlug && user.profile?.published ? (
-            <Link href={routes.profile(profileSlug)} className="lp-dash-figma-btn lp-dash-figma-btn--ghost">
-              View Profile
-            </Link>
-          ) : (
-            <Link href={routes.account} className="lp-dash-figma-btn lp-dash-figma-btn--ghost">
-              View Profile
-            </Link>
-          )}
-        </header>
+          </header>
 
-        <section className="lp-dash-htb-recommended" aria-labelledby="dash-recommended-title">
-          <div className="lp-dash-htb-recommended-header">
-            <h2 id="dash-recommended-title" className="lp-dash-htb-section-title">
-              Recommended for you
-            </h2>
-            <div className="lp-dash-htb-rec-scroll-group" role="group" aria-label="Scroll recommendations">
-              <button
-                type="button"
-                className="lp-dash-htb-rec-scroll-btn"
-                onClick={() => scrollRecommended(-1)}
-                disabled={!canScrollRecLeft}
-                aria-label="Scroll recommendations left"
+          <section className="lp-dash-htb-recommended" aria-labelledby="dash-recommended-title">
+            <div className="lp-dash-htb-recommended-header mb-3 flex items-center justify-between gap-3">
+              <h2
+                id="dash-recommended-title"
+                className="lp-dash-htb-section-title text-sm font-semibold tracking-wide"
               >
-                <ChevronLeft size={20} strokeWidth={2.25} aria-hidden />
-              </button>
-              <button
-                type="button"
-                className="lp-dash-htb-rec-scroll-btn"
-                onClick={() => scrollRecommended(1)}
-                disabled={!canScrollRecRight}
-                aria-label="Scroll recommendations right"
+                Recommended for you
+              </h2>
+              <div
+                className="lp-dash-htb-rec-scroll-group"
+                role="group"
+                aria-label="Scroll recommendations"
               >
-                <ChevronRight size={20} strokeWidth={2.25} aria-hidden />
-              </button>
+                <button
+                  type="button"
+                  className="lp-dash-htb-rec-scroll-btn"
+                  onClick={() => scrollRecommended(-1)}
+                  disabled={!canScrollRecLeft}
+                  aria-label="Scroll recommendations left"
+                >
+                  <ChevronLeft size={20} strokeWidth={2.25} aria-hidden />
+                </button>
+                <button
+                  type="button"
+                  className="lp-dash-htb-rec-scroll-btn"
+                  onClick={() => scrollRecommended(1)}
+                  disabled={!canScrollRecRight}
+                  aria-label="Scroll recommendations right"
+                >
+                  <ChevronRight size={20} strokeWidth={2.25} aria-hidden />
+                </button>
+              </div>
             </div>
-          </div>
-          <div ref={recommendedTrackRef} className="lp-dash-htb-recommended-track">
-            {recommended.map((ex, i) => (
-              <Link
-                key={ex.slug}
-                href={routes.exercise(ex.slug)}
-                className={`lp-dash-htb-rec-card lp-dash-htb-rec-card--${i % RECOMMENDED_CARD_VARIANTS}`}
-              >
-                <div className="lp-dash-htb-rec-card-head">
-                  <span className="lp-dash-htb-rec-badge">
-                    {ex.simulator === "rag" ? "MODULE" : ex.simulator === "guardrails" ? "LAB" : "CHALLENGE"}
-                  </span>
-                  <RecommendedCardIcon slug={ex.slug} />
-                </div>
-                <p className="lp-dash-htb-rec-title">{ex.title}</p>
-                <p className="lp-dash-htb-rec-meta">
-                  {ex.difficulty === "E" ? "Easy" : ex.difficulty === "M" ? "Medium" : "Hard"}
-                </p>
-              </Link>
-            ))}
-          </div>
+            <div ref={recommendedTrackRef} className="lp-dash-htb-recommended-track">
+              {recommended.map((ex, i) => (
+                <Link
+                  key={ex.slug}
+                  href={routes.exercise(ex.slug)}
+                  className={`lp-dash-htb-rec-card lp-dash-htb-rec-card--${i % RECOMMENDED_CARD_VARIANTS}`}
+                >
+                  <div className="lp-dash-htb-rec-card-head">
+                    <span className="lp-dash-htb-rec-badge">
+                      {ex.simulator === "rag"
+                        ? "MODULE"
+                        : ex.simulator === "guardrails"
+                          ? "LAB"
+                          : "CHALLENGE"}
+                    </span>
+                    <RecommendedCardIcon slug={ex.slug} />
+                  </div>
+                  <p className="lp-dash-htb-rec-title">{ex.title}</p>
+                  <p className="lp-dash-htb-rec-meta">
+                    {ex.difficulty === "E" ? "Easy" : ex.difficulty === "M" ? "Medium" : "Hard"}
+                  </p>
+                </Link>
+              ))}
+            </div>
+          </section>
         </section>
 
+        {/* Content-2 — products */}
         <section className="lp-dash-htb-products" aria-labelledby="dash-products-title">
-          <h2 id="dash-products-title" className="lp-dash-htb-section-title">
+          <h2
+            id="dash-products-title"
+            className="lp-dash-htb-section-title mb-3 text-sm font-semibold tracking-wide"
+          >
             Products
           </h2>
           <div className="lp-dash-htb-products-grid">

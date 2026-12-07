@@ -49,6 +49,43 @@ html[data-theme="dark"] .lp-theme-sun {
   opacity: 1;
 }
 
+/* Dashboard topbar — light / system / dark pill (teal accent) */
+.lp-theme-topbar {
+  --lp-theme-topbar-accent: #ff4d4d;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.15rem;
+  padding: 0.2rem;
+  border-radius: 999px;
+  background: #1c2430;
+  border: 1px solid rgb(255 255 255 / 6%);
+}
+
+.lp-theme-topbar-btn {
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--lp-theme-topbar-accent);
+  cursor: pointer;
+  transition:
+    color 0.15s ease,
+    background-color 0.15s ease;
+}
+
+.lp-theme-topbar-btn:hover {
+  background: rgb(255 255 255 / 5%);
+}
+
+.lp-theme-topbar-btn.is-active {
+  background: var(--lp-theme-topbar-accent);
+  color: #121212;
+}
+
 .lp-theme-segment {
   display: inline-flex;
   align-items: center;

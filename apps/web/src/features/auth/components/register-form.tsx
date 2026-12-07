@@ -9,7 +9,6 @@ import { postAuthPath, routes } from "@/config/routes";
 import { authApi } from "@/features/auth/auth-api";
 import { setAuthenticatedUser } from "@/features/auth/auth-session";
 import { authToastError, authToastSuccess } from "@/features/auth/auth-toast";
-import { AuthSocial } from "./auth-social";
 import "../auth.css";
 
 export function RegisterForm() {
@@ -145,7 +144,6 @@ function RegisterFormFields() {
           </p>
         ) : null}
       </form>
-      <AuthSocial />
       <p className="lc-auth-card-foot">
         Already have an account? <Link href={routes.login}>Sign in</Link>
       </p>

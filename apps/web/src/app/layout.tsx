@@ -1,22 +1,15 @@
 import type { Metadata } from "next";
-import { Caveat, DM_Sans, Instrument_Serif } from "next/font/google";
+import { Caveat, Instrument_Serif } from "next/font/google";
 import Script from "next/script";
 import { AppToaster } from "@/components/ui/app-toaster";
 import { PostHogProvider } from "@/components/providers/posthog-provider";
 import { QueryProvider } from "@/components/providers/query-provider";
 import { RootNav } from "@/components/layout/root-nav";
 import { brand } from "@/config/brand";
-import { adobeFontsKitId } from "@/config/fonts";
+import { wixMadeforText } from "@/config/app-fonts";
 import { themeInitPublicPath } from "@/features/theme/theme-script";
 import "./globals.css";
 import { cn } from "@/lib/utils";
-
-const dmSans = DM_Sans({
-  variable: "--font-dm-sans",
-  subsets: ["latin"],
-  weight: ["400"],
-  display: "swap",
-});
 
 const instrumentSerif = Instrument_Serif({
   variable: "--font-instrument-serif",
@@ -55,21 +48,14 @@ export default function RootLayout({
       suppressHydrationWarning
       data-theme="dark"
       className={cn(
-        "dark h-full antialiased font-sans",
-        dmSans.variable,
+        "dark h-full antialiased font-sans text-base",
+        wixMadeforText.variable,
+        wixMadeforText.className,
         instrumentSerif.variable,
         caveat.variable,
       )}
     >
-      <head>
-        {adobeFontsKitId ? (
-          <link
-            rel="stylesheet"
-            href={`https://use.typekit.net/${adobeFontsKitId}.css`}
-          />
-        ) : null}
-      </head>
-      <body className="flex min-h-full flex-col font-sans">
+      <body className="flex min-h-full flex-col font-sans text-base">
         <Script id="ai-warss-theme-init" src={themeInitPublicPath} strategy="beforeInteractive" />
         <QueryProvider>
           <PostHogProvider>

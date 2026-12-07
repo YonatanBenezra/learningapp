@@ -97,6 +97,22 @@
   --sidebar-accent-foreground: oklch(0.205 0 0);
   --sidebar-border: oklch(0.922 0 0);
   --sidebar-ring: oklch(0.708 0 0);
+
+  /* Platform / Practice surfaces (dark default; light overrides below) */
+  --platform-page: #101927;
+  --platform-card: #151f2e;
+  --platform-input: #1e2939;
+  --platform-border: #1e2939;
+  --platform-text: #f4f4f4;
+  --platform-muted: #8799b5;
+  --platform-accent: #ff4d4d;
+  --platform-accent-on: #121c2b;
+  --platform-danger: #ff5c5c;
+  --platform-card-hover: #1a2537;
+  --platform-badge-featured-bg: #0f3b2b;
+  --platform-badge-featured-text: #2ee59d;
+  --platform-badge-mcp-bg: #2a3445;
+  --platform-badge-mcp-text: #a4b1c6;
 }
 
 html[data-theme="dark"] {
@@ -124,6 +140,38 @@ html[data-theme="dark"] {
   --background: var(--color-bg);
   --foreground: var(--color-ink);
   color-scheme: dark;
+
+  --platform-page: #101927;
+  --platform-card: #151f2e;
+  --platform-input: #1e2939;
+  --platform-border: #1e2939;
+  --platform-text: #f4f4f4;
+  --platform-muted: #8799b5;
+  --platform-accent: #ff4d4d;
+  --platform-accent-on: #121c2b;
+  --platform-danger: #ff5c5c;
+  --platform-card-hover: #1a2537;
+  --platform-badge-featured-bg: #0f3b2b;
+  --platform-badge-featured-text: #2ee59d;
+  --platform-badge-mcp-bg: #2a3445;
+  --platform-badge-mcp-text: #a4b1c6;
+}
+
+html[data-theme="light"] {
+  --platform-page: #ffffff;
+  --platform-card: #ffffff;
+  --platform-input: #f1f5f9;
+  --platform-border: #e2e8f0;
+  --platform-text: #0f172a;
+  --platform-muted: #475569;
+  --platform-accent: #ff4d4d;
+  --platform-accent-on: #ffffff;
+  --platform-danger: #e11d48;
+  --platform-card-hover: #f8fafc;
+  --platform-badge-featured-bg: #dcfce7;
+  --platform-badge-featured-text: #15803d;
+  --platform-badge-mcp-bg: #eef2f7;
+  --platform-badge-mcp-text: #334155;
 }
 
 @theme inline {
@@ -152,20 +200,20 @@ html[data-theme="dark"] {
   --color-arena-lime-fg: var(--arena-lime-fg);
   --height-dash-nav: 3.25rem;
   --height-platform-topbar: 60px;
-  --color-platform-page: #101927;
-  --color-platform-card: #151f2e;
-  --color-platform-input: #1e2939;
-  --color-platform-border: #1e2939;
-  --color-platform-text: #f4f4f4;
-  --color-platform-muted: #8799b5;
-  --color-platform-accent: #ff4d4d;
-  --color-platform-accent-on: #121c2b;
-  --color-platform-danger: #ff5c5c;
-  --color-platform-card-hover: #1a2537;
-  --color-platform-badge-featured-bg: #0f3b2b;
-  --color-platform-badge-featured-text: #2ee59d;
-  --color-platform-badge-mcp-bg: #2a3445;
-  --color-platform-badge-mcp-text: #a4b1c6;
+  --color-platform-page: var(--platform-page);
+  --color-platform-card: var(--platform-card);
+  --color-platform-input: var(--platform-input);
+  --color-platform-border: var(--platform-border);
+  --color-platform-text: var(--platform-text);
+  --color-platform-muted: var(--platform-muted);
+  --color-platform-accent: var(--platform-accent);
+  --color-platform-accent-on: var(--platform-accent-on);
+  --color-platform-danger: var(--platform-danger);
+  --color-platform-card-hover: var(--platform-card-hover);
+  --color-platform-badge-featured-bg: var(--platform-badge-featured-bg);
+  --color-platform-badge-featured-text: var(--platform-badge-featured-text);
+  --color-platform-badge-mcp-bg: var(--platform-badge-mcp-bg);
+  --color-platform-badge-mcp-text: var(--platform-badge-mcp-text);
   --width-ctf-content: min(1320px, calc(100% - var(--lp-catalog-gutter, 2.5rem)));
   --color-background: var(--background);
   --color-foreground: var(--foreground);

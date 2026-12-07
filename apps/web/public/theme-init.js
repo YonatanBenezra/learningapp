@@ -2,7 +2,13 @@
   try {
     var k = "ai-warss-theme";
     var t = localStorage.getItem(k);
-    var theme = t === "light" || t === "dark" ? t : "dark";
+    var pref = t === "light" || t === "dark" || t === "system" ? t : "dark";
+    var theme =
+      pref === "system"
+        ? window.matchMedia("(prefers-color-scheme: light)").matches
+          ? "light"
+          : "dark"
+        : pref;
     var r = document.documentElement;
     r.setAttribute("data-theme", theme);
     r.classList.toggle("dark", theme === "dark");

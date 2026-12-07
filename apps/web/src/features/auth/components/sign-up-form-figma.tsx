@@ -12,11 +12,9 @@ import { setAuthenticatedUser } from "@/features/auth/auth-session";
 import { authToastError } from "@/features/auth/auth-toast";
 import {
   AuthCheckbox,
-  AuthEmailDivider,
   AuthField,
   AuthFormIntro,
   AuthInlineError,
-  AuthOAuthRow,
   AuthPasswordToggle,
   AuthSubmitButton,
   AuthTextInput,
@@ -125,9 +123,6 @@ function SignUpFormInner() {
         subtitle="Your first graded set takes about 15 minutes."
         subtitleShort="About 15 minutes to your first graded set."
       />
-      <AuthOAuthRow index={1} />
-      <AuthEmailDivider index={2} />
-
       <motion.form
         className="flex flex-col gap-5"
         onSubmit={onSubmit}

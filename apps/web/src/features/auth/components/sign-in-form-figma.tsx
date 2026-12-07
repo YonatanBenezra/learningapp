@@ -11,11 +11,9 @@ import { setAuthenticatedUser } from "@/features/auth/auth-session";
 import { authToastError } from "@/features/auth/auth-toast";
 import {
   AuthCheckbox,
-  AuthEmailDivider,
   AuthField,
   AuthFormIntro,
   AuthInlineError,
-  AuthOAuthRow,
   AuthPasswordToggle,
   AuthSubmitButton,
   AuthTextInput,
@@ -80,9 +78,6 @@ function SignInFormInner() {
         subtitle="Pick up where you left off. Your runs and traces are waiting."
         subtitleShort="Your runs and traces are waiting."
       />
-      <AuthOAuthRow index={1} />
-      <AuthEmailDivider index={2} />
-
       <motion.form
         className="flex flex-col gap-5"
         onSubmit={onSubmit}
