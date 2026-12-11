@@ -21,9 +21,7 @@ function GradeDiamond({ filled }: { filled: boolean }) {
     <span
       className={cn(
         "inline-block size-3 rotate-45 rounded-[1px]",
-        filled
-          ? "bg-[#F4F4F4]"
-          : "border-[1.5px] border-[#C5CFDD] bg-[#8799B5]/60",
+        filled ? "lp-level-diamond-filled" : "lp-level-diamond-empty",
       )}
       aria-hidden
     />
@@ -49,9 +47,6 @@ export function LevelCard({
         "lp-level-card relative h-[196px] w-full max-w-[760px] overflow-hidden rounded-lg p-6",
         className,
       )}
-      style={{
-        background: "linear-gradient(90deg, #1A2436 0%, #222D41 55%, #2B3547 100%)",
-      }}
     >
       <div
         className="pointer-events-none absolute inset-0"
@@ -64,14 +59,8 @@ export function LevelCard({
         }}
         aria-hidden
       />
-      <span
-        className="pointer-events-none absolute left-[38%] top-5 size-2.5 rounded-full bg-[#2E394C]"
-        aria-hidden
-      />
-      <span
-        className="pointer-events-none absolute left-3 top-1/2 size-2.5 -translate-y-1/2 rotate-45 bg-[#2E394C]"
-        aria-hidden
-      />
+      <span className="lp-level-dot pointer-events-none absolute left-[38%] top-5 size-2.5 rounded-full" aria-hidden />
+      <span className="lp-level-dot pointer-events-none absolute left-3 top-1/2 size-2.5 -translate-y-1/2 rotate-45" aria-hidden />
 
       <div className="relative flex h-full items-center gap-6">
         <div className="flex w-[250px] shrink-0 items-center justify-center">
@@ -81,14 +70,14 @@ export function LevelCard({
         <div className="min-w-0 flex-1">
           <div className="flex items-end gap-6">
             <div className="flex w-[70px] shrink-0 items-baseline gap-2">
-              <span className="text-base font-medium text-[#8799B5]">Lvl</span>
-              <span className="text-[26px] font-semibold leading-none text-[#F4F4F4]">{level}</span>
+              <span className="lp-level-muted text-base font-medium">Lvl</span>
+              <span className="lp-level-ink text-[26px] font-semibold leading-none">{level}</span>
             </div>
 
             <div className="min-w-0 flex-1">
               <div className="flex items-center justify-between gap-3">
                 <div className="flex items-center gap-2">
-                  <span className="text-[13px] font-medium text-[#F4F4F4]">Level</span>
+                  <span className="lp-level-ink text-[13px] font-medium">Level</span>
                   <span
                     className="inline-flex h-[14px] w-4 items-center justify-center rounded-[3px] bg-[#9F6BFF] text-[9px] font-bold leading-none text-white"
                     aria-hidden
@@ -97,14 +86,14 @@ export function LevelCard({
                   </span>
                 </div>
                 <span
-                  className="text-xs text-[#8799B5]"
+                  className="lp-level-muted text-xs"
                   style={{ fontFamily: "var(--font-roboto-mono, ui-monospace, monospace)" }}
                 >
                   {xp}/{xpMax}
                 </span>
               </div>
               <div
-                className="mt-2 h-[4px] overflow-hidden rounded-[2px] bg-[#3A4559]"
+                className="lp-level-track mt-2 h-[4px] overflow-hidden rounded-[2px]"
                 role="progressbar"
                 aria-valuenow={xp}
                 aria-valuemin={0}
@@ -120,25 +109,19 @@ export function LevelCard({
           </div>
 
           <div className="mt-7 flex h-[82px] gap-2">
-            <div
-              className="flex flex-[2] flex-col justify-center rounded-md px-4 py-5"
-              style={{ background: "rgba(16,25,39,0.45)" }}
-            >
-              <p className="text-lg font-medium text-[#F4F4F4]">{rankName}</p>
-              <p className="mt-1.5 text-xs text-[#8799B5]">
+            <div className="lp-level-panel flex flex-[2] flex-col justify-center rounded-md px-4 py-5">
+              <p className="lp-level-ink text-lg font-medium">{rankName}</p>
+              <p className="lp-level-muted mt-1.5 text-xs">
                 {points === undefined ? "Rank" : `Rank · ${points.toLocaleString("en-US")} points`}
               </p>
             </div>
-            <div
-              className="flex flex-1 flex-col items-start justify-center rounded-md px-4 py-5"
-              style={{ background: "rgba(16,25,39,0.45)" }}
-            >
+            <div className="lp-level-panel flex flex-1 flex-col items-start justify-center rounded-md px-4 py-5">
               <div className="flex gap-3" aria-label={`Grade ${filledGrade} out of 3`}>
                 {[0, 1, 2].map((i) => (
                   <GradeDiamond key={i} filled={i < filledGrade} />
                 ))}
               </div>
-              <p className="mt-3 text-xs text-[#8799B5]">Grade</p>
+              <p className="lp-level-muted mt-3 text-xs">Grade</p>
             </div>
           </div>
         </div>

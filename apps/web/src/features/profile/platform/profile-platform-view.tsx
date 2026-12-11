@@ -1,7 +1,6 @@
 "use client";
 
 import { Fragment } from "react";
-import { Flame, Shield } from "lucide-react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
@@ -14,9 +13,12 @@ import {
   GhostAddButton,
   PlatformCard,
   ProfileHeader,
+  ProfileQuickStats,
   ProfileTabs,
+  type ProfileTabId,
 } from "@/features/profile/platform/components/profile-header";
-import { LevelCard } from "@/features/profile/platform/components/level-card";
+import { ProfileSidebar } from "@/features/profile/platform/components/profile-sidebar";
+import { ProfileSkillsBoard } from "@/features/profile/platform/components/profile-skills-board";
 import { AddItemModal, EditProfileModal } from "@/features/profile/platform/components/platform-modals";
 import { XpActivityCard } from "@/features/profile/platform/components/xp-activity-card";
 import { brand } from "@/config/brand";
@@ -30,22 +32,8 @@ import type { AddItemKind, ProfileWorkspace } from "@/features/profile/platform/
 import { FILLED_PREVIEW_WORKSPACE } from "@/features/profile/platform/types";
 import { ApiError } from "@/lib/api-client";
 import type { User } from "@/types/user";
-
-function ChipList({ items }: { items: string[] }) {
-  if (items.length === 0) return null;
-  return (
-    <div className="flex flex-wrap gap-2">
-      {items.map((item) => (
-        <span
-          key={item}
-          className="rounded-full bg-platform-input px-3 py-1 text-xs font-medium text-platform-text"
-        >
-          {item}
-        </span>
-      ))}
-    </div>
-  );
-}
+import "@/features/account-hub/account-hub.css";
+import "./profile-theme-polish.css";
 
 export function ProfilePlatformView() {
   const searchParams = useSearchParams();
@@ -56,7 +44,7 @@ export function ProfilePlatformView() {
   const [data, setData] = useState<ProfileWorkspace | null>(
     previewFilled ? FILLED_PREVIEW_WORKSPACE : null,
   );
-  const [tab, setTab] = useState<"about" | "badges">("about");
+  const [tab, setTab] = useState<ProfileTabId>("overview");
   const [addKind, setAddKind] = useState<AddItemKind | null>(null);
   const [editOpen, setEditOpen] = useState(false);
   const [pending, setPending] = useState(false);
@@ -170,21 +158,25 @@ export function ProfilePlatformView() {
 
   if (error === "auth") {
     return (
-      <div className="min-h-screen bg-platform-page px-6 py-20 text-platform-text">
-        <Link href={`${routes.login}?next=${encodeURIComponent(routes.account)}`} className="text-platform-accent">
-          Sign in
-        </Link>{" "}
-        to view your profile.
-      </div>
+      <main className="lp-dash-figma-main lp-pf-page">
+        <div className="lp-pf-empty-hint max-w-md text-center">
+          <p className="mb-3 font-semibold text-platform-text">Sign in to open your profile</p>
+          <Link href={`${routes.login}?next=${encodeURIComponent(routes.account)}`} className="text-platform-accent hover:underline">
+            Continue to sign in
+          </Link>
+        </div>
+      </main>
     );
   }
 
   if (!data || !user) {
     if (error === "load") {
       return (
-        <div className="min-h-screen bg-platform-page px-6 py-20 text-platform-muted">
-          Could not load profile workspace. Is the API running?
-        </div>
+        <main className="lp-dash-figma-main lp-pf-page">
+          <p className="lp-pf-empty-hint max-w-md">
+            We could not load your profile. Check that the API is running, then refresh this page.
+          </p>
+        </main>
       );
     }
     return <ProfilePlatformSkeleton />;
@@ -196,10 +188,11 @@ export function ProfilePlatformView() {
     : previewFilled && !data.xpHistory.length
       ? mockWeeksEmpty()
       : aggregateDaysIntoWeeks(data.xpHistory);
+  const latestBadge = data.badges[0]?.name;
 
   return (
     <Fragment>
-    <main className="lp-dash-figma-main !gap-6 !pb-24 !pt-6 text-platform-text">
+      <main className="lp-dash-figma-main lp-pf-page lp-hub-page !gap-5 !pb-24 !pt-6 text-platform-text">
         <ProfileHeader
           data={data}
           onEdit={() => setEditOpen(true)}
@@ -207,206 +200,105 @@ export function ProfilePlatformView() {
           publishPending={pending}
         />
 
-        <ProfileTabs tab={tab} onTab={setTab} />
+        <ProfileQuickStats
+          rank={data.rank}
+          points={data.points}
+          grade={data.grade}
+          solves={data.solves}
+          badges={data.badges.length}
+          latestBadge={latestBadge}
+          xpLastYear={data.xpGainedLastYear}
+          weeksActive={data.weeksActive}
+        />
 
-        {tab === "about" ? (
-          <div className="grid gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(260px,1fr)]">
-            <div className="flex flex-col gap-6">
-              <PlatformCard title="Summary">
-                {data.summary ? (
-                  <p className="text-sm leading-relaxed text-platform-muted">{data.summary}</p>
-                ) : (
-                  <p className="text-sm text-platform-muted">
-                    Tell the world about yourself and your hacking super powers…
-                  </p>
-                )}
-                <GhostAddButton label="Add summary" onClick={() => setAddKind("summary")} />
-              </PlatformCard>
+        <ProfileTabs tab={tab} onTab={setTab} badgeCount={data.badges.length} />
 
-              <div className="flex w-full max-w-[760px] flex-col gap-8">
-                <LevelCard
-                  level={data.level}
-                  xp={data.xp}
-                  xpMax={data.xpToNext}
-                  rankName={data.rank}
-                  points={data.points}
-                  grade={data.grade}
-                />
-                <XpActivityCard brand={brand.name} weeks={activityWeeks} />
-              </div>
+        {tab === "overview" ? (
+          <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(280px,340px)]">
+            <div className="flex min-w-0 flex-col gap-6">
+              <section className="lp-pf-surface">
+                <div className="lp-pf-surface-head">
+                  <div>
+                    <h2>Activity</h2>
+                    <p>XP earned per week · {new Date().getFullYear()}</p>
+                  </div>
+                </div>
+                <XpActivityCard brand={brand.name} weeks={activityWeeks} className="!max-w-none !border-0 !p-0" />
+              </section>
 
-              <PlatformCard title="Certifications">
-                {data.certifications.length ? (
-                  <ul className="space-y-2 text-sm text-platform-text">
-                    {data.certifications.map((c) => (
-                      <li key={c.name}>{c.name}</li>
-                    ))}
-                  </ul>
-                ) : (
-                  <p className="text-sm text-platform-muted">Share with us your biggest achievements.</p>
-                )}
-                <GhostAddButton label="Add certifications" onClick={() => setAddKind("certifications")} />
-              </PlatformCard>
+              {data.summary ? (
+                <PlatformCard title="Summary" hint="Shown on your public profile.">
+                  <p className="text-sm leading-relaxed text-platform-text">{data.summary}</p>
+                  <GhostAddButton label="Edit summary" onClick={() => setAddKind("summary")} />
+                </PlatformCard>
+              ) : null}
 
-              <PlatformCard title="Achievements">
-                {data.achievements.length ? (
-                  <ul className="space-y-2 text-sm">{data.achievements.map((a) => <li key={a.name}>{a.name}</li>)}</ul>
-                ) : (
-                  <p className="text-sm text-platform-muted">You haven&apos;t earned any achievements yet…</p>
-                )}
-                <Link
-                  href={routes.problems}
-                  className="mt-4 inline-flex h-10 items-center rounded bg-platform-input px-4 text-sm font-semibold text-platform-text transition-colors hover:bg-[#2a3548]"
-                >
-                  Explore Pro Labs
-                </Link>
-              </PlatformCard>
-
-              <PlatformCard title="Events Certificates">
-                {data.events.length ? (
-                  <ul className="space-y-2 text-sm">{data.events.map((e) => <li key={e.name}>{e.name}</li>)}</ul>
-                ) : (
-                  <p className="text-sm text-platform-muted">You haven&apos;t joined any events yet…</p>
-                )}
-                <Link
-                  href={routes.contests}
-                  className="mt-4 inline-flex h-10 items-center rounded bg-platform-input px-4 text-sm font-semibold text-platform-text"
-                >
-                  Browse CTFs
-                </Link>
-              </PlatformCard>
+              <ProfileSkillsBoard
+                skills={data.skills}
+                interests={data.interests}
+                languages={data.languages}
+                tools={data.tools}
+                onEdit={() => setAddKind("skills")}
+              />
             </div>
 
-            <aside className="flex flex-col gap-6">
-              <PlatformCard title="Socials">
-                {data.socials.length ? (
-                  <ul className="space-y-1 text-sm">
-                    {data.socials.map((s) => (
-                      <li key={s.url}>
-                        <a href={s.url} className="text-platform-accent hover:underline">
-                          {s.platform}
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                ) : (
-                  <p className="text-sm text-platform-muted">Add your social profiles and a website link.</p>
-                )}
-                <GhostAddButton label="Add socials" onClick={() => setAddKind("socials")} />
-              </PlatformCard>
-
-              <PlatformCard title="Weekly Streak">
-                <div className="flex items-center gap-2">
-                  <Flame className="size-8 text-platform-accent" aria-hidden />
-                  <span
-                    className="text-2xl font-bold"
-                    style={{ fontFamily: "var(--font-roboto-mono)" }}
-                  >
-                    {data.streakWeeks} weeks
-                  </span>
-                </div>
-                <p className="mt-3 text-sm text-platform-muted">
-                  Weekly{" "}
-                  <span style={{ fontFamily: "var(--font-roboto-mono)" }}>
-                    {data.weeklyXp}/{data.weeklyGoal}
-                  </span>
-                </p>
-                <div
-                  className="mt-2 h-2 rounded-full bg-platform-input"
-                  role="progressbar"
-                  aria-valuenow={data.weeklyXp}
-                  aria-valuemin={0}
-                  aria-valuemax={data.weeklyGoal}
-                >
-                  <div className="h-full rounded-full bg-platform-accent" style={{ width: `${weeklyPct}%` }} />
-                </div>
-                <div className="mt-4 flex gap-2" aria-label="Streak savers">
-                  {Array.from({ length: data.streakSavers }).map((_, i) => (
-                    <Shield key={i} className="size-6 text-platform-input" aria-hidden />
-                  ))}
-                </div>
-                <p className="mt-3 text-xs text-platform-muted">
-                  Personal best: {data.personalBestWeeks} weeks · {data.streakDays} day streak
-                </p>
-              </PlatformCard>
-
-              <PlatformCard title="Top Interests">
-                <ChipList items={data.interests} />
-                {!data.interests.length ? (
-                  <p className="text-sm text-platform-muted">Show what you are learning.</p>
-                ) : null}
-                <GhostAddButton label="Add interests" onClick={() => setAddKind("interests")} />
-              </PlatformCard>
-
-              <PlatformCard title="Badges">
-                {data.badges.length > 0 ? (
-                  <>
-                    <div className="mt-1 grid grid-cols-4 gap-2">
-                      {data.badges.slice(0, 8).map((b) => (
-                        <div
-                          key={b.id}
-                          className="flex min-h-[4.5rem] flex-col items-center justify-center gap-1 rounded-lg border border-platform-border bg-platform-input/60 px-1 py-2"
-                          title={b.name}
-                        >
-                          <BadgeCategoryIcon category={b.category} className="size-5 text-platform-accent" />
-                          <span className="line-clamp-2 w-full text-center text-[10px] font-medium leading-tight text-platform-text">
-                            {b.name}
-                          </span>
-                        </div>
-                      ))}
-                    </div>
-                    {data.badges.length > 8 ? (
-                      <p className="mt-2 text-xs text-platform-muted">
-                        +{data.badges.length - 8} more — open the Badges tab to see all.
-                      </p>
-                    ) : null}
-                    <button
-                      type="button"
-                      onClick={() => setTab("badges")}
-                      className="mt-3 w-full rounded border border-dashed border-platform-border px-3 py-2 text-sm font-semibold text-platform-muted transition-colors duration-150 hover:border-platform-muted hover:text-platform-text"
-                    >
-                      View all badges
-                    </button>
-                  </>
-                ) : (
-                  <>
-                    <p className="text-sm text-platform-muted">
-                      Complete challenges in{" "}
-                      <Link href={routes.practiceHub} className="text-platform-accent hover:underline">
-                        Practice
-                      </Link>{" "}
-                      to earn your first badges.
-                    </p>
-                    <Link
-                      href={routes.practiceHub}
-                      className="mt-4 inline-flex h-10 w-full items-center justify-center rounded bg-platform-input text-sm font-semibold text-platform-text transition-colors hover:bg-[#2a3548]"
-                    >
-                      Go to Practice
-                    </Link>
-                  </>
-                )}
-              </PlatformCard>
-
-              <PlatformCard title="Skills">
-                <ChipList items={data.skills} />
-                {!data.skills.length ? <p className="text-sm text-platform-muted">Practice to build skills.</p> : null}
-                <GhostAddButton label="Add skills" onClick={() => setAddKind("skills")} />
-              </PlatformCard>
-
-              <PlatformCard title="Toolstack">
-                <ChipList items={data.tools} />
-                <GhostAddButton label="Add tools" onClick={() => setAddKind("tools")} />
-              </PlatformCard>
-
-              <PlatformCard title="Languages">
-                <ChipList items={data.languages} />
-                <GhostAddButton label="Add languages" onClick={() => setAddKind("languages")} />
-              </PlatformCard>
-            </aside>
+            <ProfileSidebar
+              data={data}
+              weeklyPct={weeklyPct}
+              onAdd={setAddKind}
+              onViewBadges={() => setTab("badges")}
+            />
           </div>
-        ) : (
-          <BadgesGrid badges={data.badges} />
-        )}
+        ) : null}
+
+        {tab === "badges" ? <BadgesGrid badges={data.badges} /> : null}
+
+        {tab === "recognition" ? (
+          <div className="grid gap-4 lg:grid-cols-2">
+            <PlatformCard title="Certifications" hint="External credentials you want employers to see.">
+              {data.certifications.length ? (
+                <ul className="lp-pf-list">
+                  {data.certifications.map((c) => (
+                    <li key={c.name}>{c.name}</li>
+                  ))}
+                </ul>
+              ) : (
+                <p className="lp-pf-empty-hint">Add certifications relevant to AI security or ML engineering.</p>
+              )}
+              <GhostAddButton label="Add certification" onClick={() => setAddKind("certifications")} />
+            </PlatformCard>
+
+            <PlatformCard title="Achievements" hint="Milestones from labs and challenges on AI Warss.">
+              {data.achievements.length ? (
+                <ul className="lp-pf-list">
+                  {data.achievements.map((a) => (
+                    <li key={a.name}>{a.name}</li>
+                  ))}
+                </ul>
+              ) : (
+                <p className="lp-pf-empty-hint">Pass Pro Labs to unlock achievements automatically.</p>
+              )}
+              <Link href={routes.problems} className="lp-pf-primary-link mt-3">
+                Explore Pro Labs
+              </Link>
+            </PlatformCard>
+
+            <PlatformCard title="Event certificates" hint="CTFs and live events you joined." className="lg:col-span-2">
+              {data.events.length ? (
+                <ul className="lp-pf-list">
+                  {data.events.map((e) => (
+                    <li key={e.name}>{e.name}</li>
+                  ))}
+                </ul>
+              ) : (
+                <p className="lp-pf-empty-hint">Join a CTF — your certificates appear here.</p>
+              )}
+              <Link href={routes.contestHub} className="lp-pf-primary-link mt-3">
+                Browse CTFs
+              </Link>
+            </PlatformCard>
+          </div>
+        ) : null}
 
         {previewFilled ? (
           <p className="mt-8 text-xs text-platform-muted">

@@ -44,8 +44,8 @@ function SecurityRow({
   return (
     <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
       <div>
-        <h3 className="text-base font-semibold text-[#F4F4F4]">{title}</h3>
-        <p className="mt-1 max-w-xl text-sm text-[#8799B5]">{description}</p>
+        <h3 className="lp-stg-row-title">{title}</h3>
+        <p className="lp-stg-row-desc">{description}</p>
       </div>
       <div className="shrink-0">{action}</div>
     </div>
@@ -114,8 +114,8 @@ export function SecuritySettingsTab({
   }
 
   return (
-    <div className="flex flex-col gap-6">
-      <SectionCard title="Password" description="Use a strong password you do not reuse elsewhere.">
+    <div className="lp-stg-sections-stack">
+      <SectionCard title="Sign in" description="Password and verification.">
         <SecurityRow
           title="Password"
           description={`Last changed ${security.passwordLastChanged}.`}
@@ -127,20 +127,17 @@ export function SecuritySettingsTab({
         />
       </SectionCard>
 
-      <SectionCard
-        title="Two-factor authentication"
-        description="Add an extra layer of security to your account."
-      >
+      <SectionCard title="Two-factor authentication" description="Protect your account with a one-time code.">
         <SecurityRow
           title="Authenticator app"
           description={
             security.twoFactorEnabled
               ? "2FA is enabled on your account."
-              : "Protect your account with a time-based one-time code."
+              : "Add a one-time code from an authenticator app to protect your account."
           }
           action={
             security.twoFactorEnabled ? (
-              <span className="text-sm font-medium text-[#FF4D4D]">Enabled</span>
+              <span className="text-sm font-medium text-platform-accent">Enabled</span>
             ) : (
               <SettingsButton type="button" onClick={() => setTwoFaOpen(true)}>
                 Enable 2FA
@@ -150,7 +147,32 @@ export function SecuritySettingsTab({
         />
       </SectionCard>
 
-      <SectionCard title="Connected accounts" description="Link sign-in providers to your AI Warss account.">
+      <SectionCard title="Active sessions" description="Devices signed in now.">
+        <SessionsList
+          sessions={security.sessions}
+          pending={pending}
+          onSignOut={async (id) => {
+            setPending(true);
+            await delaySave();
+            onSecurityPatch({
+              sessions: security.sessions.filter((s) => s.id !== id),
+            });
+            setPending(false);
+            showSettingsSaved();
+          }}
+          onSignOutAll={async () => {
+            setPending(true);
+            await delaySave();
+            onSecurityPatch({
+              sessions: security.sessions.filter((s) => s.current),
+            });
+            setPending(false);
+            showSettingsSaved("Signed out of other devices");
+          }}
+        />
+      </SectionCard>
+
+      <SectionCard title="Connected accounts" description="Other ways to sign in.">
         <div>
           {security.connectedAccounts.map((account) => (
             <ConnectedAccountRow
@@ -184,32 +206,7 @@ export function SecuritySettingsTab({
         </div>
       </SectionCard>
 
-      <SectionCard title="Active sessions" description="Devices currently signed in to your account.">
-        <SessionsList
-          sessions={security.sessions}
-          pending={pending}
-          onSignOut={async (id) => {
-            setPending(true);
-            await delaySave();
-            onSecurityPatch({
-              sessions: security.sessions.filter((s) => s.id !== id),
-            });
-            setPending(false);
-            showSettingsSaved();
-          }}
-          onSignOutAll={async () => {
-            setPending(true);
-            await delaySave();
-            onSecurityPatch({
-              sessions: security.sessions.filter((s) => s.current),
-            });
-            setPending(false);
-            showSettingsSaved("Signed out of other devices");
-          }}
-        />
-      </SectionCard>
-
-      <SectionCard title="Privacy / cookies">
+      <SectionCard title="Privacy / cookies" split={false}>
         <SecurityRow
           title="Cookie consent"
           description={`Your current preference: ${security.cookieConsent}.`}
@@ -257,14 +254,14 @@ export function SecuritySettingsTab({
             {...passwordForm.register("next")}
           />
           <div>
-            <div className="h-1.5 overflow-hidden rounded-full bg-[#1E2939]">
+            <div className="h-1.5 overflow-hidden rounded-full bg-platform-input">
               <div
                 className="h-full transition-all duration-300"
                 style={{ width: strength.width, backgroundColor: strength.color }}
               />
             </div>
             {strength.text ? (
-              <p className="mt-1 text-xs text-[#8799B5]">Strength: {strength.text}</p>
+              <p className="mt-1 text-xs text-platform-muted">Strength: {strength.text}</p>
             ) : null}
           </div>
           <OutlinedField
@@ -287,7 +284,7 @@ export function SecuritySettingsTab({
         confirmLoading={twoFaForm.formState.isSubmitting || pending}
       >
         <div className="space-y-4 pt-2">
-          <div className="mx-auto flex size-40 items-center justify-center rounded-lg border border-dashed border-[#3A4559] bg-[#1E2939] text-xs text-[#8799B5]">
+          <div className="mx-auto flex size-40 items-center justify-center rounded-lg border border-dashed border-platform-border bg-platform-input text-xs text-platform-muted">
             QR code placeholder
           </div>
           <p className="text-sm">Scan with your authenticator app, then enter the 6-digit code.</p>
@@ -316,7 +313,7 @@ export function SecuritySettingsTab({
       >
         <p className="pt-2">
           This will permanently delete your account and data. Type{" "}
-          <strong className="text-[#F4F4F4]">{username}</strong> to confirm.
+          <strong className="text-platform-text">{username}</strong> to confirm.
         </p>
         <OutlinedField
           className="mt-4"

@@ -1,48 +1,146 @@
 /* Ranking hub — dashboard shell / platform tokens */
 
 .lp-rk-page {
-  gap: 1.25rem !important;
-  color: var(--platform-text);
-}
-
-.lp-rk-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 1rem 1.5rem;
-  padding-bottom: 1rem;
-  border-bottom: 1px solid var(--platform-border);
-}
-
-html[data-theme="dark"] .lp-rk-head {
-  border-bottom-color: rgb(255 255 255 / 12%);
-}
-
-.lp-rk-kicker {
-  margin: 0 0 0.35rem;
-  font-size: 0.6875rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--platform-muted);
+  gap: 1.5rem !important;
+  color: var(--dash-content-ink, var(--platform-text));
 }
 
 .lp-rk-head h1 {
   margin: 0;
-  font-size: clamp(1.5rem, 1.2rem + 1vw, 1.85rem);
+  font-size: clamp(1.5rem, 1.2rem + 1vw, 1.75rem);
   font-weight: 600;
   letter-spacing: -0.025em;
   line-height: 1.2;
-  color: var(--platform-text);
+  color: var(--dash-content-ink, var(--platform-text));
 }
 
-.lp-rk-head > div > p {
+.lp-rk-head > p {
   max-width: 40rem;
   margin: 0.45rem 0 0;
   font-size: 0.875rem;
-  line-height: 1.5;
-  color: var(--platform-muted);
+  line-height: 1.55;
+  color: var(--dash-content-muted, var(--platform-muted));
+}
+
+/* Dark top performers band */
+.lp-rk-podium-stage {
+  padding: 1.15rem 1.15rem 1.25rem;
+  border-radius: 0.75rem;
+  border: 1px solid rgb(15 23 42 / 85%);
+  background: linear-gradient(165deg, #141d2b 0%, #0f172a 48%, #121a28 100%);
+  color: #f8fafc;
+}
+
+html[data-theme="light"] .lp-rk-page .lp-rk-podium-stage {
+  border-color: #e2e8f0;
+  background:
+    radial-gradient(ellipse 90% 70% at 50% -10%, rgb(255 77 77 / 7%) 0%, transparent 55%),
+    linear-gradient(165deg, #ffffff 0%, #f8fafc 52%, #f1f5f9 100%);
+  color: var(--dash-content-ink, #0f172a);
+  box-shadow: 0 1px 2px rgb(15 23 42 / 5%);
+}
+
+html[data-theme="light"] .lp-rk-page .lp-rk-podium-stage-head h2 {
+  color: var(--dash-content-ink, #0f172a);
+}
+
+html[data-theme="light"] .lp-rk-page .lp-rk-podium-stage-head p {
+  color: var(--dash-content-muted, #64748b);
+}
+
+html[data-theme="light"] .lp-rk-page .lp-rk-podium-card {
+  border-color: #e2e8f0;
+  background: #ffffff;
+  color: var(--dash-content-ink, #0f172a);
+  box-shadow: 0 1px 2px rgb(15 23 42 / 4%);
+}
+
+html[data-theme="light"] .lp-rk-page .lp-rk-podium-card:hover {
+  background: #f8fafc;
+}
+
+html[data-theme="light"] .lp-rk-page .lp-rk-podium-card.is-first {
+  border-color: rgb(255 77 77 / 35%);
+  background: linear-gradient(180deg, #ffffff 0%, #fff8f8 100%);
+}
+
+html[data-theme="light"] .lp-rk-page .lp-rk-podium-card.is-you {
+  border-color: rgb(255 77 77 / 45%);
+  box-shadow: 0 0 0 1px rgb(255 77 77 / 12%);
+}
+
+html[data-theme="light"] .lp-rk-page .lp-rk-podium-name,
+html[data-theme="light"] .lp-rk-page .lp-rk-podium-rating strong,
+html[data-theme="light"] .lp-rk-page .lp-rk-podium-meta dd {
+  color: var(--dash-content-ink, #0f172a);
+}
+
+html[data-theme="light"] .lp-rk-page .lp-rk-podium-handle,
+html[data-theme="light"] .lp-rk-page .lp-rk-podium-rating span,
+html[data-theme="light"] .lp-rk-page .lp-rk-podium-meta dt {
+  color: var(--dash-content-muted, #64748b);
+}
+
+html[data-theme="light"] .lp-rk-page .lp-rk-podium-meta div {
+  background: #f1f5f9;
+}
+
+html[data-theme="light"] .lp-rk-page .lp-rk-podium-open-msg {
+  color: var(--dash-content-muted, #64748b);
+}
+
+.lp-rk-podium-stage-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.35rem 1rem;
+  margin-bottom: 1rem;
+}
+
+.lp-rk-podium-stage-head h2 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 650;
+  color: #fff;
+}
+
+.lp-rk-podium-stage-head p {
+  margin: 0;
+  font-size: 0.8125rem;
+  color: rgb(148 163 184);
+}
+
+.lp-rk-board-shell {
+  border: 1px solid var(--hub-border, var(--platform-border));
+  border-radius: 0.75rem;
+  background: var(--hub-surface, var(--platform-card));
+  padding: 0.25rem 0.25rem 0;
+  overflow: hidden;
+}
+
+html[data-theme="light"] .lp-rk-board-shell {
+  box-shadow: 0 1px 2px rgb(15 23 42 / 4%);
+}
+
+.lp-rk-board-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  padding: 0.65rem 0.85rem 0.15rem;
+}
+
+.lp-rk-board-tabs {
+  margin-bottom: 0;
+}
+
+.lp-rk-board-shell .lp-rk-board {
+  border: none;
+  border-radius: 0;
+  border-top: 1px solid var(--hub-border, var(--platform-border));
+  margin-top: 0.35rem;
 }
 
 .lp-rk-stats {
@@ -197,7 +295,7 @@ html[data-theme="light"] .lp-rk-filter-track {
   height: 2.75rem;
   padding: 0 2.5rem 0 2.5rem;
   border: 1px solid var(--platform-border);
-  border-radius: 0.125rem;
+  border-radius: 0.65rem;
   font-size: 0.875rem;
   font-weight: 500;
   color: var(--platform-text);
@@ -255,12 +353,14 @@ html[data-theme="light"] .lp-rk-search {
 .lp-rk-podium {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.75rem;
+  gap: 0.85rem;
+  align-items: end;
 }
 
 @media (max-width: 799px) {
   .lp-rk-podium {
     grid-template-columns: 1fr;
+    align-items: stretch;
   }
 }
 
@@ -269,35 +369,52 @@ html[data-theme="light"] .lp-rk-search {
   display: flex;
   flex-direction: column;
   gap: 0.85rem;
-  padding: 1rem 1.05rem 1.1rem;
-  border: 1px solid var(--platform-border);
-  border-radius: 0.125rem;
-  background: var(--platform-card);
+  padding: 1.45rem 1rem 1.05rem;
+  border: 1px solid rgb(255 255 255 / 10%);
+  border-radius: 0.75rem;
+  background: rgb(255 255 255 / 4%);
   text-decoration: none;
-  color: inherit;
-  transition: background-color 0.15s, border-color 0.15s;
-}
-
-html[data-theme="dark"] .lp-rk-podium-card {
-  border-color: rgb(255 255 255 / 12%);
-  background: rgb(255 255 255 / 3.5%);
+  color: #f8fafc;
+  transition: background-color 0.15s, border-color 0.15s, transform 0.15s;
 }
 
 .lp-rk-podium-card:hover {
-  background: var(--platform-card-hover);
-}
-
-html[data-theme="dark"] .lp-rk-podium-card:hover {
-  background: rgb(255 255 255 / 5.5%);
+  background: rgb(255 255 255 / 6.5%);
 }
 
 .lp-rk-podium-card.is-first {
-  border-color: rgb(255 77 77 / 35%);
-  background: color-mix(in srgb, #ff4d4d 7%, var(--platform-card));
+  padding-top: 1.65rem;
+  padding-bottom: 1.2rem;
+  border-color: rgb(255 77 77 / 45%);
+  background: rgb(255 255 255 / 6%);
 }
 
-html[data-theme="dark"] .lp-rk-podium-card.is-first {
-  background: color-mix(in srgb, #ff4d4d 10%, transparent);
+.lp-rk-podium-card.is-you {
+  border-color: rgb(255 77 77 / 55%);
+  box-shadow: 0 0 0 1px rgb(255 77 77 / 22%);
+}
+
+.lp-rk-podium-medal {
+  position: absolute;
+  top: -0.65rem;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 1.65rem;
+  height: 1.65rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: #0f172a;
+  background: #94a3b8;
+  transform: translateX(-50%);
+}
+
+.lp-rk-podium-medal.is-gold {
+  width: 1.85rem;
+  height: 1.85rem;
+  background: #fbbf24;
+  color: #422006;
 }
 
 .lp-rk-podium-card.is-open,
@@ -316,9 +433,9 @@ html[data-theme="dark"] .lp-rk-podium-card.is-first {
 .lp-rk-podium-avatar {
   display: grid;
   place-items: center;
-  width: 2.75rem;
-  height: 2.75rem;
-  border-radius: 0.125rem;
+  width: 2.85rem;
+  height: 2.85rem;
+  border-radius: 999px;
   font-size: 0.8rem;
   font-weight: 700;
   letter-spacing: 0.02em;
@@ -327,8 +444,8 @@ html[data-theme="dark"] .lp-rk-podium-card.is-first {
 }
 
 .lp-rk-podium-avatar.is-first {
-  width: 3.15rem;
-  height: 3.15rem;
+  width: 3.25rem;
+  height: 3.25rem;
   background: #ff4d4d;
 }
 
@@ -357,7 +474,7 @@ html[data-theme="dark"] .lp-rk-podium-card.is-first {
   margin: 0;
   font-size: 0.95rem;
   font-weight: 650;
-  color: var(--platform-text);
+  color: #fff;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -366,22 +483,10 @@ html[data-theme="dark"] .lp-rk-podium-card.is-first {
 .lp-rk-podium-handle {
   margin: 0.15rem 0 0;
   font-size: 0.75rem;
-  color: var(--platform-muted);
+  color: rgb(148 163 184);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-}
-
-.lp-rk-podium-rank {
-  flex-shrink: 0;
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  color: var(--platform-muted);
-}
-
-.lp-rk-podium-card.is-first .lp-rk-podium-rank {
-  color: #ff4d4d;
 }
 
 .lp-rk-podium-rating {
@@ -404,7 +509,7 @@ html[data-theme="dark"] .lp-rk-podium-card.is-first {
   font-size: 1.35rem;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
-  color: var(--platform-text);
+  color: #fff;
 }
 
 .lp-rk-podium-meta {
@@ -415,12 +520,8 @@ html[data-theme="dark"] .lp-rk-podium-card.is-first {
 
 .lp-rk-podium-meta div {
   padding: 0.45rem 0.5rem;
-  border-radius: 0.125rem;
-  background: color-mix(in srgb, var(--platform-text) 4%, transparent);
-}
-
-html[data-theme="dark"] .lp-rk-podium-meta div {
-  background: rgb(255 255 255 / 4%);
+  border-radius: 0.5rem;
+  background: rgb(255 255 255 / 5%);
 }
 
 .lp-rk-podium-meta dt {
@@ -429,7 +530,7 @@ html[data-theme="dark"] .lp-rk-podium-meta div {
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--platform-muted);
+  color: rgb(148 163 184);
 }
 
 .lp-rk-podium-meta dd {
@@ -437,7 +538,7 @@ html[data-theme="dark"] .lp-rk-podium-meta div {
   font-size: 0.875rem;
   font-weight: 650;
   font-variant-numeric: tabular-nums;
-  color: var(--platform-text);
+  color: #fff;
 }
 
 .lp-rk-podium-open-rank {
@@ -510,10 +611,54 @@ html[data-theme="dark"] .lp-rk-board {
 .lp-rk-row {
   display: grid;
   grid-template-columns:
-    4.25rem minmax(12rem, 1.5fr) minmax(6rem, 0.7fr) 5.5rem repeat(3, minmax(4.25rem, 0.55fr));
+    4.25rem minmax(11rem, 1.35fr) minmax(9rem, 1fr) 4.75rem minmax(4.5rem, 0.55fr);
   gap: 0.75rem 1rem;
   align-items: center;
   padding: 0.85rem 1rem;
+}
+
+.lp-rk-points-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+.lp-rk-points-value {
+  font-size: 0.875rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--platform-text);
+}
+
+.lp-rk-points-cell.is-you .lp-rk-points-value {
+  color: #ff4d4d;
+}
+
+.lp-rk-points-bar {
+  height: 0.35rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--platform-text) 10%, transparent);
+}
+
+html[data-theme="dark"] .lp-rk-points-bar {
+  background: rgb(255 255 255 / 8%);
+}
+
+.lp-rk-points-bar > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: #64748b;
+}
+
+.lp-rk-points-cell.is-you .lp-rk-points-bar > span {
+  background: #ff4d4d;
+}
+
+.lp-rk-row:not(.is-you) .lp-rk-points-bar > span {
+  background: color-mix(in srgb, #64748b 75%, #3b82f6);
 }
 
 .lp-rk-board-head {
@@ -622,7 +767,7 @@ html[data-theme="dark"] .lp-rk-rank-badge {
   place-items: center;
   width: 2.25rem;
   height: 2.25rem;
-  border-radius: 0.125rem;
+  border-radius: 999px;
   flex-shrink: 0;
   font-size: 0.7rem;
   font-weight: 700;
@@ -819,19 +964,14 @@ html[data-theme="dark"] .lp-rk-empty-card {
 }
 
 @media (max-width: 899px) {
-  .lp-rk-board-head span:nth-child(n + 5),
-  .lp-rk-row > :nth-child(n + 5) {
+  .lp-rk-board-head span:nth-child(n + 4),
+  .lp-rk-row > :nth-child(n + 4) {
     display: none;
   }
 
   .lp-rk-board-head,
   .lp-rk-row {
-    grid-template-columns: 3.75rem minmax(0, 1fr) 4.5rem 4.75rem;
-  }
-
-  .lp-rk-board-head span:nth-child(3),
-  .lp-rk-row > :nth-child(3) {
-    display: none;
+    grid-template-columns: 3.75rem minmax(0, 1fr) minmax(7rem, 1fr);
   }
 }
 
@@ -848,5 +988,34 @@ html[data-theme="dark"] .lp-rk-empty-card {
 
   .lp-rk-filters {
     width: 100%;
+  }
+}
+
+/* Loading skeleton */
+.lp-ranking-hub-skel .lp-rk-skel-card,
+.lp-ranking-hub-skel .lp-rk-row-skel {
+  pointer-events: none;
+}
+
+.lp-ranking-hub-skel .lp-rk-row-skel:hover,
+.lp-ranking-hub-skel .lp-rk-skel-card:hover {
+  background: var(--platform-card);
+}
+
+html[data-theme="dark"] .lp-ranking-hub-skel .lp-rk-row-skel:hover,
+html[data-theme="dark"] .lp-ranking-hub-skel .lp-rk-skel-card:hover {
+  background: rgb(255 255 255 / 3.5%);
+}
+
+.lp-ranking-hub-skel .lp-rk-search-skel {
+  margin-left: auto;
+  width: min(100%, 28rem);
+}
+
+@media (max-width: 639px) {
+  .lp-ranking-hub-skel .lp-rk-search-skel {
+    margin-left: 0;
+    width: 100%;
+    max-width: none;
   }
 }

@@ -23,5 +23,8 @@ npm-debug.log*
 infra/postgres/data/
 apps/api/var/
 
+# Client work — keep outside repo (lives at ../pizza-hut-bd-commercial)
+pizza-hut-bd-commercial/
+
 # RAG engine model files (npm run models:fetch)
 apps/api/.cache/

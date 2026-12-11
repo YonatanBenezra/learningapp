@@ -1,8 +1,8 @@
 /* Tools page — dashboard shell theme */
 
 .lp-ladder-page {
-  gap: 1.25rem !important;
-  color: var(--platform-text);
+  gap: 1.5rem !important;
+  color: var(--dash-content-ink, var(--platform-text));
 }
 
 .lp-ladder-head {
@@ -10,89 +10,325 @@
   flex-wrap: wrap;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 1rem 1.5rem;
-  padding-bottom: 1rem;
-  border-bottom: 1px solid var(--platform-border);
-}
-
-html[data-theme="dark"] .lp-ladder-head {
-  border-bottom-color: rgb(255 255 255 / 12%);
-}
-
-.lp-ladder-kicker {
-  margin: 0 0 0.35rem;
-  font-size: 0.6875rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--platform-muted);
+  gap: 1.25rem 2rem;
 }
 
 .lp-ladder-head h1 {
   margin: 0;
-  font-size: clamp(1.5rem, 1.2rem + 1vw, 1.85rem);
+  font-size: clamp(1.5rem, 1.2rem + 1vw, 1.75rem);
   font-weight: 600;
   letter-spacing: -0.025em;
   line-height: 1.2;
-  color: var(--platform-text);
+  color: var(--dash-content-ink, var(--platform-text));
 }
 
 .lp-ladder-head > div > p {
-  max-width: 42rem;
+  max-width: 40rem;
   margin: 0.45rem 0 0;
   font-size: 0.875rem;
-  line-height: 1.5;
-  color: var(--platform-muted);
+  line-height: 1.55;
+  color: var(--dash-content-muted, var(--platform-muted));
 }
 
-.lp-ladder-stats {
+.lp-ladder-stats-card {
+  width: min(100%, 16.5rem);
+  padding: 0.85rem 1rem 0.95rem;
+  border: 1px solid var(--hub-border, var(--platform-border));
+  border-radius: 0.75rem;
+  background: var(--hub-surface, var(--platform-card));
+}
+
+html[data-theme="light"] .lp-ladder-stats-card {
+  box-shadow: 0 1px 2px rgb(15 23 42 / 4%);
+}
+
+.lp-ladder-stats-row {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.65rem;
-  margin: 0;
+  justify-content: space-between;
+  gap: 1rem;
 }
 
-.lp-ladder-stats > div {
-  min-width: 8.5rem;
-  padding: 0.7rem 0.9rem;
-  border: 1px solid var(--platform-border);
-  border-radius: 0.125rem;
-  background: var(--platform-card);
-}
-
-html[data-theme="dark"] .lp-ladder-stats > div {
-  border-color: rgb(255 255 255 / 14%);
-  background: rgb(255 255 255 / 3.5%);
-}
-
-.lp-ladder-stats dt {
+.lp-ladder-stats-label {
   margin: 0;
   font-size: 0.6875rem;
   font-weight: 600;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--platform-muted);
 }
 
-.lp-ladder-stats dd {
-  margin: 0.2rem 0 0;
-  font-size: 1.35rem;
+.lp-ladder-stats-value {
+  margin: 0.15rem 0 0;
+  font-size: 1.25rem;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   color: var(--platform-text);
 }
 
-.lp-ladder-stats dd span {
+.lp-ladder-stats-value span {
   font-size: 0.875rem;
   font-weight: 500;
   color: var(--platform-muted);
 }
 
-.lp-ladder-toolbar {
+.lp-ladder-stats-bar {
+  height: 0.4rem;
+  margin-top: 0.75rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--platform-text) 10%, transparent);
+}
+
+html[data-theme="dark"] .lp-ladder-stats-bar {
+  background: rgb(255 255 255 / 8%);
+}
+
+.lp-ladder-stats-bar > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: #ff4d4d;
+}
+
+/* Next to earn */
+.lp-ladder-next-heading {
+  margin: 0 0 0.85rem;
+  font-size: 1rem;
+  font-weight: 650;
+  color: var(--platform-text);
+}
+
+.lp-ladder-next-grid {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+@media (min-width: 900px) {
+  .lp-ladder-next-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.lp-ladder-next-card {
+  padding: 1rem 1.05rem 1.1rem;
+  border: 1px solid var(--hub-border, var(--platform-border));
+  border-radius: 0.75rem;
+  background: var(--hub-surface, var(--platform-card));
+}
+
+html[data-theme="light"] .lp-ladder-next-card {
+  box-shadow: 0 1px 2px rgb(15 23 42 / 4%);
+}
+
+.lp-ladder-next-kicker {
+  margin: 0;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--platform-muted);
+}
+
+.lp-ladder-next-title {
+  margin: 0.35rem 0 0;
+  font-size: 1rem;
+  font-weight: 650;
+  color: var(--platform-text);
+}
+
+.lp-ladder-next-blurb,
+.lp-ladder-next-meta {
+  margin: 0.35rem 0 0;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  color: var(--platform-muted);
+}
+
+.lp-ladder-next-actions {
   display: flex;
-  flex-direction: row;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 0.75rem;
+  gap: 0.5rem;
+  margin-top: 0.85rem;
+}
+
+.lp-ladder-page .lp-link {
+  color: #ff4d4d;
+  text-decoration: none;
+}
+
+.lp-ladder-page .lp-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* Track tabs + status pills */
+.lp-ladder-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+@media (min-width: 900px) {
+  .lp-ladder-controls {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem 1.5rem;
+  }
+}
+
+.lp-ladder-track-tabs {
+  margin-bottom: 0;
+  flex: 1;
+  min-width: 0;
+}
+
+.lp-ladder-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.lp-ladder-pill {
+  padding: 0.4rem 0.85rem;
+  border: 1px solid var(--hub-border, var(--platform-border));
+  border-radius: 999px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--platform-muted);
+  background: var(--hub-surface, var(--platform-card));
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.lp-ladder-pill:hover {
+  color: var(--platform-text);
+}
+
+.lp-ladder-pill.is-active {
+  border-color: transparent;
+  color: var(--platform-text);
+  background: var(--platform-text);
+}
+
+html[data-theme="light"] .lp-ladder-pill.is-active {
+  color: #fff;
+  background: #0f172a;
+}
+
+html[data-theme="dark"] .lp-ladder-pill.is-active {
+  color: #0f172a;
+  background: #f8fafc;
+}
+
+/* Tool step grid */
+.lp-tools-grid {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+@media (min-width: 720px) {
+  .lp-tools-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1100px) {
+  .lp-tools-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.lp-tool-tile {
+  padding: 1rem 1.05rem;
+  border: 1px solid var(--hub-border, var(--platform-border));
+  border-radius: 0.75rem;
+  background: var(--hub-surface, var(--platform-card));
+}
+
+html[data-theme="light"] .lp-tool-tile {
+  box-shadow: 0 1px 2px rgb(15 23 42 / 4%);
+}
+
+.lp-tool-tile.is-next {
+  border-color: rgb(255 77 77 / 55%);
+  box-shadow: 0 0 0 1px rgb(255 77 77 / 18%);
+}
+
+.lp-tool-tile-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.lp-tool-tile-step {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--platform-muted);
+}
+
+.lp-tool-tile-chip {
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.625rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.lp-tool-tile-chip.is-earned {
+  color: #15803d;
+  background: rgb(34 197 94 / 14%);
+}
+
+html[data-theme="dark"] .lp-tool-tile-chip.is-earned {
+  color: #86efac;
+  background: rgb(34 197 94 / 18%);
+}
+
+.lp-tool-tile-chip.is-next {
+  color: #fff;
+  background: #ff4d4d;
+}
+
+.lp-tool-tile-chip.is-locked {
+  color: var(--platform-muted);
+  background: color-mix(in srgb, var(--platform-text) 8%, transparent);
+}
+
+.lp-tool-tile-title {
+  margin: 0.55rem 0 0;
+  font-size: 0.9375rem;
+  font-weight: 650;
+  line-height: 1.35;
+  color: var(--platform-text);
+}
+
+.lp-tool-tile-blurb {
+  margin: 0.35rem 0 0;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  color: var(--platform-muted);
+}
+
+.lp-tool-tile-meta {
+  margin: 0.5rem 0 0;
+  font-size: 0.75rem;
+  color: color-mix(in srgb, var(--platform-muted) 88%, transparent);
+}
+
+.lp-ladder-attack-grid {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+@media (min-width: 900px) {
+  .lp-ladder-attack-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 .lp-ladder-filters {
@@ -284,9 +520,9 @@ html[data-theme="light"] .lp-ladder-search {
   gap: 0.9rem;
   min-width: 0;
   padding: 1rem;
-  border: 1px solid var(--platform-border);
-  border-radius: 0.125rem;
-  background: var(--platform-card);
+  border: 1px solid var(--hub-border, var(--platform-border));
+  border-radius: 0.75rem;
+  background: var(--hub-surface, var(--platform-card));
 }
 
 html[data-theme="dark"] .lp-ladder-card {
@@ -495,17 +731,33 @@ html[data-theme="dark"] .lp-ladder-node {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  height: 2rem;
-  padding: 0 0.85rem;
-  border-radius: 0.125rem;
-  font-size: 0.75rem;
+  height: 2.125rem;
+  padding: 0 0.9rem;
+  border-radius: 0.5rem;
+  font-size: 0.8125rem;
   font-weight: 700;
   color: #fff;
+  text-decoration: none;
   background: #ff4d4d;
 }
 
 .lp-ladder-go:hover {
   filter: brightness(1.08);
+}
+
+.lp-ladder-next-card .lp-tool-unlock {
+  height: 2.125rem;
+  padding: 0 0.9rem;
+  border: 1px solid var(--hub-border, var(--platform-border));
+  border-radius: 0.5rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--platform-text);
+  background: var(--hub-surface, var(--platform-card));
+}
+
+.lp-ladder-next-card .lp-tool-unlock:hover {
+  background: color-mix(in srgb, var(--platform-text) 5%, transparent);
 }
 
 .lp-ladder-section {

@@ -1,7 +1,8 @@
 "use client";
 
-import { MapPin, Pencil } from "lucide-react";
+import { Copy, Pencil } from "lucide-react";
 import Link from "next/link";
+import { useCallback, useState, type ReactNode } from "react";
 import { routes } from "@/config/routes";
 import type { ProfileWorkspace } from "@/features/profile/platform/types";
 import { cn } from "@/lib/utils";
@@ -21,146 +22,178 @@ function initials(name: string) {
 
 export function ProfileHeader({ data, onEdit, onPublish, publishPending }: ProfileHeaderProps) {
   const publicHref = data.settings.urlPath;
+  const [copied, setCopied] = useState(false);
 
-  const showCountryPlaceholder = !data.country?.trim();
   const jobTitle = data.accountSettings?.jobTitle?.trim() ?? "";
+  const country = data.country?.trim() ?? "";
+  const xpRemaining = Math.max(0, data.xpToNext - data.xp);
+  const xpPct = data.xpToNext > 0 ? Math.min(100, (data.xp / data.xpToNext) * 100) : 0;
+
+  const onCopyLink = useCallback(async () => {
+    if (typeof window === "undefined") return;
+    const url = publicHref
+      ? `${window.location.origin}${publicHref}`
+      : window.location.href;
+    try {
+      await navigator.clipboard.writeText(url);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2000);
+    } catch {
+      /* ignore */
+    }
+  }, [publicHref]);
+
+  const metaParts: ReactNode[] = [
+    <span key="user" style={{ fontFamily: "var(--font-roboto-mono)" }}>
+      @{data.username}
+    </span>,
+  ];
+  if (jobTitle) {
+    metaParts.push(<span key="job" className="is-ink">{jobTitle}</span>);
+  } else {
+    metaParts.push(
+      <Link key="job" href={`${routes.dashboardSettings}#career`}>
+        Add job title
+      </Link>,
+    );
+  }
+  if (country) {
+    metaParts.push(<span key="country" className="is-ink">{country}</span>);
+  } else {
+    metaParts.push(
+      <Link key="country" href={`${routes.dashboardSettings}#basic-information`}>
+        Add your country
+      </Link>,
+    );
+  }
 
   return (
-    <section className="relative mb-10 overflow-visible">
-      <div
-        className="relative h-[168px] w-full overflow-hidden rounded-xl border border-platform-border shadow-[inset_0_1px_0_rgb(255_255_255/6%)] sm:h-[180px]"
-        style={{
-          background: data.cover
-            ? `url(${data.cover}) center/cover`
-            : "linear-gradient(135deg, #151f2e 0%, #101927 50%, rgb(159 239 0 / 12%) 100%)",
-        }}
-      >
-        <div
-          className="absolute inset-0 opacity-30"
-          style={{
-            backgroundImage:
-              "repeating-linear-gradient(60deg, transparent, transparent 12px, rgb(159 239 0 / 0.06) 12px, rgb(159 239 0 / 0.06) 13px)",
-          }}
-          aria-hidden
-        />
-        <div
-          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#101927]/90 via-transparent to-transparent"
-          aria-hidden
-        />
-      </div>
-
-      <div className="relative z-10 -mt-[3.75rem] flex flex-col gap-4 px-1 sm:-mt-16 sm:flex-row sm:flex-wrap sm:items-start sm:gap-x-5 sm:px-4 md:gap-x-6">
-        <div
-          className="flex size-[7.25rem] shrink-0 items-center justify-center rounded-full border-4 border-platform-page bg-platform-card text-3xl font-bold text-platform-accent shadow-[0_12px_40px_rgb(0_0_0/35%)] ring-2 ring-platform-accent/15 sm:size-28"
-          aria-hidden
-        >
+    <section className="lp-pf-hero-card" aria-label="Profile header">
+      <div className="lp-pf-hero-top">
+        <div className="lp-pf-hero-avatar" aria-hidden>
           {data.avatar ? (
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={data.avatar} alt="" className="size-full rounded-full object-cover" />
+            <img src={data.avatar} alt="" />
           ) : (
             initials(data.name)
           )}
         </div>
 
-        <div className="min-w-0 flex-1 pt-0 sm:min-w-[200px] sm:pt-2">
-          <h1 className="text-2xl font-semibold leading-tight tracking-tight text-platform-text sm:text-[1.65rem]">
-            {data.name}
-          </h1>
-          <p
-            className="mt-1 text-base text-platform-muted"
-            style={{ fontFamily: "var(--font-roboto-mono)" }}
-          >
-            @{data.username}
-          </p>
-          <p className="mt-2 text-sm leading-snug text-platform-muted">
-            {jobTitle ? (
-              <span className="font-medium text-platform-text/90">{jobTitle}</span>
-            ) : (
-              <Link
-                href={`${routes.dashboardSettings}#career`}
-                className="text-platform-muted underline decoration-platform-border underline-offset-2 transition-colors hover:text-platform-text hover:decoration-platform-accent/50"
-              >
-                Add job title
-              </Link>
-            )}
-          </p>
-          <p className="mt-2 flex items-center gap-2 text-sm text-platform-muted">
-            <MapPin className="size-4 shrink-0 text-platform-accent/80 opacity-90" aria-hidden />
-            {showCountryPlaceholder ? (
-              <Link
-                href={`${routes.dashboardSettings}#basic-information`}
-                className="underline decoration-platform-border underline-offset-2 transition-colors hover:text-platform-text hover:decoration-platform-accent/50"
-              >
-                Add your country
-              </Link>
-            ) : (
-              <span className="text-platform-text/85">{data.country}</span>
-            )}
+        <div className="lp-pf-hero-main">
+          <div className="lp-pf-hero-name-row">
+            <h1>{data.name}</h1>
+            <span
+              className={cn(
+                "lp-pf-status",
+                data.published ? "is-public" : "is-private",
+              )}
+            >
+              {data.published ? "Public profile" : "Private — only you"}
+            </span>
+          </div>
+          <p className="lp-pf-hero-meta">
+            {metaParts.map((part, index) => (
+              <span key={index}>
+                {index > 0 ? <span aria-hidden> · </span> : null}
+                {part}
+              </span>
+            ))}
           </p>
         </div>
 
-        <div className="flex w-full flex-wrap items-center gap-2.5 sm:ml-auto sm:w-auto sm:justify-end sm:pt-2">
+        <div className="lp-pf-hero-actions">
           <button
             type="button"
             onClick={onEdit}
-            className="inline-flex h-11 items-center gap-2.5 rounded-md border border-platform-border/80 bg-platform-input px-4 text-sm font-semibold text-[#e8edf5] transition-colors duration-150 hover:border-[#3a4559] hover:bg-[#2a3548] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-platform-accent"
+            className="inline-flex h-10 items-center gap-2 rounded-lg border border-platform-border bg-platform-input px-3.5 text-sm font-semibold text-platform-text transition-colors hover:bg-platform-card-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-platform-accent"
           >
-            <Pencil className="size-[1.125rem]" strokeWidth={2.25} aria-hidden />
-            Edit
+            <Pencil className="size-4" strokeWidth={2.25} aria-hidden />
+            Edit profile
+          </button>
+          <button
+            type="button"
+            onClick={() => void onCopyLink()}
+            className="inline-flex h-10 items-center gap-2 rounded-lg border border-platform-border bg-platform-input px-3.5 text-sm font-semibold text-platform-text transition-colors hover:bg-platform-card-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-platform-accent"
+          >
+            <Copy className="size-4" strokeWidth={2.25} aria-hidden />
+            {copied ? "Copied" : "Copy link"}
           </button>
           {!data.published ? (
             <button
               type="button"
               disabled={publishPending}
               onClick={onPublish}
-              className="inline-flex h-11 items-center rounded-md bg-platform-accent px-4 text-sm font-bold text-platform-accent-on shadow-[0_8px_28px_rgb(159_239_0/18%)] transition-[opacity,filter] hover:brightness-105 disabled:opacity-60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-platform-accent"
+              className="inline-flex h-10 items-center rounded-lg bg-platform-accent px-4 text-sm font-bold text-platform-accent-on transition-[opacity,filter] hover:brightness-105 disabled:opacity-60"
             >
-              Make your profile public
+              Make public
             </button>
           ) : publicHref ? (
             <Link
               href={publicHref}
-              className="inline-flex h-11 items-center rounded-md bg-platform-accent px-4 text-sm font-bold text-platform-accent-on shadow-[0_8px_28px_rgb(159_239_0/18%)] transition-[filter] hover:brightness-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-platform-accent"
+              className="inline-flex h-10 items-center rounded-lg bg-platform-accent px-4 text-sm font-bold text-platform-accent-on transition-[filter] hover:brightness-105"
             >
               View public profile
             </Link>
           ) : null}
         </div>
       </div>
+
+      <div className="lp-pf-hero-level-row">
+        <p className="lp-pf-hero-level-label">Level {data.level}</p>
+        <div className="lp-pf-hero-xp-wrap">
+          <p className="text-right text-sm tabular-nums text-platform-muted sm:text-left">
+            {data.xp.toLocaleString("en-US")} / {data.xpToNext.toLocaleString("en-US")} XP
+            <span className="text-platform-text/85">
+              {" "}
+              · {xpRemaining.toLocaleString("en-US")} XP to Level {data.level + 1}
+            </span>
+          </p>
+          <div
+            className="lp-pf-xp-track mt-1.5"
+            role="progressbar"
+            aria-valuenow={data.xp}
+            aria-valuemin={0}
+            aria-valuemax={data.xpToNext}
+          >
+            <span style={{ width: `${xpPct}%` }} />
+          </div>
+        </div>
+      </div>
     </section>
   );
 }
 
+export type ProfileTabId = "overview" | "badges" | "recognition";
+
 export function ProfileTabs({
   tab,
   onTab,
+  badgeCount = 0,
 }: {
-  tab: "about" | "badges";
-  onTab: (t: "about" | "badges") => void;
+  tab: ProfileTabId;
+  onTab: (t: ProfileTabId) => void;
+  badgeCount?: number;
 }) {
   return (
-    <div className="mb-8 flex gap-2 border-b border-platform-border sm:gap-10" role="tablist">
+    <div className="lp-hub-tabs" role="tablist" aria-label="Profile sections">
       {(
         [
-          ["about", "About"],
-          ["badges", "Badges"],
-        ] as const
-      ).map(([id, label]) => (
+          ["overview", "Overview", null] as const,
+          ["badges", "Badges", badgeCount] as const,
+          ["recognition", "Recognition", null] as const,
+        ]
+      ).map(([id, label, count]) => (
         <button
           key={id}
           type="button"
           role="tab"
           aria-selected={tab === id}
-          className={cn(
-            "relative -mb-px rounded-t-md px-1 pb-3 pt-1 text-base font-semibold transition-colors duration-150",
-            "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-platform-accent",
-            tab === id ? "text-platform-text" : "text-platform-muted hover:text-platform-text",
-          )}
+          className={cn("lp-hub-tab", tab === id && "is-active")}
           onClick={() => onTab(id)}
         >
           {label}
-          {tab === id ? (
-            <span className="absolute bottom-0 left-0 h-0.5 w-full rounded-full bg-platform-accent shadow-[0_0_12px_rgb(159_239_0/35%)]" aria-hidden />
+          {typeof count === "number" && count > 0 ? (
+            <span className="ml-1 text-[0.85em] font-semibold text-platform-muted">· {count}</span>
           ) : null}
         </button>
       ))}
@@ -170,11 +203,13 @@ export function ProfileTabs({
 
 export function PlatformCard({
   title,
+  hint,
   children,
   className,
   id,
 }: {
   title?: string;
+  hint?: string;
   children: React.ReactNode;
   className?: string;
   id?: string;
@@ -182,16 +217,66 @@ export function PlatformCard({
   return (
     <section
       id={id}
-      className={cn(
-        "rounded-lg border border-platform-border bg-platform-card p-6",
-        className,
-      )}
+      className={cn("lp-pf-surface", className)}
     >
       {title ? (
-        <h2 className="mb-4 text-base font-semibold text-platform-text">{title}</h2>
+        <div className="lp-pf-card-head">
+          <h2>{title}</h2>
+          {hint ? <p className="lp-pf-card-hint">{hint}</p> : null}
+        </div>
       ) : null}
       {children}
     </section>
+  );
+}
+
+export function ProfileQuickStats({
+  rank,
+  points,
+  grade,
+  solves,
+  badges,
+  latestBadge,
+  xpLastYear,
+  weeksActive,
+}: {
+  rank: string;
+  points?: number;
+  grade: 1 | 2 | 3;
+  solves: number;
+  badges: number;
+  latestBadge?: string;
+  xpLastYear: number;
+  weeksActive: number;
+}) {
+  return (
+    <dl className="lp-pf-stat-strip lp-pf-stat-strip--main lp-pf-stat-strip--four" aria-label="Profile highlights">
+      <div>
+        <dt>Rank</dt>
+        <dd className="text-base font-semibold">{rank}</dd>
+        <p className="lp-pf-stat-sub">
+          {points != null ? `${points.toLocaleString("en-US")} points` : "—"}
+          <span> · Grade {grade} of 3</span>
+        </p>
+      </div>
+      <div>
+        <dt>Labs solved</dt>
+        <dd>{solves.toLocaleString("en-US")}</dd>
+        <p className="lp-pf-stat-sub">of 50 labs</p>
+      </div>
+      <div>
+        <dt>Badges</dt>
+        <dd>{badges}</dd>
+        <p className="lp-pf-stat-sub">{latestBadge ? `Latest: ${latestBadge}` : "of 12"}</p>
+      </div>
+      <div>
+        <dt>XP, last 12 months</dt>
+        <dd>{xpLastYear.toLocaleString("en-US")}</dd>
+        <p className="lp-pf-stat-sub">
+          {weeksActive} active week{weeksActive === 1 ? "" : "s"}
+        </p>
+      </div>
+    </dl>
   );
 }
 

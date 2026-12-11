@@ -2,7 +2,7 @@
 
 import { useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { GlobalLoader } from "@/components/ui/global-loader";
+import { CtfEventsSkeleton } from "@/features/ctf-events/components/ctf-events-skeleton";
 import { useAuthSession } from "@/features/auth/use-auth-session";
 import { EventGrid } from "@/features/ctf-events/components/event-grid";
 import { EventSearch } from "@/features/ctf-events/components/event-search";
@@ -69,7 +69,7 @@ export function CtfEventsView() {
   const bootstrapping = !sessionResolved || !sessionUser || loading;
 
   if (bootstrapping) {
-    return <GlobalLoader platform fullPage label="Loading contests…" />;
+    return <CtfEventsSkeleton />;
   }
 
   return (

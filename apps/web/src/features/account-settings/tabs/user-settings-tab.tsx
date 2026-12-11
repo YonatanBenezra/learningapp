@@ -6,8 +6,6 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { OutlinedCountryField } from "@/features/account-settings/components/outlined-country-field";
-import { brand } from "@/config/brand";
-import { routes } from "@/config/routes";
 import { AvatarUploader } from "@/features/account-settings/components/avatar-uploader";
 import { EmailRow } from "@/features/account-settings/components/email-row";
 import { FilledField } from "@/features/account-settings/components/filled-field";
@@ -180,12 +178,11 @@ export function UserSettingsTab({ initial, onPatch, onReload }: UserSettingsTabP
     !basicForm.formState.isSubmitting;
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="lp-stg-sections-stack">
       <SectionCard
         id="basic-information"
-        className="scroll-mt-[calc(var(--height-platform-topbar,60px)+1rem)]"
-        title="Basic Information"
-        description={`Basic details that represent you across the ${brand.name} ecosystem.`}
+        title="Basic info"
+        description="Shown on your public profile and rankings."
       >
         <AvatarUploader
           fullName={basicForm.watch("fullName")}
@@ -231,7 +228,7 @@ export function UserSettingsTab({ initial, onPatch, onReload }: UserSettingsTabP
             />
             <OutlinedField label="Phone number" error={basicForm.formState.errors.phone?.message} {...basicForm.register("phone")} />
           </div>
-          <div className="mt-6 border-t border-[#2A3547] pt-6">
+          <div className="lp-stg-divider mt-6 border-t pt-6">
             <SettingsButton
               type="submit"
               variant="large"
@@ -239,14 +236,14 @@ export function UserSettingsTab({ initial, onPatch, onReload }: UserSettingsTabP
               disabled={!canSaveBasic}
               className={
                 canSaveBasic
-                  ? "!bg-[#FF4D4D] !text-[#121C2B] hover:!bg-[#FF6B6B]"
-                  : "!bg-[#242F40] !text-[#526177]"
+                  ? "!bg-platform-accent !text-platform-accent-on hover:brightness-110"
+                  : "!bg-platform-input !text-platform-muted"
               }
             >
               Save changes
             </SettingsButton>
             {!canSaveBasic && !basicForm.formState.isSubmitting ? (
-              <p className="mt-2 text-xs text-[#8799B5]">
+              <p className="mt-2 text-xs text-platform-muted">
                 Change a field above to enable save.
               </p>
             ) : null}
@@ -254,15 +251,12 @@ export function UserSettingsTab({ initial, onPatch, onReload }: UserSettingsTabP
         </form>
       </SectionCard>
 
-      <SectionCard
-        title="Emails"
-        description="Manage your primary email. Add secondary emails to claim perks and sync your organization account."
-      >
+      <SectionCard title="Email" description="How you sign in.">
         <EmailRow email={initial.primaryEmail} />
-        <div className="mt-8">
-          <h3 className="text-base font-medium text-[#F4F4F4]">Add Secondary Email Address</h3>
-          <p className="mt-1 text-sm text-[#8799B5]">
-            Secondary emails can be used for recovery and organization matching.
+        <div className="mt-6">
+          <h3 className="text-sm font-semibold text-platform-text">Add email</h3>
+          <p className="mt-1 text-sm text-platform-muted">
+            A secondary email helps with recovery.
           </p>
           <form
             className="mt-4 flex flex-col gap-3 sm:flex-row"
@@ -283,7 +277,7 @@ export function UserSettingsTab({ initial, onPatch, onReload }: UserSettingsTabP
             </SettingsButton>
           </form>
           {secondaryEmails.length > 0 ? (
-            <ul className="mt-4 space-y-2 text-sm text-[#8799B5]">
+            <ul className="mt-4 space-y-2 text-sm text-platform-muted">
               {secondaryEmails.map((row) => (
                 <li key={row.id}>{row.email}</li>
               ))}
@@ -292,7 +286,7 @@ export function UserSettingsTab({ initial, onPatch, onReload }: UserSettingsTabP
         </div>
       </SectionCard>
 
-      <SectionCard title="Social Profiles" description="Link public profiles to your AI Warss identity.">
+      <SectionCard title="Social links" description="Linked to your public identity.">
         <form className="space-y-12" onSubmit={socialForm.handleSubmit(saveSocial)} noValidate>
           <div className="space-y-12">
             <FilledField
@@ -317,7 +311,7 @@ export function UserSettingsTab({ initial, onPatch, onReload }: UserSettingsTabP
               {...socialForm.register("x")}
             />
           </div>
-          <div className="mt-6 border-t border-[#2A3547] pt-6">
+          <div className="mt-6 border-t lp-stg-divider border-platform-border pt-6">
             <SettingsButton
               type="submit"
               loading={socialForm.formState.isSubmitting}
@@ -329,17 +323,9 @@ export function UserSettingsTab({ initial, onPatch, onReload }: UserSettingsTabP
         </form>
       </SectionCard>
 
-      <SectionCard title="Certification credits (ISC2-style CPE)">
-        <p className="-mt-2 mb-6 max-w-[640px] text-sm text-[#8799B5]">
-          Earn credits through{" "}
-          <Link href={routes.practiceHub} className="text-[#B2F233] hover:underline">
-            Labs
-          </Link>{" "}
-          and{" "}
-          <Link href={routes.paths} className="text-[#B2F233] hover:underline">
-            Academy
-          </Link>
-          . Enter your member ID to sync progress.
+      <SectionCard title="Certification credits" description="ISC2-style CPE.">
+        <p className="mb-6 max-w-[640px] text-sm text-platform-muted">
+          Earn credits through Labs and Academy, then sync them here.
         </p>
         <form onSubmit={isc2Form.handleSubmit(saveIsc2)} className="space-y-6">
           <FilledField
@@ -347,7 +333,7 @@ export function UserSettingsTab({ initial, onPatch, onReload }: UserSettingsTabP
             error={isc2Form.formState.errors.isc2MemberId?.message}
             {...isc2Form.register("isc2MemberId")}
           />
-          <div className="mt-6 border-t border-[#2A3547] pt-6">
+          <div className="mt-6 border-t lp-stg-divider border-platform-border pt-6">
             <SettingsButton
               type="submit"
               loading={isc2Form.formState.isSubmitting}
@@ -359,11 +345,7 @@ export function UserSettingsTab({ initial, onPatch, onReload }: UserSettingsTabP
         </form>
       </SectionCard>
 
-      <SectionCard
-        id="career"
-        className="scroll-mt-[calc(var(--height-platform-topbar,60px)+1rem)]"
-        title="Career"
-      >
+      <SectionCard id="career" title="Career" description="What recruiters can see.">
         <form onSubmit={careerForm.handleSubmit(saveCareer)} className="space-y-6">
           <Controller
             control={careerForm.control}
@@ -384,12 +366,12 @@ export function UserSettingsTab({ initial, onPatch, onReload }: UserSettingsTabP
               {...careerForm.register("jobTitle")}
             />
             <div>
-              <label htmlFor="years-exp" className="mb-2 block text-sm font-medium text-[#F4F4F4]">
+              <label htmlFor="years-exp" className="mb-2 block text-sm font-medium text-platform-text">
                 Years of experience
               </label>
               <select
                 id="years-exp"
-                className="h-10 w-full rounded-[4px] bg-[#1E2939] px-4 text-sm text-[#F4F4F4] outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF4D4D]"
+                className="h-10 w-full rounded-lg border border-platform-border bg-platform-input px-4 text-sm text-platform-text outline-none focus-visible:border-platform-accent focus-visible:ring-1 focus-visible:ring-platform-accent/25"
                 {...careerForm.register("yearsExperience")}
               >
                 {YEARS_EXPERIENCE_OPTIONS.map((opt) => (
@@ -400,7 +382,7 @@ export function UserSettingsTab({ initial, onPatch, onReload }: UserSettingsTabP
               </select>
             </div>
           </div>
-          <div className="mt-6 border-t border-[#2A3547] pt-6">
+          <div className="mt-6 border-t lp-stg-divider border-platform-border pt-6">
             <SettingsButton
               type="submit"
               loading={careerForm.formState.isSubmitting}

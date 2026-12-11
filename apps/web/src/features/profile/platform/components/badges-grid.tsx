@@ -34,6 +34,10 @@ export function BadgesGrid({ badges }: BadgesGridProps) {
 
   return (
     <div>
+      <p className="lp-pf-section-copy mb-4">
+        Badges from Practice labs, Academy paths, and CTF events. Rarity is the share of learners who
+        earned the same badge.
+      </p>
       <div className="mb-6 flex flex-wrap gap-2">
         {FILTERS.map((f) => (
           <button
@@ -58,7 +62,7 @@ export function BadgesGrid({ badges }: BadgesGridProps) {
           {filtered.map((badge) => (
             <article
               key={badge.id}
-              className="rounded-lg border border-platform-border bg-platform-card p-5 transition-colors duration-150 hover:border-[#2a3548]"
+              className="rounded-lg border border-platform-border bg-platform-card p-5 transition-colors duration-150 hover:border-platform-muted/40 hover:bg-platform-card-hover"
             >
               <div className="mb-3 flex size-12 items-center justify-center rounded-lg bg-platform-input text-platform-accent">
                 <BadgeCategoryIcon category={badge.category} className="size-6" />

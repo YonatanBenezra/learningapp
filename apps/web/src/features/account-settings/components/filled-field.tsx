@@ -17,13 +17,13 @@ export const FilledField = forwardRef<HTMLInputElement, FilledFieldProps>(functi
   return (
     <div className={className}>
       {label ? (
-        <label htmlFor={id} className="mb-2 block text-sm font-medium text-[#F4F4F4]">
+        <label htmlFor={id} className="mb-2 block text-sm font-medium text-platform-text">
           {label}
         </label>
       ) : null}
       <div className="relative">
         {leftIcon ? (
-          <span className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-[#8799B5]">
+          <span className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-platform-muted">
             {leftIcon}
           </span>
         ) : null}
@@ -31,16 +31,16 @@ export const FilledField = forwardRef<HTMLInputElement, FilledFieldProps>(functi
           ref={ref}
           id={id}
           className={cn(
-            "h-10 w-full rounded-[4px] bg-[#1E2939] text-sm text-[#F4F4F4] outline-none transition-colors",
-            "placeholder:text-[#526177]",
+            "h-10 w-full rounded-lg border border-platform-border bg-platform-input text-sm text-platform-text outline-none transition-colors",
+            "placeholder:text-platform-muted",
             leftIcon ? "pl-10 pr-4" : "px-4",
-            "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF4D4D]",
-            error && "ring-1 ring-[#F35E5E]",
+            "focus-visible:border-platform-accent focus-visible:ring-1 focus-visible:ring-platform-accent/25",
+            error && "border-platform-danger ring-1 ring-platform-danger/30",
           )}
           {...props}
         />
       </div>
-      {error ? <p className="mt-1.5 text-xs text-[#F35E5E]">{error}</p> : null}
+      {error ? <p className="mt-1.5 text-xs text-platform-danger">{error}</p> : null}
     </div>
   );
 });

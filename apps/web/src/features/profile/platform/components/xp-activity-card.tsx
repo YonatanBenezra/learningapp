@@ -5,7 +5,7 @@ import {
   computeXpStats,
   groupWeeksByMonth,
   weekRangeLabel,
-  xpBarColor,
+  xpBarCssVar,
   type XpWeek,
 } from "@/features/profile/platform/xp-weeks-utils";
 import { cn } from "@/lib/utils";
@@ -54,16 +54,20 @@ export function XpActivityCard({ brand, weeks, className }: XpActivityCardProps)
   return (
     <section
       className={cn(
-        "lp-xp-activity-card w-full max-w-[760px] rounded-lg border border-[#1E2939] bg-transparent p-4",
+        "lp-xp-activity-card w-full max-w-[760px] rounded-lg border border-platform-border bg-transparent p-4",
         className,
       )}
     >
-      <h2 className="mb-6 text-base font-semibold leading-snug text-[#F4F4F4]">
-        <span className="text-[#FF4D4D]" style={{ fontFamily: "var(--font-roboto-mono, monospace)" }}>
+      <h2 className="lp-xp-ink mb-2 text-base font-semibold leading-snug">
+        <span className="text-platform-accent" style={{ fontFamily: "var(--font-roboto-mono, monospace)" }}>
           {totalYearXp.toLocaleString()} XP
         </span>{" "}
         gained on {brand} in the last year
       </h2>
+      <p className="lp-xp-help">
+        Each row is a week. Brighter bars mean more XP from labs you passed. Hover or focus a bar to
+        see the date range.
+      </p>
 
       <div
         className="outline-none"
@@ -75,7 +79,7 @@ export function XpActivityCard({ brand, weeks, className }: XpActivityCardProps)
         <div className="grid grid-cols-12 gap-1">
           {columns.map((col) => (
             <div key={col.label} className="flex min-w-0 flex-col items-stretch">
-              <p className="mb-5 text-center text-xs text-[#8799B5]">{col.label}</p>
+              <p className="lp-xp-muted mb-5 text-center text-xs">{col.label}</p>
               <div className="flex flex-col gap-1.5">
                 {col.weeks.map((week) => {
                   const idx = barCursor;
@@ -92,7 +96,7 @@ export function XpActivityCard({ brand, weeks, className }: XpActivityCardProps)
                         }}
                         type="button"
                         className="h-[11px] w-full rounded-[3px] transition-opacity duration-150 hover:opacity-90 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF4D4D]/50"
-                        style={{ backgroundColor: xpBarColor(week.xp) }}
+                        style={{ backgroundColor: `var(${xpBarCssVar(week.xp)})` }}
                         aria-label={label}
                         onFocus={() => setFocusIndex(idx)}
                         onMouseEnter={() => setHoverIndex(idx)}
@@ -101,7 +105,7 @@ export function XpActivityCard({ brand, weeks, className }: XpActivityCardProps)
                       {showTip ? (
                         <div
                           role="tooltip"
-                          className="pointer-events-none absolute bottom-full left-1/2 z-10 mb-2 -translate-x-1/2 whitespace-nowrap rounded bg-[#0B121D] px-2 py-1 text-xs text-white shadow-lg"
+                          className="lp-xp-tip pointer-events-none absolute bottom-full left-1/2 z-10 mb-2 -translate-x-1/2 whitespace-nowrap rounded px-2 py-1 text-xs shadow-lg"
                         >
                           {label}
                         </div>
@@ -115,6 +119,18 @@ export function XpActivityCard({ brand, weeks, className }: XpActivityCardProps)
         </div>
       </div>
 
+      <div className="lp-xp-legend" aria-hidden>
+        <span>
+          <i style={{ background: "var(--pf-heat-0)" }} /> Less
+        </span>
+        <span>
+          <i style={{ background: "var(--pf-heat-2)" }} /> More
+        </span>
+        <span>
+          <i style={{ background: "var(--pf-heat-4)" }} /> Peak week
+        </span>
+      </div>
+
       <div className="mt-4 grid grid-cols-3 gap-2">
         {[
           { label: "Weekly Average", value: `${stats.weeklyAverage} XP` },
@@ -123,10 +139,10 @@ export function XpActivityCard({ brand, weeks, className }: XpActivityCardProps)
         ].map((item) => (
           <div
             key={item.label}
-            className="flex h-[84px] flex-col justify-center rounded-md border border-[#1E2939] px-4 py-5"
+            className="lp-xp-stat flex h-[84px] flex-col justify-center rounded-md border border-platform-border px-4 py-5"
           >
-            <p className="text-sm text-[#8799B5]">{item.label}</p>
-            <p className="mt-1.5 text-lg font-semibold text-[#F4F4F4]">{item.value}</p>
+            <p className="lp-xp-muted text-sm">{item.label}</p>
+            <p className="lp-xp-ink mt-1.5 text-lg font-semibold">{item.value}</p>
           </div>
         ))}
       </div>

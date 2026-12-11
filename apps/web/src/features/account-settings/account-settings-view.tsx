@@ -1,18 +1,16 @@
 "use client";
 
 import { Suspense, useCallback, useEffect, useRef, useState } from "react";
-import { GlobalLoader } from "@/components/ui/global-loader";
+import { SettingsHubSkeleton } from "@/features/account-settings/settings-hub-skeleton";
 import { mapWorkspaceToAccountSettings } from "@/features/account-settings/lib/map-account-settings";
 import { fetchAccountSettingsSource } from "@/features/account-settings/lib/persist-account-settings";
-import {
-  parseSettingsTab,
-  SettingsTabs,
-} from "@/features/account-settings/components/settings-tabs";
+import { parseSettingsTab, SettingsNav } from "@/features/account-settings/components/settings-tabs";
 import { SecuritySettingsTab } from "@/features/account-settings/tabs/security-settings-tab";
 import { UserSettingsTab } from "@/features/account-settings/tabs/user-settings-tab";
 import { useAuthSession } from "@/features/auth/use-auth-session";
 import { mockUser, type MockUser } from "@/lib/mock-user";
 import { useSearchParams } from "next/navigation";
+import "./settings-hub.css";
 
 function AccountSettingsContent() {
   const searchParams = useSearchParams();
@@ -20,7 +18,6 @@ function AccountSettingsContent() {
   const { user, resolved: sessionResolved } = useAuthSession();
   const [data, setData] = useState<MockUser | null>(null);
   const [loadError, setLoadError] = useState(false);
-  /** Remount settings forms after reload so react-hook-form picks up fresh server values. */
   const [settingsFormKey, setSettingsFormKey] = useState(0);
   const isFirstSettingsLoad = useRef(true);
 
@@ -56,56 +53,66 @@ function AccountSettingsContent() {
   if (!sessionResolved || !user || !data) {
     if (loadError) {
       return (
-        <div className="flex min-h-[50vh] items-center justify-center bg-[#101927] px-6 text-sm text-[#8799B5]">
-          Could not load settings. Is the API running?
-        </div>
+        <main className="lp-dash-figma-main lp-stg-page !pb-24 !pt-6">
+          <div className="lp-stg-empty">
+            <p className="lp-stg-empty-card">Could not load settings. Is the API running?</p>
+          </div>
+        </main>
       );
     }
-    return <GlobalLoader platform fullPage label="Loading settings…" />;
+    return <SettingsHubSkeleton />;
   }
 
   return (
-    <main className="lp-dash-figma-main !gap-8 !pb-24 !pt-6 text-[#F4F4F4]">
-      <SettingsTabs />
-      {tab === "user" ? (
-        <UserSettingsTab
-          key={`${settingsFormKey}-${data.settings.username}-${data.settings.country}-${data.settings.jobTitle}`}
-          initial={data.settings}
-          onPatch={(patch) =>
-            setData((prev) =>
-              prev
-                ? {
-                    ...prev,
-                    settings: { ...prev.settings, ...patch },
-                  }
-                : prev,
-            )
-          }
-          onReload={loadSettings}
-        />
-      ) : (
-        <SecuritySettingsTab
-          security={data.security}
-          username={data.settings.username}
-          onSecurityPatch={(patch) =>
-            setData((prev) =>
-              prev
-                ? {
-                    ...prev,
-                    security: { ...prev.security, ...patch },
-                  }
-                : prev,
-            )
-          }
-        />
-      )}
+    <main className="lp-dash-figma-main lp-stg-page lp-hub-page !pb-24 !pt-6">
+      <header className="lp-stg-top">
+        <h1>Settings</h1>
+        <p>Profile and security for your AI Warss account.</p>
+      </header>
+
+      <SettingsNav />
+
+      <div className="lp-stg-body">
+        {tab === "user" ? (
+          <UserSettingsTab
+            key={`${settingsFormKey}-${data.settings.username}-${data.settings.country}-${data.settings.jobTitle}`}
+            initial={data.settings}
+            onPatch={(patch) =>
+              setData((prev) =>
+                prev
+                  ? {
+                      ...prev,
+                      settings: { ...prev.settings, ...patch },
+                    }
+                  : prev,
+              )
+            }
+            onReload={loadSettings}
+          />
+        ) : (
+          <SecuritySettingsTab
+            security={data.security}
+            username={data.settings.username}
+            onSecurityPatch={(patch) =>
+              setData((prev) =>
+                prev
+                  ? {
+                      ...prev,
+                      security: { ...prev.security, ...patch },
+                    }
+                  : prev,
+              )
+            }
+          />
+        )}
+      </div>
     </main>
   );
 }
 
 export function AccountSettingsView() {
   return (
-    <Suspense fallback={<GlobalLoader platform fullPage label="Loading settings…" />}>
+    <Suspense fallback={<SettingsHubSkeleton />}>
       <AccountSettingsContent />
     </Suspense>
   );

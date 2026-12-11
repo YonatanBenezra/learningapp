@@ -1,3 +1,4 @@
+import { AiWarssLogo } from "@/components/brand/ai-warss-logo";
 import "./global-loader.css";
 
 type GlobalLoaderProps = {
@@ -6,7 +7,7 @@ type GlobalLoaderProps = {
   fullPage?: boolean;
   /** Fills the content area instead, so a persistent shell stays visible. */
   contained?: boolean;
-  /** Dark HTB workspace styling (#101927, lime accent). Default on fullPage. */
+  /** Dashboard / platform styling (theme tokens). Default on fullPage. */
   platform?: boolean;
 };
 
@@ -48,25 +49,19 @@ function LoaderMagnifier() {
   );
 }
 
-export function GlobalLoader({
-  label = "Loading…",
-  fullPage = false,
-  contained = false,
-  platform,
-}: GlobalLoaderProps) {
-  const usePlatform = platform ?? fullPage;
-
-  const docs = Array.from({ length: 8 }, (_, i) => i);
-
+function LoaderOrbitRing() {
   return (
-    <div
-      className={`lp-loader${fullPage ? " lp-loader--page" : ""}${
-        contained ? " lp-loader--content" : ""
-      }${usePlatform ? " lp-loader--platform" : ""}`}
-      role="status"
-      aria-live="polite"
-      aria-busy="true"
-    >
+    <svg className="lp-loader-orbit" viewBox="0 0 200 200" aria-hidden>
+      <circle className="lp-loader-orbit-track" cx="100" cy="100" r="88" />
+      <circle className="lp-loader-orbit-arc" cx="100" cy="100" r="88" />
+    </svg>
+  );
+}
+
+function LoaderMotion({ usePlatform, docs }: { usePlatform: boolean; docs: number[] }) {
+  return (
+    <div className="lp-loader-hero">
+      {usePlatform ? <LoaderOrbitRing /> : null}
       <div className="lp-loader-scan" aria-hidden>
         <div className="lp-loader-scan-vignette" />
         <div className="lp-loader-scan-track-wrap">
@@ -83,7 +78,53 @@ export function GlobalLoader({
           <LoaderMagnifier />
         </div>
       </div>
-      {label ? <p className="lp-loader-label">{label}</p> : null}
+    </div>
+  );
+}
+
+export function GlobalLoader({
+  label = "Loading…",
+  fullPage = false,
+  contained = false,
+  platform,
+}: GlobalLoaderProps) {
+  const usePlatform = platform ?? fullPage;
+  const immersive = usePlatform;
+  const docs = Array.from({ length: 8 }, (_, i) => i);
+
+  return (
+    <div
+      className={`lp-loader${fullPage ? " lp-loader--page" : ""}${
+        contained ? " lp-loader--content" : ""
+      }${usePlatform ? " lp-loader--platform" : ""}${immersive ? " lp-loader--immersive" : ""}`}
+      role="status"
+      aria-live="polite"
+      aria-busy="true"
+    >
+      {immersive ? (
+        <div className="lp-loader-stage" aria-hidden>
+          <div className="lp-loader-orb lp-loader-orb--a" />
+          <div className="lp-loader-orb lp-loader-orb--b" />
+          <div className="lp-loader-grid" />
+        </div>
+      ) : null}
+
+      {usePlatform ? (
+        <div className="lp-loader-inner">
+          <AiWarssLogo size="sm" showWordmark className="lp-loader-brand" />
+          <LoaderMotion usePlatform docs={docs} />
+          {label ? <p className="lp-loader-label">{label}</p> : null}
+          <p className="lp-loader-hint">Warming up your workspace…</p>
+          <div className="lp-loader-progress" aria-hidden>
+            <span />
+          </div>
+        </div>
+      ) : (
+        <>
+          <LoaderMotion usePlatform={false} docs={docs} />
+          {label ? <p className="lp-loader-label">{label}</p> : null}
+        </>
+      )}
     </div>
   );
 }

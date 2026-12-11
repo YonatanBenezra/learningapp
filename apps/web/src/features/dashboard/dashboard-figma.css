@@ -1699,6 +1699,24 @@ html[data-theme="light"] .lp-dash-htb-workspace.lp-dash-shell .lp-dash-htb-produ
   color: #0f172a;
 }
 
+html[data-theme="light"] .lp-dash-htb-workspace.lp-dash-shell .lp-dash-htb-product-leaderboard-body {
+  background: linear-gradient(180deg, rgb(255 255 255 / 0%) 0%, rgb(248 250 252 / 94%) 32%);
+}
+
+html[data-theme="light"] .lp-dash-htb-workspace.lp-dash-shell .lp-dash-htb-product-leaderboard-shine {
+  background: linear-gradient(135deg, rgb(255 255 255 / 55%) 0%, transparent 42%, transparent 100%);
+}
+
+html[data-theme="light"] .lp-dash-htb-workspace.lp-dash-shell .lp-dash-htb-product--leaderboard:hover {
+  border-color: rgb(45 212 191 / 28%);
+}
+
+html[data-theme="light"] .lp-dash-htb-workspace.lp-dash-shell .lp-dash-htb-product--leaderboard:hover .lp-dash-htb-product-leaderboard-cta {
+  border-color: rgb(13 148 136 / 35%);
+  background: #f0fdfa;
+  color: #0f766e;
+}
+
 html[data-theme="light"] .lp-dash-htb-workspace.lp-dash-shell .lp-dash-htb-product--contests .lp-dash-htb-product-kicker-mark {
   color: #d97706;
   text-shadow: none;
@@ -1942,6 +1960,24 @@ html[data-theme="light"] .lp-dash-htb-workspace.lp-dash-shell .lp-dash-content-p
   flex-direction: column;
   gap: 2rem;
   padding: 0;
+}
+
+/* Full-bleed route loading inside the content panel */
+.lp-dash-htb-workspace.lp-dash-shell .lp-dash-content-inner:has(> .lp-dash-loading-screen) {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  padding: 0;
+}
+
+.lp-dash-htb-workspace.lp-dash-shell .lp-dash-loading-screen {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0 !important;
+  width: 100%;
+  min-height: calc(100dvh - 3.5rem - 20px);
+  padding: 0 !important;
 }
 
 .lp-dash-htb-workspace.lp-dash-shell .lp-dash-htb-recommended-track {
@@ -3281,6 +3317,33 @@ html[data-workspace="dashboard"] .lp-practice-hub :is(.lp-practice-hub-search, .
 
 html[data-workspace="dashboard"] .lp-practice-hub .lp-practice-hub-card-title {
   font-size: calc(1rem + 1px);
+}
+
+/* Practice + contests hub loading skeleton */
+.lp-practice-hub-skel .lp-dash-figma-skel-block,
+.lp-ctf-events-skel .lp-dash-figma-skel-block,
+.lp-ranking-hub-skel .lp-dash-figma-skel-block,
+.lp-settings-hub-skel .lp-dash-figma-skel-block {
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--dash-content-muted, var(--platform-muted)) 14%, transparent),
+    color-mix(in srgb, var(--dash-content-muted, var(--platform-muted)) 26%, transparent),
+    color-mix(in srgb, var(--dash-content-muted, var(--platform-muted)) 14%, transparent)
+  );
+  background-size: 200% 100%;
+}
+
+html[data-theme="light"] .lp-practice-hub-skel .lp-dash-figma-skel-block,
+html[data-theme="light"] .lp-ctf-events-skel .lp-dash-figma-skel-block,
+html[data-theme="light"] .lp-ranking-hub-skel .lp-dash-figma-skel-block,
+html[data-theme="light"] .lp-settings-hub-skel .lp-dash-figma-skel-block {
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--dash-content-muted, #94a3b8) 10%, #f1f5f9),
+    color-mix(in srgb, var(--dash-content-muted, #94a3b8) 18%, #e8edf2),
+    color-mix(in srgb, var(--dash-content-muted, #94a3b8) 10%, #f1f5f9)
+  );
+  background-size: 200% 100%;
 }
 
 /* Practice hub — theme surfaces + new filter/search chrome */

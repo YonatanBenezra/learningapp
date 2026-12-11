@@ -2,7 +2,7 @@
 
 import { useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { GlobalLoader } from "@/components/ui/global-loader";
+import { PracticeHubSkeleton } from "@/features/practice-hub/components/practice-hub-skeleton";
 import { useAuthSession } from "@/features/auth/use-auth-session";
 import {
   filterPracticeProblems,
@@ -72,7 +72,7 @@ export function PracticeHubView() {
   const bootstrapping = !sessionResolved || !sessionUser || loading;
 
   if (bootstrapping) {
-    return <GlobalLoader platform fullPage label="Loading labs…" />;
+    return <PracticeHubSkeleton />;
   }
 
   return (

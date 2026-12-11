@@ -8,6 +8,8 @@ type SectionCardProps = {
   className?: string;
   danger?: boolean;
   id?: string;
+  /** PDF layout: label column + form panel */
+  split?: boolean;
 };
 
 export function SectionCard({
@@ -17,23 +19,38 @@ export function SectionCard({
   className,
   danger,
   id,
+  split = true,
 }: SectionCardProps) {
-  return (
+  const panel = (
     <section
-      id={id}
+      id={split ? undefined : id}
       className={cn(
-        "rounded-lg bg-[#151F2E] px-4 py-6",
-        danger && "border border-[#F35E5E40]",
-        className,
+        split ? "lp-stg-section--panel" : "lp-stg-section",
+        danger && "lp-stg-section--danger",
+        !split && className,
       )}
     >
-      <header className="mb-6">
-        <h2 className="text-lg font-semibold text-[#F4F4F4]">{title}</h2>
-        {description ? (
-          <p className="mt-2 max-w-[640px] text-sm leading-relaxed text-[#8799B5]">{description}</p>
-        ) : null}
-      </header>
+      {!split ? (
+        <header className="lp-stg-section-header">
+          <h2 className="lp-stg-section-title">{title}</h2>
+          {description ? <p className="lp-stg-section-desc">{description}</p> : null}
+        </header>
+      ) : null}
       {children}
     </section>
+  );
+
+  if (!split) {
+    return panel;
+  }
+
+  return (
+    <div id={id} className={cn("lp-hub-section scroll-mt-[calc(var(--height-platform-topbar,60px)+1rem)]", className)}>
+      <aside className="lp-hub-section-aside">
+        <h2 className="lp-hub-section-title">{title}</h2>
+        {description ? <p className="lp-hub-section-desc">{description}</p> : null}
+      </aside>
+      {panel}
+    </div>
   );
 }
