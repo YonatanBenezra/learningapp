@@ -10,13 +10,12 @@ import {
 } from "@/components/layout/nav-routes";
 import { ArenaEventNav } from "@/features/contests/arena/play/ArenaEventNav";
 import { OnboardingProblemNav } from "@/features/onboarding/onboarding-problem-nav";
-import { HomeNav } from "@/features/home/home-nav";
-import "@/features/home/home.css";
-
 /** Persistent site navbar — catalogue vs simulator practice. */
 function isAuthPath(pathname: string) {
   return (
+    pathname === routes.home ||
     pathname === routes.signIn ||
+    pathname === "/root" ||
     pathname === routes.signUp ||
     pathname === routes.login ||
     pathname === routes.register ||
@@ -65,5 +64,5 @@ export function RootNav() {
     return <AppCatalogNav />;
   }
 
-  return <HomeNav />;
+  return <AppCatalogNav />;
 }

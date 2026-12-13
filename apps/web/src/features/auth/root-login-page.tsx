@@ -1,21 +1,21 @@
 "use client";
 
+import type { ReactNode } from "react";
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { GlobalLoader } from "@/components/ui/global-loader";
 import { routes } from "@/config/routes";
 import { useAuthSession } from "@/features/auth/use-auth-session";
-import { HomePageContent } from "@/features/home/home-page-content";
 
-export function HomePage() {
+/** Session gate for `/` — signed-in users go to dashboard; children = login UI. */
+export function RootLoginGate({ children }: { children: ReactNode }) {
   const router = useRouter();
   const { signedIn, resolved } = useAuthSession();
 
   useEffect(() => {
-    if (!resolved || !signedIn) {
-      return;
+    if (resolved && signedIn) {
+      router.replace(routes.dashboard);
     }
-    router.replace(routes.dashboard);
   }, [resolved, signedIn, router]);
 
   if (!resolved) {
@@ -26,5 +26,5 @@ export function HomePage() {
     return <GlobalLoader fullPage label="Opening your workspace…" />;
   }
 
-  return <HomePageContent />;
+  return children;
 }

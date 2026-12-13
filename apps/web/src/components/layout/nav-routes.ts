@@ -26,7 +26,7 @@ export function isAppCatalogPath(pathname: string): boolean {
   if (isPracticePath(pathname) || isContestWorkspacePath(pathname)) {
     return false;
   }
-  if (pathname === routes.home || pathname === routes.contact) {
+  if (pathname === routes.contact) {
     return true;
   }
   if (pathname === routes.dashboard || pathname.startsWith(`${routes.dashboard}/`)) {
