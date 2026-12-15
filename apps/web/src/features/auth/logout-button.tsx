@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import { routes } from "@/config/routes";
 import { authApi } from "@/features/auth/auth-api";
@@ -11,6 +11,10 @@ type LogoutButtonProps = {
   className?: string;
   label?: string;
   pendingLabel?: string;
+  /** Optional custom content (e.g. icon). Falls back to `label`. */
+  children?: ReactNode;
+  title?: string;
+  "aria-label"?: string;
   /** Runs before the redirect — the sidebar uses it to close the mobile menu. */
   onDone?: () => void;
 };
@@ -19,6 +23,9 @@ export function LogoutButton({
   className,
   label = "Sign out",
   pendingLabel = "Signing out…",
+  children,
+  title,
+  "aria-label": ariaLabel,
   onDone,
 }: LogoutButtonProps) {
   const router = useRouter();
@@ -50,8 +57,10 @@ export function LogoutButton({
       className={className}
       onClick={() => void signOut()}
       disabled={busy}
+      title={title}
+      aria-label={ariaLabel ?? (typeof label === "string" && label ? label : "Log out")}
     >
-      {busy ? pendingLabel : label}
+      {children ? children : busy ? pendingLabel : label}
     </button>
   );
 }

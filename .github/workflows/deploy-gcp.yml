@@ -1,4 +1,4 @@
-# Deploy LabPath to the GCP Compute Engine VM (PM2 + nginx on the server).
+# Deploy AI Warss to the GCP Compute Engine VM (PM2 + nginx on the server).
 # Server keeps apps/api/.env — this job never overwrites secrets.
 #
 # GitHub repo → Settings → Secrets and variables → Actions:
@@ -50,10 +50,10 @@ jobs:
             git pull --ff-only origin main
 
             npm ci
-            npm run prisma:generate -w @labpath/api
-            npm run prisma:migrate:deploy -w @labpath/api
-            npm run content:sync-catalogue -w @labpath/api
-            npm run content:seed-core-15 -w @labpath/api
+            npm run prisma:generate -w @ai-warss/api
+            npm run prisma:migrate:deploy -w @ai-warss/api
+            npm run content:sync-catalogue -w @ai-warss/api
+            npm run content:seed-core-15 -w @ai-warss/api
             npm run build:api
 
             cd apps/web

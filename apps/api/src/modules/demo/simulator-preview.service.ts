@@ -64,7 +64,7 @@ export class SimulatorPreviewService {
       {
         role: 'system',
         content:
-          "You are LabPath's landing-page grader preview. Reply with 1-3 short terminal lines only — no markdown, no code fences. Use ✓ for pass and ✗ for fail when applicable. Be concrete about metrics or mistakes.",
+          "You are AI Warss's landing-page grader preview. Reply with 1-3 short terminal lines only — no markdown, no code fences. Use ✓ for pass and ✗ for fail when applicable. Be concrete about metrics or mistakes.",
       },
       {
         role: 'user',

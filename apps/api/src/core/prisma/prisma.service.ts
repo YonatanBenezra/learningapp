@@ -16,7 +16,7 @@ export class PrismaService
   private readonly logger = new Logger(PrismaService.name);
 
   constructor(config: ConfigService<Env, true>) {
-    const isWorker = process.env.LABPATH_PROCESS === 'worker';
+    const isWorker = process.env.AIWARSS_PROCESS === 'worker';
     const workerUrl = config.get('DATABASE_URL_WORKER', { infer: true });
     super({
       datasources: {

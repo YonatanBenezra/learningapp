@@ -43,11 +43,9 @@ export function DashboardFigmaSkeleton() {
     >
       <div className="lp-dash-figma-main">
         <header className="lp-dash-htb-welcome">
-          <div>
-            <Skel width="min(320px, 85vw)" height={42} style={{ borderRadius: 10 }} />
-            <Skel width="min(480px, 92vw)" height={20} style={{ marginTop: 14, borderRadius: 6 }} />
-          </div>
-          <Skel width={124} height={40} style={{ borderRadius: 10, flexShrink: 0 }} />
+          <Skel width={88} height={12} style={{ borderRadius: 2 }} />
+          <Skel width="min(280px, 70vw)" height={34} style={{ marginTop: 10, borderRadius: 4 }} />
+          <Skel width="min(360px, 80vw)" height={16} style={{ marginTop: 12, borderRadius: 3 }} />
         </header>
 
         <section className="lp-dash-htb-recommended" aria-hidden>

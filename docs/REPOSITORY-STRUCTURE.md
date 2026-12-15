@@ -1,6 +1,6 @@
 # Repository structure
 
-LabPath is an **npm workspaces monorepo** (Node ≥ 20): two deployable apps, shared infra, and product docs. This matches common “apps + infra + docs” layout used by production teams.
+AI Warss is an **npm workspaces monorepo** (Node ≥ 20): two deployable apps, shared infra, and product docs. This matches common “apps + infra + docs” layout used by production teams.
 
 ## Top level
 
@@ -44,7 +44,7 @@ apps/api/
 **Design rules**
 
 - **HTTP never grades inline** — API enqueues BullMQ jobs; worker runs `GradingPipeline`.
-- **Hidden eval** lives under `content/exercises/` and `harness.exercise_assets` URIs; sync with `npm run content:sync-catalogue -w @labpath/api` on **each machine/environment** so `file:` paths match that host.
+- **Hidden eval** lives under `content/exercises/` and `harness.exercise_assets` URIs; sync with `npm run content:sync-catalogue -w @ai-warss/api` on **each machine/environment** so `file:` paths match that host.
 - **`src/content/` vs `content/`** — code vs authored data; intentional split.
 
 ---
@@ -99,7 +99,7 @@ Root `docker-compose.yml` wires Postgres, Redis, and optional sandbox services.
 
 | Path | Purpose |
 |------|---------|
-| `docs/specification/` | Canonical product spec (`LabPath-Specification.md`) |
+| `docs/specification/` | Canonical product spec (`AI-Warss-Specification.md`) |
 | `docs/reports/` | One-off PDFs and build scripts (practice reports, etc.) |
 | `docs/*.md` | Feature design notes (e.g. RAG simulator BN) |
 

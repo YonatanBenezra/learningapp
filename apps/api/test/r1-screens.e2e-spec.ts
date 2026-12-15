@@ -19,7 +19,7 @@ describeLiveCatalogue('R1 screens (e2e)', () => {
   beforeAll(async () => {
     app = await createApiApp({ withWorker: false });
     prisma = app.get(PrismaService);
-    cookies = await signIn(app, `r1-screens-${Date.now()}@labpath.test`);
+    cookies = await signIn(app, `r1-screens-${Date.now()}@ai-warss.test`);
   });
 
   afterAll(async () => {

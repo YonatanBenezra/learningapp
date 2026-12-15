@@ -63,7 +63,7 @@ function shutdown(code = 0) {
 }
 
 console.log(`
-\x1b[1mLabPath local stack\x1b[0m
+\x1b[1mAI Warss local stack\x1b[0m
   • API     http://localhost:3001
   • Web     http://localhost:3000
   • Worker  required for grading (submits stay queued without it)

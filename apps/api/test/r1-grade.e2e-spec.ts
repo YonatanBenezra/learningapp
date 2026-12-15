@@ -64,7 +64,7 @@ describeLiveCatalogue('R1 grade (e2e)', () => {
 
   beforeAll(async () => {
     app = await createApiApp();
-    cookies = await signInPro(app, `r1-grade-${Date.now()}@labpath.test`);
+    cookies = await signInPro(app, `r1-grade-${Date.now()}@ai-warss.test`);
   });
 
   afterAll(async () => {

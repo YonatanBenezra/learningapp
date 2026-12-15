@@ -1,6 +1,6 @@
 # RAG Simulator — ডিজাইন গাইড (Bangla)
 
-> **Scope:** LabPath v1 — প্রথমে শুধু **RAG** simulator। Guardrails পরে; Evaluation phase 2।  
+> **Scope:** AI Warss v1 — প্রথমে শুধু **RAG** simulator। Guardrails পরে; Evaluation phase 2।  
 > **উদ্দেশ্য:** Industry-grade RAG practice — hidden test set, deterministic metrics, trace, actionable feedback।
 
 ---
@@ -19,7 +19,7 @@ Production-এ যা debug করতে হয় (chunk boundary, recall, cita
 
 ## ২. “Training toy” vs Industry-grade RAG simulator
 
-| দিক | সাধারণ toy / demo | Industry-grade (LabPath লক্ষ্য) |
+| দিক | সাধারণ toy / demo | Industry-grade (AI Warss লক্ষ্য) |
 |-----|-------------------|----------------------------------|
 | Eval | Public docs-এ eyeball | **Hidden eval set** — API/trace-এ leak নেই |
 | Score | “Looks good” | **Threshold + metrics** (recall@k, tokens, nDCG, citation rules) |
@@ -88,7 +88,7 @@ Hidden gold answers / পুরো hidden set **কখনো** UI-তে যা�
 
 ### ৫.১ Simulators / Problems (catalogue)
 
-- **Dark theme**, card grid (LabPath `lp-sim-*`, `lp-ex-*`)  
+- **Dark theme**, card grid (AI Warss `lp-sim-*`, `lp-ex-*`)  
 - Card: simulator badge **RAG**, difficulty (Easy/Medium/Hard), title, skill tags  
 - Filter: track = RAG, difficulty, search  
 - CTA: exercise open → workspace
@@ -192,4 +192,4 @@ Spec অনুযায়ী layout:
 - **Result:** Worker-grade hidden eval → metrics → pass/fail → worst cases + taxonomy।  
 - **Visual:** Dark, ৩-pane, minimal distraction, engineering metrics upfront।  
 
-বিস্তারিত product rules: `specification/LabPath-Specification.md` — §6 (RAG), §7 (grading), §0.7 (UI scope)।
+বিস্তারিত product rules: `specification/AI-Warss-Specification.md` — §6 (RAG), §7 (grading), §0.7 (UI scope)।

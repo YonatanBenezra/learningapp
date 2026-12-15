@@ -14,7 +14,7 @@ function cookieHeader(setCookie: string | string[] | undefined): string {
 
 describe('Auth (e2e)', () => {
   let app: INestApplication<App>;
-  const email = `poc-${Date.now()}@labpath.test`;
+  const email = `poc-${Date.now()}@ai-warss.test`;
   const username = `user${Date.now()}`;
   const password = 'secure-pass-123';
 
@@ -64,7 +64,7 @@ describe('Auth (e2e)', () => {
   });
 
   it('rotates refresh cookies and logout clears the session', async () => {
-    const refreshEmail = `refresh-${Date.now()}@labpath.test`;
+    const refreshEmail = `refresh-${Date.now()}@ai-warss.test`;
     const registered = await request(app.getHttpServer())
       .post('/api/auth/register')
       .send({

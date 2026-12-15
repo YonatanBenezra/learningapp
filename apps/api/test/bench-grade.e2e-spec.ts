@@ -84,7 +84,7 @@ describe('B1–B3 benchmark grade (e2e)', () => {
 
   beforeAll(async () => {
     app = await createApiApp();
-    cookies = await signInPro(app, `bench-grade-${Date.now()}@labpath.test`);
+    cookies = await signInPro(app, `bench-grade-${Date.now()}@ai-warss.test`);
   });
 
   afterAll(async () => {

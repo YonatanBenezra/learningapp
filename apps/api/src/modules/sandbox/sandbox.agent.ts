@@ -3,7 +3,7 @@ import path from 'node:path';
 import { AGENT_SANDBOX_DEFAULTS } from './sandbox.constants';
 import type { AgentToolCall, SandboxRuntimeConfig } from './sandbox.types';
 
-export const AGENT_TOOL_LOG_MARKER = 'LABPATH_TOOL_LOG:';
+export const AGENT_TOOL_LOG_MARKER = 'AIWARSS_TOOL_LOG:';
 
 export function sandboxToolsPythonPath(): string {
   return path.resolve(process.cwd(), '../../infra/sandbox/python');

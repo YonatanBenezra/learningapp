@@ -18,7 +18,7 @@ jobs:
       - run: npm ci
       - run: npm run prisma:generate
       - run: npm run typecheck
-      - run: npm run lint -w @labpath/api -- --max-warnings=0
+      - run: npm run lint -w @ai-warss/api -- --max-warnings=0
       - run: npm run content:validate
       - run: npm run test:ci
       - run: npm run build:api

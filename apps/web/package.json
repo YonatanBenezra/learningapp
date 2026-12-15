@@ -1,5 +1,5 @@
 {
-  "name": "@labpath/web",
+  "name": "@ai-warss/web",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -11,6 +11,7 @@
   },
   "dependencies": {
     "@base-ui/react": "^1.8.0",
+    "@fontsource/wix-madefor-text": "^5.3.1",
     "@hookform/resolvers": "^7.0.2",
     "@radix-ui/react-slot": "^1.3.3",
     "@tanstack/react-query": "^5.105.0",
@@ -28,6 +29,7 @@
     "react-dom": "19.2.8",
     "react-hook-form": "^7.91.0",
     "react-hot-toast": "^2.6.1",
+    "react-icons": "^5.7.0",
     "recharts": "^3.10.1",
     "shadcn": "^4.21.0",
     "tailwind-merge": "^3.7.0",

@@ -45,7 +45,7 @@ describeLiveCatalogue('Tier enforcement (e2e)', () => {
 
   it('does not quota-block practice while unlimitedPractice is enabled', async () => {
     expect(product.unlimitedPractice).toBe(true);
-    const cookies = await signIn(app, `quota-free-${Date.now()}@labpath.test`);
+    const cookies = await signIn(app, `quota-free-${Date.now()}@ai-warss.test`);
     const me = await request(app.getHttpServer())
       .get('/api/me')
       .set('Cookie', cookies)
@@ -63,7 +63,7 @@ describeLiveCatalogue('Tier enforcement (e2e)', () => {
 
   it('lets Free users unlock every hint while unlimitedHints is enabled', async () => {
     expect(product.unlimitedHints).toBe(true);
-    const cookies = await signIn(app, `hint-free-${Date.now()}@labpath.test`);
+    const cookies = await signIn(app, `hint-free-${Date.now()}@ai-warss.test`);
     const first = await request(app.getHttpServer())
       .post(`/api/exercises/${R1_SLUG}/hints/next`)
       .set('Cookie', cookies)
@@ -81,7 +81,7 @@ describeLiveCatalogue('Tier enforcement (e2e)', () => {
     expect(product.fullTracesForAll).toBe(true);
     const freeCookies = await signIn(
       app,
-      `trace-free-${Date.now()}@labpath.test`,
+      `trace-free-${Date.now()}@ai-warss.test`,
     );
     const freeMe = await request(app.getHttpServer())
       .get('/api/me')

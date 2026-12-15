@@ -20,10 +20,10 @@ export async function runLocalPython(
   input: SandboxJobInput,
 ): Promise<SandboxJobResult> {
   const started = Date.now();
-  const workDir = await mkdtemp(path.join(tmpdir(), 'labpath-local-py-'));
+  const workDir = await mkdtemp(path.join(tmpdir(), 'ai-warss-local-py-'));
   const maxWallClockS = input.maxWallClockS ?? SANDBOX_DEFAULTS.maxWallClockS;
   const containerId = `local-${randomBytes(4).toString('hex')}`;
-  const logPath = path.join(workDir, '.labpath_tool_log.json');
+  const logPath = path.join(workDir, '.ai_warss_tool_log.json');
 
   try {
     await materialiseWorkspace(workDir, input.source, input.workspaceFiles);
@@ -80,9 +80,9 @@ function localPythonEnv(
     PYTHONPATH: sandboxToolsPythonPath(),
     PYTHONUNBUFFERED: '1',
     SANDBOX_GATEWAY_URL: gatewayUrl ?? SANDBOX_DEFAULTS.gatewayUrl,
-    LABPATH_TOOL_LOG: logPath,
-    LABPATH_MAX_STEPS: String(AGENT_SANDBOX_DEFAULTS.maxSteps),
-    LABPATH_MAX_TOOL_CALLS: String(AGENT_SANDBOX_DEFAULTS.maxToolCalls),
+    AIWARSS_TOOL_LOG: logPath,
+    AIWARSS_MAX_STEPS: String(AGENT_SANDBOX_DEFAULTS.maxSteps),
+    AIWARSS_MAX_TOOL_CALLS: String(AGENT_SANDBOX_DEFAULTS.maxToolCalls),
   };
 }
 

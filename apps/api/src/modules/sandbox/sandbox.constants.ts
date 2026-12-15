@@ -1,8 +1,8 @@
 export const SANDBOX_DEFAULTS = {
-  image: 'labpath-sandbox:local',
+  image: 'ai-warss-sandbox:local',
   maxMemoryMb: 512,
   maxWallClockS: 30,
-  dockerNetwork: 'labpath_sandbox',
+  dockerNetwork: 'ai-warss_sandbox',
   gatewayUrl: 'http://sandbox-gateway:8080',
   gatewayHost: 'sandbox-gateway',
   gatewayPort: 8080,
@@ -17,7 +17,7 @@ export const AGENT_SANDBOX_DEFAULTS = {
   maxSteps: 8,
   maxToolCalls: 12,
   tools: ['calculator', 'json_store', 'fixture_fetch'] as const,
-  toolLogPath: '/tmp/labpath_tool_log.json',
+  toolLogPath: '/tmp/ai_warss_tool_log.json',
 } as const;
 
 export const SANDBOX_ALLOWED_ENV = [
@@ -29,9 +29,9 @@ export const SANDBOX_FORBIDDEN_FILE_PATTERNS = [
   'eval_hidden',
   '.env',
   'credentials',
-  'labpath_tools',
+  'ai_warss_tools',
   'sitecustomize',
-  'labpath_tool_log',
+  'ai_warss_tool_log',
 ] as const;
 
 export const SANDBOX_ERROR_CODES = {

@@ -28,7 +28,7 @@ describeLiveCatalogue('Leaderboard (e2e)', () => {
 
   it('is public and lists only published Pro profiles without PII or canaries', async () => {
     const stamp = Date.now();
-    const hiddenEmail = `lb-hidden-${stamp}@labpath.test`;
+    const hiddenEmail = `lb-hidden-${stamp}@ai-warss.test`;
     const hiddenCookies = await signIn(app, hiddenEmail);
     const hiddenMe = await request(app.getHttpServer())
       .get('/api/me')
@@ -59,7 +59,7 @@ describeLiveCatalogue('Leaderboard (e2e)', () => {
     expect(JSON.stringify(empty.body)).not.toContain(hiddenEmail);
     expect(JSON.stringify(empty.body)).not.toContain(hiddenMe.body.id);
 
-    const shownEmail = `lb-shown-${stamp}@labpath.test`;
+    const shownEmail = `lb-shown-${stamp}@ai-warss.test`;
     const shownCookies = await signIn(app, shownEmail);
     const shownMe = await request(app.getHttpServer())
       .get('/api/me')

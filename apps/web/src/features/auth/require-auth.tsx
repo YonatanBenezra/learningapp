@@ -66,7 +66,7 @@ export function RequireAuth({ children }: { children: React.ReactNode }) {
   }
 
   if (!ready) {
-    return <GlobalLoader fullPage label={gateLabel} />;
+    return <GlobalLoader fullPage variant="auth" label={gateLabel} hint={null} />;
   }
 
   return children;

@@ -13,7 +13,7 @@ import { createApiApp } from './create-api-app';
 describe('Accounts & tier (e2e)', () => {
   let app: INestApplication<App>;
   let prisma: PrismaService;
-  const email = `tier-${Date.now()}@labpath.test`;
+  const email = `tier-${Date.now()}@ai-warss.test`;
   let cookies: string;
   let userId: string;
 

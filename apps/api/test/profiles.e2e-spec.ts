@@ -27,7 +27,7 @@ describeLiveCatalogue('Public profile (e2e)', () => {
   });
 
   it('lets anyone read a published profile without auth', async () => {
-    const email = `pub-${Date.now()}@labpath.test`;
+    const email = `pub-${Date.now()}@ai-warss.test`;
     const cookies = await signIn(app, email);
     const me = await request(app.getHttpServer())
       .get('/api/me')
@@ -107,7 +107,7 @@ describeLiveCatalogue('Public profile (e2e)', () => {
   });
 
   it('404s when the profile is private or unknown', async () => {
-    const cookies = await signIn(app, `priv-${Date.now()}@labpath.test`);
+    const cookies = await signIn(app, `priv-${Date.now()}@ai-warss.test`);
     const me = await request(app.getHttpServer())
       .get('/api/me')
       .set('Cookie', cookies)
@@ -132,7 +132,7 @@ describeLiveCatalogue('Public profile (e2e)', () => {
   });
 
   it('lets Free users publish and rejects taken slugs', async () => {
-    const first = await signIn(app, `slug-a-${Date.now()}@labpath.test`);
+    const first = await signIn(app, `slug-a-${Date.now()}@ai-warss.test`);
     const slug = `taken-${Date.now()}`;
     await request(app.getHttpServer())
       .patch('/api/me/profile')
@@ -142,7 +142,7 @@ describeLiveCatalogue('Public profile (e2e)', () => {
 
     const secondCookies = await signIn(
       app,
-      `slug-b-${Date.now()}@labpath.test`,
+      `slug-b-${Date.now()}@ai-warss.test`,
     );
     await request(app.getHttpServer())
       .patch('/api/me/profile')

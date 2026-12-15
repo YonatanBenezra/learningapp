@@ -359,13 +359,13 @@ export class SignedResultsService implements OnModuleInit {
 
   private loadKeyring(): SigningKeyring {
     const activeKeyId = this.config.get<string>(
-      'LABPATH_SIGNING_ACTIVE_KEY_ID',
+      'AIWARSS_SIGNING_ACTIVE_KEY_ID',
     );
     const privateKeyDerBase64 = this.config.get<string>(
-      'LABPATH_SIGNING_PRIVATE_KEY',
+      'AIWARSS_SIGNING_PRIVATE_KEY',
     );
     const publicKeysJson = this.config.get<string>(
-      'LABPATH_SIGNING_PUBLIC_KEYS',
+      'AIWARSS_SIGNING_PUBLIC_KEYS',
     );
 
     if (activeKeyId && privateKeyDerBase64 && publicKeysJson) {
@@ -378,7 +378,7 @@ export class SignedResultsService implements OnModuleInit {
 
     if (this.config.get<string>('NODE_ENV') === 'production') {
       throw new Error(
-        'LABPATH_SIGNING_ACTIVE_KEY_ID, LABPATH_SIGNING_PRIVATE_KEY, and LABPATH_SIGNING_PUBLIC_KEYS are required in production',
+        'AIWARSS_SIGNING_ACTIVE_KEY_ID, AIWARSS_SIGNING_PRIVATE_KEY, and AIWARSS_SIGNING_PUBLIC_KEYS are required in production',
       );
     }
 

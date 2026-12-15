@@ -16,7 +16,7 @@ describe('Onboarding (e2e)', () => {
   });
 
   it('does not assign a first-session onboarding exercise', async () => {
-    const cookies = await signIn(app, `onboard-${Date.now()}@labpath.test`);
+    const cookies = await signIn(app, `onboard-${Date.now()}@ai-warss.test`);
     const me = await request(app.getHttpServer())
       .get('/api/me')
       .set('Cookie', cookies)
@@ -32,7 +32,7 @@ describe('Onboarding (e2e)', () => {
   it('still accepts onboarding analytics events', async () => {
     const cookies = await signIn(
       app,
-      `onboard-event-${Date.now()}@labpath.test`,
+      `onboard-event-${Date.now()}@ai-warss.test`,
     );
     await request(app.getHttpServer())
       .post('/api/me/events')

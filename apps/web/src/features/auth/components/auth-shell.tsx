@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { LabpathLogo } from "@/components/brand/labpath-logo";
+import { AiWarssLogo } from "@/components/brand/ai-warss-logo";
 import { brand } from "@/config/brand";
 import { routes } from "@/config/routes";
 import { AuthHeroBeams } from "./auth-hero-beams";
@@ -16,7 +16,7 @@ export function AuthShell({ children }: AuthShellProps) {
         <aside className="lc-auth-hero" aria-label="About AI Warss">
           <AuthHeroBeams />
           <Link href={routes.home} className="lc-auth-hero-brand" aria-label={brand.name}>
-            <LabpathLogo size="md" showWordmark />
+            <AiWarssLogo size="md" showWordmark />
           </Link>
           <div className="lc-auth-hero-copy">
             <h1 className="lc-auth-hero-title">Train on simulators. Ship with confidence.</h1>
@@ -44,7 +44,7 @@ export function AuthShell({ children }: AuthShellProps) {
             className="lc-auth-main-brand min-[961px]:hidden"
             aria-label={brand.name}
           >
-            <LabpathLogo size="sm" showWordmark />
+            <AiWarssLogo size="sm" showWordmark />
           </Link>
           {children}
         </main>

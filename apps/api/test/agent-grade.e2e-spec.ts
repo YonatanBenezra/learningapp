@@ -97,7 +97,7 @@ describe('A1/A2 agent grade (e2e)', () => {
 
   beforeAll(async () => {
     app = await createApiApp();
-    cookies = await signInPro(app, `agent-grade-${Date.now()}@labpath.test`);
+    cookies = await signInPro(app, `agent-grade-${Date.now()}@ai-warss.test`);
   });
 
   afterAll(async () => {

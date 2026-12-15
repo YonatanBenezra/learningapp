@@ -14,7 +14,7 @@ export function FlagCard({
       <div className="flex items-center gap-3">
         <Flag className="size-4 shrink-0 text-[var(--arena-lime-fg)]" aria-hidden />
         <span className="font-mono text-[13px] font-semibold text-[var(--arena-lime-fg)]">
-          {solved ? "LABPATH{weekly_ctf_flag}" : "LABPATH{••••••••••••••••}"}
+          {solved ? "AIWARSS{weekly_ctf_flag}" : "AIWARSS{••••••••••••••••}"}
         </span>
       </div>
       <p className="mt-2 text-xs leading-relaxed text-[var(--arena-text-2)]">

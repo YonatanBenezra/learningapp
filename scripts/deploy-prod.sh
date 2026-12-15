@@ -1,15 +1,15 @@
 #!/usr/bin/env bash
-# Run on labpath-prod after: cd ~/learningapp && git pull --ff-only origin main
+# Run on ai-warss-prod after: cd ~/learningapp && git pull --ff-only origin main
 set -euo pipefail
 
 APP_DIR="${APP_DIR:-$HOME/learningapp}"
 cd "$APP_DIR"
 
 npm ci
-npm run prisma:generate -w @labpath/api
-npm run prisma:migrate:deploy -w @labpath/api
-npm run content:sync-catalogue -w @labpath/api
-npm run content:seed-core-15 -w @labpath/api
+npm run prisma:generate -w @ai-warss/api
+npm run prisma:migrate:deploy -w @ai-warss/api
+npm run content:sync-catalogue -w @ai-warss/api
+npm run content:seed-core-15 -w @ai-warss/api
 npm run build:api
 
 cd apps/web

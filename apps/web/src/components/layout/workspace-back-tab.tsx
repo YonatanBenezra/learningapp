@@ -6,7 +6,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { routes } from "@/config/routes";
 
-const STORAGE_KEY = "labpath.ws-back-tab-y";
+const STORAGE_KEY = "ai-warss.ws-back-tab-y";
 const MIN_Y = 0.1;
 const MAX_Y = 0.9;
 const DEFAULT_Y = 0.36;

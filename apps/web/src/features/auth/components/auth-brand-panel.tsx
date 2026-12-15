@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Activity, FileText, Layers, Shield } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
-import { LabpathLogoMark } from "@/components/brand/labpath-logo";
+import { AiWarssLogoMark } from "@/components/brand/ai-warss-logo";
 import { routes } from "@/config/routes";
 import { AuthEmbeddingField } from "./auth-embedding-field";
 
@@ -63,7 +63,7 @@ export function AuthBrandPanel() {
 
       <div className="lp-auth-figma-brand-inner">
         <Link href={routes.home} className="lp-auth-figma-logo-row">
-          <LabpathLogoMark />
+          <AiWarssLogoMark />
           <span className="lp-auth-figma-wordmark">AI Warss</span>
         </Link>
 

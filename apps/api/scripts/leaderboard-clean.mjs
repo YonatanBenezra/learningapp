@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Unpublish test / junk profiles from the public leaderboard.
- * Safe for dev DBs cluttered by e2e runs (@labpath.test, ada-<timestamp>, lb-*).
+ * Safe for dev DBs cluttered by e2e runs (@ai-warss.test, ada-<timestamp>, lb-*).
  */
 import { PrismaClient } from '@prisma/client';
 
@@ -25,7 +25,7 @@ async function main() {
   });
 
   const toUnpublish = users.filter((u) => {
-    if (u.email.toLowerCase().endsWith('@labpath.test')) {
+    if (u.email.toLowerCase().endsWith('@ai-warss.test')) {
       return true;
     }
     if (u.profileSlug && TEST_SLUG.test(u.profileSlug)) {

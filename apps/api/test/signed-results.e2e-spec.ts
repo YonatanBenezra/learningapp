@@ -57,7 +57,7 @@ describe('Signed assessment results (e2e)', () => {
       return;
     }
 
-    const adminEmail = `signed-admin-${Date.now()}@labpath.test`;
+    const adminEmail = `signed-admin-${Date.now()}@ai-warss.test`;
     const cookies = await signIn(app, adminEmail);
     const me = await request(app.getHttpServer())
       .get('/api/me')

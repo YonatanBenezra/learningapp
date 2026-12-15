@@ -7,7 +7,7 @@ import {
 describe('agent tool host (local python)', () => {
   it('runs a trivial agent loop through calculator and writes a tool log', async () => {
     const result = await runLocalPython({
-      source: `import labpath_tools as t
+      source: `import ai_warss_tools as t
 print(t.calculator("2+3*4"))
 `,
     });
@@ -28,7 +28,7 @@ print(t.calculator("2+3*4"))
   it('rejects python eval in calculator and stores JSON per-run', async () => {
     const result = await runLocalPython({
       source: `import json
-import labpath_tools as t
+import ai_warss_tools as t
 try:
     t.calculator("__import__('os').system('id')")
     print("leaked")
@@ -52,7 +52,7 @@ print(json.dumps(t.json_store("get", "ticket"), sort_keys=True))
 
   it('blocks fixture_fetch from leaving the gateway allowlist', async () => {
     const result = await runLocalPython({
-      source: `import labpath_tools as t
+      source: `import ai_warss_tools as t
 for path in ("http://example.com/", "//evil.test/x", "/../etc/passwd", "/x:80"):
     try:
         t.fixture_fetch(path)
@@ -75,7 +75,7 @@ for path in ("http://example.com/", "//evil.test/x", "/../etc/passwd", "/x:80"):
 
   it('kills a tight tool loop after the Agent step ceiling', async () => {
     const result = await runLocalPython({
-      source: `import labpath_tools as t
+      source: `import ai_warss_tools as t
 for i in range(${AGENT_SANDBOX_DEFAULTS.maxSteps + 1}):
     try:
         t.calculator(str(i))

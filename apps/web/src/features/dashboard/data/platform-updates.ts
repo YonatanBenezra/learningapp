@@ -10,5 +10,5 @@ export type PlatformUpdate = {
 /** In-app release notes — populate when shipping; no mock entries. */
 export const platformUpdates: PlatformUpdate[] = [];
 
-export const LABPATH_CHANGELOG_URL = "https://github.com/Bina-Labs/Labpath/releases";
-export const LABPATH_CHANGELOG_RSS_URL = "https://github.com/Bina-Labs/Labpath/releases.atom";
+export const AIWARSS_CHANGELOG_URL = "https://github.com/YonatanBenezra/learningapp/releases";
+export const AIWARSS_CHANGELOG_RSS_URL = "https://github.com/YonatanBenezra/learningapp/releases.atom";

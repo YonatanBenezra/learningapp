@@ -1,19 +1,21 @@
 "use client";
 
-import { Moon, Sun } from "lucide-react";
+import { Monitor, Moon, Sun } from "lucide-react";
 import { useSyncExternalStore } from "react";
 import {
   applyTheme,
   getThemeClientSnapshot,
+  getThemePreferenceClientSnapshot,
+  getThemePreferenceServerSnapshot,
   getThemeServerSnapshot,
   subscribeTheme,
-  type Theme,
+  type ThemePreference,
 } from "./theme";
 import "./theme-toggle.css";
 
 type ThemeToggleProps = {
-  /** Floating rail (legacy) vs navbar segmented control */
-  variant?: "floating" | "nav";
+  /** Floating rail (legacy) vs navbar segmented control vs dashboard topbar pill */
+  variant?: "floating" | "nav" | "topbar";
 };
 
 export function ThemeToggle({ variant = "nav" }: ThemeToggleProps) {
@@ -22,8 +24,13 @@ export function ThemeToggle({ variant = "nav" }: ThemeToggleProps) {
     getThemeClientSnapshot,
     getThemeServerSnapshot,
   );
+  const preference = useSyncExternalStore(
+    subscribeTheme,
+    getThemePreferenceClientSnapshot,
+    getThemePreferenceServerSnapshot,
+  );
 
-  function setTheme(next: Theme) {
+  function setTheme(next: ThemePreference) {
     applyTheme(next);
   }
 
@@ -47,6 +54,38 @@ export function ThemeToggle({ variant = "nav" }: ThemeToggleProps) {
           />
         </svg>
       </button>
+    );
+  }
+
+  if (variant === "topbar") {
+    const options: { id: ThemePreference; label: string; icon: typeof Sun }[] = [
+      { id: "light", label: "Light theme", icon: Sun },
+      { id: "system", label: "System theme", icon: Monitor },
+      { id: "dark", label: "Dark theme", icon: Moon },
+    ];
+
+    return (
+      <div
+        className="lp-theme-topbar"
+        role="group"
+        aria-label="Appearance"
+      >
+        {options.map(({ id, label, icon: Icon }) => {
+          const active = preference === id;
+          return (
+            <button
+              key={id}
+              type="button"
+              className={`lp-theme-topbar-btn${active ? " is-active" : ""}`}
+              aria-label={label}
+              aria-pressed={active}
+              onClick={() => setTheme(id)}
+            >
+              <Icon className="size-3.5" strokeWidth={2} aria-hidden />
+            </button>
+          );
+        })}
+      </div>
     );
   }
 

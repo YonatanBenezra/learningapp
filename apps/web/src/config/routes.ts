@@ -1,6 +1,8 @@
 export const routes = {
+  /** Public app root — redirects to {@link routes.signIn}. */
   home: "/",
   contact: "/contact",
+  /** Canonical sign-in page (LoginCard). */
   signIn: "/sign-in",
   signUp: "/sign-up",
   /** @deprecated Use {@link routes.signIn} */
@@ -69,10 +71,17 @@ export const routes = {
 } as const;
 
 export function loginPath(next?: string) {
-  if (!next || next === routes.signIn) {
-    return routes.signIn;
+  const entry = routes.signIn;
+  if (
+    !next ||
+    next === routes.home ||
+    next === entry ||
+    next === routes.login ||
+    next === "/root"
+  ) {
+    return entry;
   }
-  return `${routes.signIn}?next=${encodeURIComponent(next)}`;
+  return `${entry}?next=${encodeURIComponent(next)}`;
 }
 
 export function safeNext(value: string | null | undefined): string {

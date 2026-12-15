@@ -6,13 +6,13 @@ WORKDIR /app
 COPY package.json package-lock.json ./
 COPY apps/api/package.json apps/api/package.json
 COPY apps/web/package.json apps/web/package.json
-RUN npm ci -w @labpath/api
+RUN npm ci -w @ai-warss/api
 
 FROM node:22-alpine AS build
 WORKDIR /app
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
-RUN npm run prisma:generate -w @labpath/api && npm run build -w @labpath/api
+RUN npm run prisma:generate -w @ai-warss/api && npm run build -w @ai-warss/api
 
 FROM node:22-alpine AS runner
 WORKDIR /app

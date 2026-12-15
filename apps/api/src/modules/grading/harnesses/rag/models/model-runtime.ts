@@ -79,7 +79,7 @@ export class RagModelUnavailableError extends Error {
   constructor(model: string, cause: unknown) {
     super(
       `RAG model ${model} is not available: ${cause instanceof Error ? cause.message : String(cause)}. ` +
-        'Run `npm run models:fetch -w @labpath/api`, or allow downloads (RAG_MODELS_ALLOW_DOWNLOAD=true).',
+        'Run `npm run models:fetch -w @ai-warss/api`, or allow downloads (RAG_MODELS_ALLOW_DOWNLOAD=true).',
     );
     this.name = 'RagModelUnavailableError';
   }

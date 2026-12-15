@@ -90,12 +90,17 @@ export function weekRangeLabel(startIso: string): string {
   return `${fmt(start)} – ${fmt(end)}`;
 }
 
+/** Theme-aware heat steps from `.lp-xp-activity-card` CSS variables. */
+export function xpBarCssVar(xp: number): string {
+  if (xp <= 0) return "--pf-heat-0";
+  if (xp < 15) return "--pf-heat-1";
+  if (xp < 40) return "--pf-heat-2";
+  if (xp < 80) return "--pf-heat-3";
+  return "--pf-heat-4";
+}
+
 export function xpBarColor(xp: number): string {
-  if (xp <= 0) return "#1E2939";
-  if (xp < 15) return "#2F4A1A";
-  if (xp < 40) return "#4E7A12";
-  if (xp < 80) return "#74B308";
-  return "#FF4D4D";
+  return `var(${xpBarCssVar(xp)})`;
 }
 
 export function computeXpStats(weeks: XpWeek[]) {

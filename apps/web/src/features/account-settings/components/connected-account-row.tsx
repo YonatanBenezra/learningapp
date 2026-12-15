@@ -25,17 +25,17 @@ export function ConnectedAccountRow({
   pending,
 }: ConnectedAccountRowProps) {
   return (
-    <div className="flex flex-col gap-3 border-b border-[#2A3547] py-4 last:border-0 sm:flex-row sm:items-center sm:justify-between">
+    <div className="flex flex-col gap-3 border-b border-platform-border py-4 last:border-0 sm:flex-row sm:items-center sm:justify-between">
       <div className="flex items-center gap-3">
-        <span className="flex size-10 items-center justify-center rounded-[4px] bg-[#1E2939] text-xs font-bold text-[#FF4D4D]">
+        <span className="flex size-10 items-center justify-center rounded-lg bg-platform-input text-xs font-bold text-platform-accent">
           {PROVIDER_LABEL[account.provider]}
         </span>
         <div>
-          <p className="text-sm font-medium text-[#F4F4F4]">{account.name}</p>
+          <p className="text-sm font-medium text-platform-text">{account.name}</p>
           {account.connected && account.email ? (
-            <p className="text-xs text-[#8799B5]">{account.email}</p>
+            <p className="text-xs text-platform-muted">{account.email}</p>
           ) : (
-            <p className="text-xs text-[#8799B5]">Not connected</p>
+            <p className="text-xs text-platform-muted">Not connected</p>
           )}
         </div>
       </div>

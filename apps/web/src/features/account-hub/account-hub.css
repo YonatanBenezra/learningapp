@@ -1,0 +1,292 @@
+/* Shared Profile + Settings hub — PDF redesign tokens */
+
+.lp-hub-page {
+  --hub-r: 0.75rem;
+  --hub-text: var(--dash-content-ink, var(--platform-text));
+  --hub-muted: var(--dash-content-muted, var(--platform-muted));
+  --hub-border: color-mix(in srgb, var(--hub-muted) 22%, transparent);
+  --hub-surface: var(--dash-content-card, var(--platform-card));
+  --hub-inset: var(--platform-input);
+  --hub-accent: var(--platform-accent, #ff4d4d);
+}
+
+html[data-theme="light"] .lp-dash-htb-workspace.lp-dash-shell .lp-hub-page {
+  --hub-border: #e2e8f0;
+  --hub-surface: #ffffff;
+}
+
+html[data-theme="dark"] .lp-dash-htb-workspace.lp-dash-shell .lp-hub-page {
+  --hub-border: rgb(255 255 255 / 11%);
+  --hub-surface: color-mix(in srgb, var(--dash-content-card, #273549) 72%, #141d2b);
+}
+
+/* Horizontal tabs (Profile overview tabs + Settings Profile/Security) */
+.lp-hub-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.15rem 1.35rem;
+  margin: 0 0 1.25rem;
+  padding: 0 0 0.15rem;
+  border-bottom: 1px solid var(--hub-border);
+}
+
+.lp-hub-tab {
+  position: relative;
+  margin: 0 0 -1px;
+  padding: 0.55rem 0.15rem 0.75rem;
+  border: none;
+  background: transparent;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--hub-muted);
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+
+.lp-hub-tab:hover {
+  color: var(--hub-text);
+}
+
+.lp-hub-tab.is-active {
+  color: var(--hub-text);
+}
+
+.lp-hub-tab.is-active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  border-radius: 999px 999px 0 0;
+  background: var(--hub-accent);
+}
+
+/* Vertical rhythm between settings / form sections */
+.lp-stg-sections-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+@media (min-width: 768px) {
+  .lp-stg-sections-stack {
+    gap: 3rem;
+  }
+}
+
+/* Settings: section label left, panel right */
+.lp-hub-section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.85rem 2rem;
+  align-items: start;
+}
+
+@media (min-width: 960px) {
+  .lp-hub-section {
+    grid-template-columns: minmax(140px, 200px) minmax(0, 1fr);
+    gap: 1.5rem 2.5rem;
+  }
+}
+
+.lp-hub-section-aside {
+  padding-top: 0.15rem;
+}
+
+.lp-hub-section-title {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--hub-text);
+}
+
+.lp-hub-section-desc {
+  margin: 0.35rem 0 0;
+  max-width: 16rem;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--hub-muted);
+}
+
+.lp-stg-section--panel {
+  padding: 1.25rem 1.2rem 1.35rem;
+}
+
+.lp-stg-section--panel:not(.lp-stg-section--danger) {
+  border: 1px solid var(--stg-border, var(--hub-border));
+  border-radius: var(--stg-r, var(--hub-r));
+  background: var(--stg-surface, var(--hub-surface));
+}
+
+html[data-theme="light"] .lp-stg-section--panel:not(.lp-stg-section--danger) {
+  box-shadow: 0 1px 2px rgb(15 23 42 / 4%);
+}
+
+/* Profile hero card */
+.lp-pf-hero-card {
+  border: 1px solid var(--pf-border, var(--hub-border));
+  border-radius: 0.75rem;
+  background: var(--pf-surface, var(--hub-surface));
+  padding: 1.25rem 1.2rem 1.15rem;
+}
+
+html[data-theme="light"] .lp-pf-hero-card {
+  box-shadow: 0 1px 2px rgb(15 23 42 / 4%);
+}
+
+.lp-pf-hero-top {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+@media (min-width: 768px) {
+  .lp-pf-hero-top {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 1.15rem 1.25rem;
+  }
+}
+
+.lp-pf-hero-avatar {
+  display: flex;
+  width: 5.5rem;
+  height: 5.5rem;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 999px;
+  border: 3px solid color-mix(in srgb, var(--hub-accent) 18%, var(--hub-border));
+  background: color-mix(in srgb, var(--hub-accent) 8%, var(--hub-inset));
+  font-size: 1.65rem;
+  font-weight: 700;
+  color: var(--hub-accent);
+}
+
+.lp-pf-hero-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.lp-pf-hero-main {
+  min-width: 0;
+  flex: 1;
+}
+
+.lp-pf-hero-name-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 0.65rem;
+}
+
+.lp-pf-hero-name-row h1 {
+  margin: 0;
+  font-size: 1.45rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  color: var(--pf-text, var(--hub-text));
+}
+
+.lp-pf-hero-meta {
+  margin: 0.45rem 0 0;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: var(--hub-muted);
+}
+
+.lp-pf-hero-meta a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.lp-pf-hero-meta a:hover {
+  color: var(--hub-text);
+}
+
+.lp-pf-hero-meta strong,
+.lp-pf-hero-meta .is-ink {
+  font-weight: 500;
+  color: color-mix(in srgb, var(--hub-text) 88%, transparent);
+}
+
+.lp-pf-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+@media (min-width: 768px) {
+  .lp-pf-hero-actions {
+    margin-left: auto;
+    justify-content: flex-end;
+    padding-top: 0.15rem;
+  }
+}
+
+.lp-pf-hero-level-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  margin-top: 1.15rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--pf-border, var(--hub-border));
+}
+
+@media (min-width: 640px) {
+  .lp-pf-hero-level-row {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+}
+
+.lp-pf-hero-level-label {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--hub-text);
+  white-space: nowrap;
+}
+
+.lp-pf-hero-xp-wrap {
+  width: 100%;
+  max-width: 28rem;
+}
+
+.lp-pf-stat-strip--four {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (min-width: 900px) {
+  .lp-pf-stat-strip--four {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.lp-pf-stat-strip--four > div {
+  border-color: var(--pf-border, var(--hub-border));
+  border-radius: 0.75rem;
+  background: var(--pf-surface, var(--hub-surface));
+}
+
+html[data-theme="light"] .lp-pf-stat-strip--four {
+  box-shadow: 0 1px 2px rgb(15 23 42 / 4%);
+}
+
+.lp-pf-nextup-label {
+  margin: 0 0 0.75rem;
+  font-size: 0.9375rem;
+  font-weight: 650;
+  color: var(--hub-text);
+}

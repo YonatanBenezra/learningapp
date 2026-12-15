@@ -1,22 +1,15 @@
 import type { Metadata } from "next";
-import { Caveat, DM_Sans, Instrument_Serif } from "next/font/google";
-import Script from "next/script";
+import { Caveat, Instrument_Serif } from "next/font/google";
 import { AppToaster } from "@/components/ui/app-toaster";
 import { PostHogProvider } from "@/components/providers/posthog-provider";
 import { QueryProvider } from "@/components/providers/query-provider";
 import { RootNav } from "@/components/layout/root-nav";
 import { brand } from "@/config/brand";
-import { adobeFontsKitId } from "@/config/fonts";
-import { themeInitPublicPath } from "@/features/theme/theme-script";
+import { wixMadeforText } from "@/config/app-fonts";
+import { themeInitInlineScript } from "@/features/theme/theme-script";
+import { getServerResolvedTheme, htmlThemeBackground } from "@/features/theme/theme-server";
 import "./globals.css";
 import { cn } from "@/lib/utils";
-
-const dmSans = DM_Sans({
-  variable: "--font-dm-sans",
-  subsets: ["latin"],
-  weight: ["400"],
-  display: "swap",
-});
 
 const instrumentSerif = Instrument_Serif({
   variable: "--font-instrument-serif",
@@ -44,33 +37,39 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  const initialTheme = await getServerResolvedTheme();
+  const pageBackground = htmlThemeBackground[initialTheme];
+
   return (
     <html
       lang="en"
       suppressHydrationWarning
-      data-theme="dark"
+      data-theme={initialTheme}
+      style={{
+        colorScheme: initialTheme,
+        backgroundColor: pageBackground,
+      }}
       className={cn(
-        "dark h-full antialiased font-sans",
-        dmSans.variable,
+        initialTheme === "dark" && "dark",
+        "h-full antialiased font-sans text-base",
+        wixMadeforText.variable,
+        wixMadeforText.className,
         instrumentSerif.variable,
         caveat.variable,
       )}
     >
       <head>
-        {adobeFontsKitId ? (
-          <link
-            rel="stylesheet"
-            href={`https://use.typekit.net/${adobeFontsKitId}.css`}
-          />
-        ) : null}
+        <script dangerouslySetInnerHTML={{ __html: themeInitInlineScript }} />
       </head>
-      <body className="flex min-h-full flex-col font-sans">
-        <Script id="labpath-theme-init" src={themeInitPublicPath} strategy="beforeInteractive" />
+      <body
+        className="flex min-h-full flex-col font-sans text-base"
+        style={{ backgroundColor: pageBackground }}
+      >
         <QueryProvider>
           <PostHogProvider>
             <RootNav />

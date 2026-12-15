@@ -1,28 +1,28 @@
-name: labpath
+name: ai-warss
 
 services:
   postgres:
     image: pgvector/pgvector:pg16
-    container_name: labpath-postgres
+    container_name: ai-warss-postgres
     restart: unless-stopped
     environment:
-      POSTGRES_USER: labpath
-      POSTGRES_PASSWORD: labpath
-      POSTGRES_DB: labpath
+      POSTGRES_USER: aiwarss
+      POSTGRES_PASSWORD: aiwarss
+      POSTGRES_DB: aiwarss
     ports:
       - "5434:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
       - ./infra/postgres/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U labpath -d labpath"]
+      test: ["CMD-SHELL", "pg_isready -U aiwarss -d aiwarss"]
       interval: 5s
       timeout: 5s
       retries: 10
 
   redis:
     image: redis:7-alpine
-    container_name: labpath-redis
+    container_name: ai-warss-redis
     restart: unless-stopped
     ports:
       - "6382:6379"
@@ -34,7 +34,7 @@ services:
 
   sandbox-gateway:
     image: busybox:1.36
-    container_name: labpath-sandbox-gateway
+    container_name: ai-warss-sandbox-gateway
     restart: unless-stopped
     command: httpd -f -p 8080 -h /www
     volumes:

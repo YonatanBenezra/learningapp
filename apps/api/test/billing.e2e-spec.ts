@@ -16,7 +16,7 @@ const WEBHOOK_SECRET = 'whsec_test_billing';
 
 describe('Billing (e2e)', () => {
   let app: INestApplication<App>;
-  const email = `billing-${Date.now()}@labpath.test`;
+  const email = `billing-${Date.now()}@ai-warss.test`;
   const stripeCustomer = `cus_billing_${Date.now()}`;
   const stripeSubscription = `sub_billing_${Date.now()}`;
   let cookies: string;

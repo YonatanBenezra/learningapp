@@ -45,7 +45,7 @@ describe('Contests (e2e)', () => {
     it('lets Free users enter contests', async () => {
       const cookies = await signIn(
         app,
-        `contest-free-${Date.now()}@labpath.test`,
+        `contest-free-${Date.now()}@ai-warss.test`,
       );
       const response = await request(app.getHttpServer())
         .post(`/api/contests/${DOGFOOD_CONTEST}/enter`)
@@ -58,7 +58,7 @@ describe('Contests (e2e)', () => {
     it('lets Pro users enter, records sample_seed, and hides pool items', async () => {
       const cookies = await signIn(
         app,
-        `contest-pro-${Date.now()}@labpath.test`,
+        `contest-pro-${Date.now()}@ai-warss.test`,
       );
       const me = await request(app.getHttpServer())
         .get('/api/me')
@@ -92,7 +92,7 @@ describe('Contests (e2e)', () => {
     it('serves contest exercises only after entry', async () => {
       const cookies = await signIn(
         app,
-        `contest-ex-${Date.now()}@labpath.test`,
+        `contest-ex-${Date.now()}@ai-warss.test`,
       );
       const me = await request(app.getHttpServer())
         .get('/api/me')

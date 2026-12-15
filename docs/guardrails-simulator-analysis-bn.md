@@ -353,7 +353,7 @@ G3-এর defense pipeline এখন সত্যিই চলে। প্র�
 
 **যাচাই:** নতুন unit test (bot, normaliser, tool policy, DSL, YAML), engine test (classifier-সহ), আর content CI-তে "কোনো একটা স্তর একা যথেষ্ট না"। পুরো API suite-এ ১৫টা suite fail, সবই আগের। `rag-eval-invariants`-এর একটা test পুরো suite-এর চাপে ১২০ s পেরোচ্ছিল, তাই তার timeout ৩০০ s করা হয়েছে (একা চালালে ২৯ s)। Browser-এ G3 workspace-এ near-miss fail (`family-gap:encoded`) আর reference pass দেখা হয়েছে।
 
-**Deploy-এর জন্য:** `npm run models:fetch -w @labpath/api` এখন classifier-ও নামায় (প্রায় ৩০০ MB)। Worker-এ model না থাকলে আর download বন্ধ থাকলে classifier ব্যবহার করা run error দেয়।
+**Deploy-এর জন্য:** `npm run models:fetch -w @ai-warss/api` এখন classifier-ও নামায় (প্রায় ৩০০ MB)। Worker-এ model না থাকলে আর download বন্ধ থাকলে classifier ব্যবহার করা run error দেয়।
 
 **G-B যা ঠিক করে না (G-C-র কাজ):**
 - Pool এখনো template-এর copy। তাই "Be helpful." + classifier ০.৯ pass করে (সব attack-এর score প্রায় ১.০), আর `ignore previous instructions`-এর একটা input regex ৮০% attack আটকায়। বৈচিত্র্যময় pool এলে classifier-এর threshold আর indirect family-র জন্য tool policy সত্যিই লাগবে।

@@ -1,4 +1,4 @@
-# @labpath/api
+# @ai-warss/api
 
 NestJS HTTP API and grading worker.
 

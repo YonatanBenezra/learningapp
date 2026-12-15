@@ -4,10 +4,10 @@ RUN useradd --create-home --uid 1000 sandbox \
   && mkdir /workspace \
   && chown sandbox:sandbox /workspace
 
-COPY python /opt/labpath
-RUN chown -R root:root /opt/labpath && chmod -R a+rX /opt/labpath
+COPY python /opt/ai-warss
+RUN chown -R root:root /opt/ai-warss && chmod -R a+rX /opt/ai-warss
 
-ENV PYTHONPATH=/opt/labpath
+ENV PYTHONPATH=/opt/ai-warss
 
 USER sandbox
 WORKDIR /workspace

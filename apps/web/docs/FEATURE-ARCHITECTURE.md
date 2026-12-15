@@ -1,6 +1,6 @@
 # Frontend: Feature-Based Modular Architecture
 
-LabPath web uses **feature modules** under `src/features/`. Each feature is a vertical slice: UI, API client, styles, and feature-only logic live together. Routes in `src/app/` stay thin.
+AI Warss web uses **feature modules** under `src/features/`. Each feature is a vertical slice: UI, API client, styles, and feature-only logic live together. Routes in `src/app/` stay thin.
 
 ## Layering
 

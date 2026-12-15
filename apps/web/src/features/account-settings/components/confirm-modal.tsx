@@ -51,22 +51,22 @@ export function ConfirmModal({
         role="dialog"
         aria-modal="true"
         aria-labelledby="confirm-modal-title"
-        className="w-full max-w-md rounded-lg border border-[#2A3547] bg-[#151F2E] p-6 shadow-2xl"
+        className="w-full max-w-md rounded-xl border border-platform-border bg-platform-card p-6 text-platform-text shadow-2xl"
       >
         <div className="mb-4 flex items-start justify-between gap-3">
-          <h2 id="confirm-modal-title" className="text-lg font-semibold text-[#F4F4F4]">
+          <h2 id="confirm-modal-title" className="text-lg font-semibold text-platform-text">
             {title}
           </h2>
           <button
             type="button"
             onClick={onClose}
-            className="rounded-[4px] p-1 text-[#8799B5] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF4D4D]"
+            className="rounded-lg p-1 text-platform-muted hover:text-platform-text focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-platform-accent"
             aria-label="Close"
           >
             <X className="size-5" />
           </button>
         </div>
-        <div className="text-sm text-[#8799B5]">{children}</div>
+        <div className="text-sm text-platform-muted">{children}</div>
         {onConfirm ? (
           <div className="mt-6 flex justify-end gap-3">
             <SettingsButton variant="ghost" onClick={onClose}>

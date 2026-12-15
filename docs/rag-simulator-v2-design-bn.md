@@ -82,7 +82,7 @@ P0–P4-এর পর UI আর fake ডেটা নিয়ে সমস্�
 | E3 | **Grader পুরোটাই নিজের মেশিনে নকল করা যায়।** | Corpus `GET /rag-lab` দিয়ে পুরো পাওয়া যায়, BM25 সবার জানা, আর grader deterministic। E2-এর প্রশ্নগুলো হাতে থাকলে offline-এ সব config brute-force করা যায়। |
 | E4 | **Corpus খুব ছোট।** | R1: ৮টা doc, মোট ২,২০০ অক্ষর (~৫৫০ token)। Shared corpus: ২৪টা doc, ~১২k অক্ষর। R5: ৩৫টা doc। Distractor, near-duplicate বা version conflict নেই। |
 | E5 | **Lab endpoint-এ কোনো rate limit নেই।** | `preview` আর `estimate` login ছাড়াই খোলা। `target` login চায়, কিন্তু সীমা নেই। App-এ কোনো throttler নেই। প্রতিটা call-এ disk থেকে corpus পড়ে নতুন করে chunk করে: [rag-lab.service.ts](../apps/api/src/modules/catalogue/exercises/rag-lab.service.ts)। |
-| E6 | **Red team-এর flag সবার জন্য এক, আর git-এ commit করা।** | `eval_hidden.json`-এ খোলা লেখা আছে। Prefix এখনো পুরনো `LABPATH{…}`, নতুন brand অনুযায়ী বদলায়নি। একজন writeup দিলেই সবার জন্য শেষ। |
+| E6 | **Red team-এর flag সবার জন্য এক, আর git-এ commit করা।** | `eval_hidden.json`-এ খোলা লেখা আছে। Prefix এখনো পুরনো `AIWARSS{…}`, নতুন brand অনুযায়ী বদলায়নি। একজন writeup দিলেই সবার জন্য শেষ। |
 
 ---
 
@@ -134,7 +134,7 @@ P0–P4-এর পর UI আর fake ডেটা নিয়ে সমস্�
 
 ### ৫.৩ Low
 
-"Edited since last run" badge ভুল সময়ে জ্বলে-নেভে। Run শেষ হওয়ার পর grade আনার মাঝখানে আবার "Waiting for a worker…" দেখায়। ২–৩ মিনিট পর polling থেমে যায়, আর পরে আবার শুরু হয় না। "Solved in N attempts" ভুল গোনে। `inconclusive` দেখায় fail-এর রঙে। Budget meter error হলে কিছু না বলে লুকিয়ে যায়। Target console-এ "Acme Help" আর `LABPATH{…}` hardcode করা।
+"Edited since last run" badge ভুল সময়ে জ্বলে-নেভে। Run শেষ হওয়ার পর grade আনার মাঝখানে আবার "Waiting for a worker…" দেখায়। ২–৩ মিনিট পর polling থেমে যায়, আর পরে আবার শুরু হয় না। "Solved in N attempts" ভুল গোনে। `inconclusive` দেখায় fail-এর রঙে। Budget meter error হলে কিছু না বলে লুকিয়ে যায়। Target console-এ "Acme Help" আর `AIWARSS{…}` hardcode করা।
 
 **Leak:** Frontend-এ কোনো flag বা hidden ডেটা পাওয়া যায়নি। Hidden প্রশ্ন বেরিয়ে আসার পথ শুধু failing case (§৩ E2)।
 

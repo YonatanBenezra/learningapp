@@ -1,4 +1,4 @@
-# LabPath
+# AI Warss
 
 Practice platform for AI engineering. Sets, reps, and a score — not courses.
 
@@ -8,7 +8,7 @@ Learners solve bounded, graded problems (chunking, retrieval, eval design, injec
 
 **This repo is the Phase 0 inner POC:** ten playable exercises across three simulators, a catalogue, a workspace, traces, and progress. It is not a public launch. Stripe, a code sandbox, contests, and a visual redesign are out of this phase.
 
-Product spec: [docs/specification/LabPath-Specification.md](./docs/specification/LabPath-Specification.md) · **RAG simulator (BN):** [docs/rag-simulator-design-bn.md](./docs/rag-simulator-design-bn.md) · **Repo layout:** [docs/REPOSITORY-STRUCTURE.md](./docs/REPOSITORY-STRUCTURE.md)
+Product spec: [docs/specification/AI-Warss-Specification.md](./docs/specification/AI-Warss-Specification.md) · **RAG simulator (BN):** [docs/rag-simulator-design-bn.md](./docs/rag-simulator-design-bn.md) · **Repo layout:** [docs/REPOSITORY-STRUCTURE.md](./docs/REPOSITORY-STRUCTURE.md)
 
 ---
 
@@ -288,7 +288,7 @@ cp apps/web/.env.example apps/web/.env.local
 docker compose up -d
 # Agent track also needs the sandbox gateway (+ local runc fallback in .env):
 docker compose up -d sandbox-gateway
-docker build -t labpath-sandbox:local infra/sandbox
+docker build -t ai-warss-sandbox:local infra/sandbox
 npm install
 npm run prisma:generate
 npm run prisma:migrate:deploy
@@ -304,7 +304,7 @@ npm run dev         # API :3001 + worker + web :3000
 |---|---|
 | `docker compose up -d sandbox-gateway` | Agent + sandbox RAG tool host |
 | `SANDBOX_ALLOW_RUNC_FALLBACK=true` on the **worker** | Dev machines without gVisor (`runsc`) — already set by `npm run dev:worker` / `npm run dev` |
-| `labpath-sandbox:local` image | Built from `infra/sandbox` |
+| `ai-warss-sandbox:local` image | Built from `infra/sandbox` |
 
 Without the worker, the UI shows *“Grading worker may be offline”* if a run stays queued for more than 30 seconds.
 
@@ -325,7 +325,7 @@ npm run lint
 npm run typecheck
 ```
 
-API e2e: `npm run test:e2e -w @labpath/api`.
+API e2e: `npm run test:e2e -w @ai-warss/api`.
 
 ---
 

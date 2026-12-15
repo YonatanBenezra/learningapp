@@ -13,7 +13,6 @@ import Link from "next/link";
 import { FormEvent, useEffect, useMemo, useState } from "react";
 import { GlobalLoader } from "@/components/ui/global-loader";
 import { routes } from "@/config/routes";
-import { DashboardHtbNav } from "@/features/dashboard/components/dashboard-htb-nav";
 import { displayName, formatShortDate } from "@/features/dashboard/dashboard-figma-utils";
 import "@/features/dashboard/dashboard-figma.css";
 import { authApi } from "@/features/auth/auth-api";
@@ -266,9 +265,7 @@ export function ProfileHtbView() {
       : null;
 
   return (
-    <div className="lp-profile-htb lp-dash-figma--htb">
-      <DashboardHtbNav user={user} />
-
+    <div className="lp-profile-htb">
       <main className="lp-profile-htb-main">
         <header className="lp-profile-htb-head">
           <div className="lp-profile-htb-logo" aria-hidden>

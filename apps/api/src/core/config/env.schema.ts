@@ -10,7 +10,7 @@ export const envSchema = z.object({
     .string()
     .min(1)
     .default(
-      'postgresql://labpath:labpath@localhost:5434/labpath?schema=public',
+      'postgresql://aiwarss:aiwarss@localhost:5434/aiwarss?schema=public',
     ),
   DATABASE_URL_WORKER: z.string().min(1).optional(),
   REDIS_URL: z.string().min(1).default('redis://localhost:6382'),
@@ -26,11 +26,11 @@ export const envSchema = z.object({
     .transform((value) => value),
   COOKIE_DOMAIN: z.string().optional().default(''),
   INGEST_SIGNING_SECRET: z.string().min(16).default('change-me-ingest-secret'),
-  SANDBOX_IMAGE: z.string().default('labpath-sandbox:local'),
+  SANDBOX_IMAGE: z.string().default('ai-warss-sandbox:local'),
   SANDBOX_MAX_MEMORY_MB: z.coerce.number().default(512),
   SANDBOX_MAX_WALL_CLOCK_S: z.coerce.number().default(30),
   SANDBOX_GATEWAY_URL: z.string().default('http://sandbox-gateway:8080'),
-  SANDBOX_DOCKER_NETWORK: z.string().default('labpath_sandbox'),
+  SANDBOX_DOCKER_NETWORK: z.string().default('ai-warss_sandbox'),
   SANDBOX_ALLOW_RUNC_FALLBACK: z
     .enum(['true', 'false'])
     .default('false')

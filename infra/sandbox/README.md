@@ -1,8 +1,8 @@
-# LabPath Python sandbox (gVisor)
+# AI Warss Python sandbox (gVisor)
 
 Isolated runtime for learner Python. Step 5 grades `rag-009-python-retriever` through `SandboxHarness` (worker materialises `main.py` + `input.json`, never `eval_hidden.json`).
 
-Phase 2 Agent jobs reuse this image and network. Tool host: `import labpath_tools` (baked at `/opt/labpath`). Limits for Agent jobs are a **per-job override** — Phase 1 BYOC stays 30 s.
+Phase 2 Agent jobs reuse this image and network. Tool host: `import ai_warss_tools` (baked at `/opt/ai-warss`). Limits for Agent jobs are a **per-job override** — Phase 1 BYOC stays 30 s.
 
 ## Limits
 
@@ -13,16 +13,16 @@ Phase 2 Agent jobs reuse this image and network. Tool host: `import labpath_tool
 | PIDs | 64 | 64 |
 | Filesystem | Ephemeral tmpfs; submission `:ro` | Same; no persist between steps |
 | Network | Internal network; only `sandbox-gateway` | Same |
-| Tools | — | `calculator`, `json_store`, `fixture_fetch` (log on stderr marker `LABPATH_TOOL_LOG:`) |
+| Tools | — | `calculator`, `json_store`, `fixture_fetch` (log on stderr marker `AIWARSS_TOOL_LOG:`) |
 
-Locked in [LabPath-Specification.md](../../docs/Labpath%20specification/LabPath-Specification.md) (sandbox / agent limits).
+Locked in [AI Warss-Specification.md](../../docs/specification/AI-Warss-Specification.md) (sandbox / agent limits).
 
 ## Local setup
 
 1. **Build the runner image**
 
 ```bash
-docker build -t labpath-sandbox:local infra/sandbox
+docker build -t ai-warss-sandbox:local infra/sandbox
 ```
 
 2. **Start the isolated network + gateway stub**
@@ -46,7 +46,7 @@ docker run --rm --runtime=runsc hello-world
 4. **Smoke test**
 
 ```bash
-npm run sandbox:smoke -w @labpath/api
+npm run sandbox:smoke -w @ai-warss/api
 ```
 
 Set `SANDBOX_ALLOW_RUNC_FALLBACK=true` for dev machines without gVisor (not for production).

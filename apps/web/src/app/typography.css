@@ -1,11 +1,15 @@
 /**
- * AI Warss typography — production site scale (Neue Haas Unica).
- * Loaded via Adobe Fonts when NEXT_PUBLIC_ADOBE_FONTS_KIT_ID is set; see config/fonts.ts.
- * Accents: Instrument Serif, Caveat (layout.tsx).
+ * AI Warss typography — Wix Madefor Text (primary UI font).
+ * Loaded via next/font in layout + dashboard shells (`--font-wix-madefor-text`).
  */
 
 :root {
-  --lp-font-sans: neue-haas-unica, "Neue Haas Unica", var(--font-dm-sans), "DM Sans", sans-serif;
+  --lp-font-sans:
+    var(--font-wix-madefor-text),
+    "Wix Madefor Text",
+    "Wix Madefor Text Fallback",
+    system-ui,
+    sans-serif;
   /* Third-party UI (e.g. cookie banners) — intentional generic sans */
   --lp-font-system-sans: ui-sans-serif, system-ui, sans-serif;
   --lp-font-serif-display: var(--font-instrument-serif), "Instrument Serif", Georgia, serif;
@@ -33,8 +37,8 @@
   --lp-text-h3-tracking: -0.015em;
   --lp-text-h3-weight: 700;
 
-  /* Body — 15px, weight 400 */
-  --lp-text-body-size: 0.9375rem;
+  /* Body — 16px, weight 400 */
+  --lp-text-body-size: 1rem;
   --lp-text-body-lh: 1.6;
 
   /* Marketing hero / display (same scale as H1 on live site) */

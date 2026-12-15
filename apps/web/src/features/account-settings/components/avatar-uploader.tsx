@@ -36,7 +36,7 @@ export function AvatarUploader({ fullName, avatarUrl, onAvatarChange }: AvatarUp
     <div className="flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between">
       <div className="flex gap-4">
         <div
-          className="flex size-20 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#1E2939] text-xl font-semibold text-[#FF4D4D]"
+          className="flex size-20 shrink-0 items-center justify-center overflow-hidden rounded-full bg-platform-input text-xl font-semibold text-platform-accent"
           aria-hidden
         >
           {preview ? (
@@ -47,9 +47,9 @@ export function AvatarUploader({ fullName, avatarUrl, onAvatarChange }: AvatarUp
           )}
         </div>
         <div>
-          <p className="text-base font-medium text-[#F4F4F4]">Upload your avatar</p>
-          <p className="mt-1 text-sm text-[#8799B5]">Avatar should be at least 300×300 pixels.</p>
-          <p className="text-sm text-[#8799B5]">We support .png, .jpg, .jpeg.</p>
+          <p className="text-base font-medium text-platform-text">Upload your avatar</p>
+          <p className="mt-1 text-sm text-platform-muted">Avatar should be at least 300×300 pixels.</p>
+          <p className="text-sm text-platform-muted">We support .png, .jpg, .jpeg.</p>
         </div>
       </div>
       <div className="flex items-center gap-2">

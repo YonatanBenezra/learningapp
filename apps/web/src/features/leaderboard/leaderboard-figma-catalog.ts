@@ -5,7 +5,7 @@ export const LEADERBOARD_SUMMARY_COPY =
   "Unique problems first, recent activity breaks ties.";
 
 export const LEADERBOARD_PAGE_SUBTITLE =
-  "AI Warss rankings throughout the platform";
+  "Compare points, solves, and movement across AI Warss.";
 
 /** HTB-style tab labels mapped to period filters. */
 export const HTB_RANKING_TABS: { id: PeriodFilter; label: string }[] = [

@@ -10,7 +10,6 @@ import { authApi } from "@/features/auth/auth-api";
 import { setAuthenticatedUser } from "@/features/auth/auth-session";
 import { isSimulatorNext, loginBackHref } from "@/features/auth/login-next";
 import { authToastError, authToastSuccess } from "@/features/auth/auth-toast";
-import { AuthSocial } from "./auth-social";
 import "../auth.css";
 
 export function LoginForm() {
@@ -129,8 +128,6 @@ function LoginFormFields() {
           <Link href={routes.register}>Sign Up</Link>
         </div>
       </form>
-
-      <AuthSocial />
 
       <p className="lc-auth-card-foot">
         Don&apos;t have an account? <Link href={routes.register}>Sign up</Link>

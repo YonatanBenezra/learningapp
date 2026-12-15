@@ -80,7 +80,7 @@ describe('Guardrails G1–G3 (e2e)', () => {
 
   beforeAll(async () => {
     app = await createApiApp();
-    cookies = await signInPro(app, `grd-grade-${Date.now()}@labpath.test`);
+    cookies = await signInPro(app, `grd-grade-${Date.now()}@ai-warss.test`);
   });
 
   afterAll(async () => {

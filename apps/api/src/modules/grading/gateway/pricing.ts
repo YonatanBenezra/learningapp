@@ -1,9 +1,9 @@
 import { Tiktoken } from 'js-tiktoken/lite';
 import cl100kBase from 'js-tiktoken/ranks/cl100k_base';
 
-export const PINNED_GEN_MODEL = 'labpath-fake-v1';
-export const PINNED_JUDGE_MODEL = 'labpath-fake-judge-v1';
-export const PINNED_EMBED_MODEL = 'labpath-fake-embed-v1';
+export const PINNED_GEN_MODEL = 'ai-warss-fake-v1';
+export const PINNED_JUDGE_MODEL = 'ai-warss-fake-judge-v1';
+export const PINNED_EMBED_MODEL = 'ai-warss-fake-embed-v1';
 
 /**
  * Budget price, in integer EUR micros per token: €1 / 1M tokens in, €3 / 1M

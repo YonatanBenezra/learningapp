@@ -55,7 +55,7 @@ export class LeaderboardService {
         deletedAt: null,
         profilePublic: true,
         profileSlug: { not: null },
-        NOT: { email: { endsWith: '@labpath.test', mode: 'insensitive' } },
+        NOT: { email: { endsWith: '@ai-warss.test', mode: 'insensitive' } },
       },
       select: {
         id: true,
