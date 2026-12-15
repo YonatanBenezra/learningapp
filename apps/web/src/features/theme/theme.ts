@@ -2,6 +2,7 @@ export type Theme = "light" | "dark";
 export type ThemePreference = Theme | "system";
 
 export const THEME_KEY = "ai-warss-theme";
+const THEME_COOKIE_MAX_AGE = 60 * 60 * 24 * 365;
 
 const listeners = new Set<() => void>();
 let mediaBound = false;
@@ -36,13 +37,22 @@ export function resolveTheme(preference: ThemePreference): Theme {
   return preference === "system" ? systemTheme() : preference;
 }
 
+function writeThemeCookie(preference: ThemePreference) {
+  if (typeof document === "undefined") {
+    return;
+  }
+  document.cookie = `${THEME_KEY}=${encodeURIComponent(preference)};path=/;max-age=${THEME_COOKIE_MAX_AGE};samesite=lax`;
+}
+
 function syncDom(theme: Theme) {
   if (typeof document === "undefined") {
     return;
   }
-  document.documentElement.setAttribute("data-theme", theme);
-  document.documentElement.classList.toggle("dark", theme === "dark");
-  document.documentElement.style.colorScheme = theme;
+  const root = document.documentElement;
+  root.setAttribute("data-theme", theme);
+  root.classList.toggle("dark", theme === "dark");
+  root.style.colorScheme = theme;
+  root.style.backgroundColor = theme === "dark" ? "#070e1e" : "#f4f4f2";
 }
 
 export function readThemePreference(): ThemePreference {
@@ -73,6 +83,7 @@ export function applyTheme(preference: ThemePreference) {
   } catch {
     /* ignore */
   }
+  writeThemeCookie(preference);
   notifyThemeChange();
 }
 

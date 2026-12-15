@@ -19,11 +19,20 @@ export function RootLoginGate({ children }: { children: ReactNode }) {
   }, [resolved, signedIn, router]);
 
   if (!resolved) {
-    return <GlobalLoader fullPage label="Checking your session…" />;
+    return (
+      <GlobalLoader fullPage variant="auth" label="Checking your session…" hint={null} />
+    );
   }
 
   if (signedIn) {
-    return <GlobalLoader fullPage label="Opening your workspace…" />;
+    return (
+      <GlobalLoader
+        fullPage
+        variant="platform"
+        label="Opening your workspace…"
+        hint="Taking you to the dashboard…"
+      />
+    );
   }
 
   return children;

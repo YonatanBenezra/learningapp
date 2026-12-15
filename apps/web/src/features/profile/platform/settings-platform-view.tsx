@@ -129,7 +129,7 @@ export function SettingsPlatformView() {
     }
     return (
       <main className="lp-dash-figma-main lp-dash-loading-screen">
-        <GlobalLoader platform contained label="Loading settings…" />
+        <GlobalLoader variant="platform" contained label="Loading settings…" hint={null} />
       </main>
     );
   }

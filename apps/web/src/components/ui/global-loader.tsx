@@ -1,130 +1,137 @@
 import { AiWarssLogo } from "@/components/brand/ai-warss-logo";
+import { cn } from "@/lib/utils";
 import "./global-loader.css";
+
+export type GlobalLoaderVariant = "auth" | "platform" | "inline";
+
+const TICK_COUNT = 36;
+const BAR_SEGMENT_COUNT = 26;
 
 type GlobalLoaderProps = {
   label?: string;
-  /** Fixed overlay over the whole viewport. Only for screens with no shell yet. */
+  /** Secondary line; omitted by default on auth. Platform defaults to a workspace hint when unset. */
+  hint?: string | null;
   fullPage?: boolean;
-  /** Fills the content area instead, so a persistent shell stays visible. */
   contained?: boolean;
-  /** Dashboard / platform styling (theme tokens). Default on fullPage. */
+  variant?: GlobalLoaderVariant;
+  /** @deprecated Use `variant="platform"` */
   platform?: boolean;
 };
 
-function LoaderDocument({ className }: { className?: string }) {
+function SegmentedTickRing({ compact }: { compact?: boolean }) {
   return (
-    <svg
-      viewBox="0 0 48 56"
-      className={className}
+    <div
+      className={cn("lp-seg-ring", compact && "lp-seg-ring--compact")}
       aria-hidden
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
     >
-      <path
-        d="M8 4h22l10 10v40a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"
-        className="lp-loader-doc-sheet"
-      />
-      <path d="M30 4v10h10" className="lp-loader-doc-fold" />
-      <rect x="12" y="22" width="20" height="2.5" rx="1.25" className="lp-loader-doc-line" />
-      <rect x="12" y="29" width="16" height="2.5" rx="1.25" className="lp-loader-doc-line" />
-      <rect x="12" y="36" width="22" height="2.5" rx="1.25" className="lp-loader-doc-line" />
-      <rect x="12" y="43" width="14" height="2.5" rx="1.25" className="lp-loader-doc-line" />
-    </svg>
-  );
-}
-
-function LoaderMagnifier() {
-  return (
-    <svg
-      viewBox="0 0 80 80"
-      className="lp-loader-magnifier-svg"
-      aria-hidden
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-    >
-      <circle cx="34" cy="34" r="22" className="lp-loader-mag-ring" strokeWidth="5" />
-      <path d="M50 50 L68 68" className="lp-loader-mag-handle" strokeWidth="6" strokeLinecap="round" />
-      <circle cx="34" cy="34" r="14" className="lp-loader-mag-glass" />
-    </svg>
-  );
-}
-
-function LoaderOrbitRing() {
-  return (
-    <svg className="lp-loader-orbit" viewBox="0 0 200 200" aria-hidden>
-      <circle className="lp-loader-orbit-track" cx="100" cy="100" r="88" />
-      <circle className="lp-loader-orbit-arc" cx="100" cy="100" r="88" />
-    </svg>
-  );
-}
-
-function LoaderMotion({ usePlatform, docs }: { usePlatform: boolean; docs: number[] }) {
-  return (
-    <div className="lp-loader-hero">
-      {usePlatform ? <LoaderOrbitRing /> : null}
-      <div className="lp-loader-scan" aria-hidden>
-        <div className="lp-loader-scan-vignette" />
-        <div className="lp-loader-scan-track-wrap">
-          <div className="lp-loader-scan-track">
-            {docs.map((i) => (
-              <LoaderDocument key={`a-${i}`} className="lp-loader-doc" />
-            ))}
-            {docs.map((i) => (
-              <LoaderDocument key={`b-${i}`} className="lp-loader-doc" />
-            ))}
-          </div>
-        </div>
-        <div className="lp-loader-scan-lens">
-          <LoaderMagnifier />
-        </div>
-      </div>
+      {Array.from({ length: TICK_COUNT }, (_, i) => (
+        <span
+          key={i}
+          className="lp-seg-tick"
+          style={{ ["--lp-tick-i" as string]: i }}
+        />
+      ))}
     </div>
   );
 }
 
+function SegmentedCapsuleBar() {
+  return (
+    <div className="lp-seg-bar" aria-hidden>
+      {Array.from({ length: BAR_SEGMENT_COUNT }, (_, i) => (
+        <span
+          key={i}
+          className="lp-seg-bar-pill"
+          style={{ ["--lp-pill-i" as string]: i }}
+        />
+      ))}
+    </div>
+  );
+}
+
+function resolveVariant({
+  variant,
+  platform,
+  fullPage,
+  contained,
+}: Pick<GlobalLoaderProps, "variant" | "platform" | "fullPage" | "contained">): GlobalLoaderVariant {
+  if (variant) {
+    return variant;
+  }
+  if (platform === false) {
+    return "inline";
+  }
+  if (platform || fullPage || contained) {
+    return "platform";
+  }
+  return "inline";
+}
+
 export function GlobalLoader({
   label = "Loading…",
+  hint,
   fullPage = false,
   contained = false,
+  variant: variantProp,
   platform,
 }: GlobalLoaderProps) {
-  const usePlatform = platform ?? fullPage;
-  const immersive = usePlatform;
-  const docs = Array.from({ length: 8 }, (_, i) => i);
+  const variant = resolveVariant({ variant: variantProp, platform, fullPage, contained });
+  const isAuth = variant === "auth";
+  const isPlatform = variant === "platform";
+  const isInline = variant === "inline";
+
+  const hintText =
+    hint === null ? null : hint ?? (isPlatform ? "Warming up your workspace…" : null);
+
+  const showBrand = !isInline && (isAuth || isPlatform);
+  const showCapsuleBar = !isInline;
 
   return (
     <div
-      className={`lp-loader${fullPage ? " lp-loader--page" : ""}${
-        contained ? " lp-loader--content" : ""
-      }${usePlatform ? " lp-loader--platform" : ""}${immersive ? " lp-loader--immersive" : ""}`}
+      className={cn(
+        "lp-loader",
+        fullPage && "lp-loader--page",
+        contained && "lp-loader--content",
+        isAuth && "lp-loader--auth",
+        isPlatform && "lp-loader--platform",
+        isInline && "lp-loader--inline",
+      )}
       role="status"
       aria-live="polite"
       aria-busy="true"
     >
-      {immersive ? (
+      {!isInline ? (
         <div className="lp-loader-stage" aria-hidden>
-          <div className="lp-loader-orb lp-loader-orb--a" />
-          <div className="lp-loader-orb lp-loader-orb--b" />
-          <div className="lp-loader-grid" />
+          <div className="lp-loader-glow lp-loader-glow--ember" />
+          {isPlatform ? <div className="lp-loader-glow lp-loader-glow--soft" /> : null}
         </div>
       ) : null}
 
-      {usePlatform ? (
-        <div className="lp-loader-inner">
-          <AiWarssLogo size="sm" showWordmark className="lp-loader-brand" />
-          <LoaderMotion usePlatform docs={docs} />
-          {label ? <p className="lp-loader-label">{label}</p> : null}
-          <p className="lp-loader-hint">Warming up your workspace…</p>
-          <div className="lp-loader-progress" aria-hidden>
-            <span />
-          </div>
+      <div className={cn("lp-loader-inner", isInline && "lp-loader-inner--inline")}>
+        <div className={cn("lp-loader-stack", isInline && "lp-loader-stack--inline")}>
+          {showBrand ? (
+            <AiWarssLogo size="sm" showWordmark className="lp-loader-brand" />
+          ) : null}
+
+          <SegmentedTickRing compact={isInline} />
+
+          {showCapsuleBar ? <SegmentedCapsuleBar /> : null}
+
+          {label ? (
+            <p className="lp-loader-label">
+              <span className="lp-loader-label-text">{label}</span>
+              {!isInline ? (
+                <span className="lp-loader-label-dots" aria-hidden>
+                  <span>.</span>
+                  <span>.</span>
+                  <span>.</span>
+                </span>
+              ) : null}
+            </p>
+          ) : null}
+          {hintText ? <p className="lp-loader-hint">{hintText}</p> : null}
         </div>
-      ) : (
-        <>
-          <LoaderMotion usePlatform={false} docs={docs} />
-          {label ? <p className="lp-loader-label">{label}</p> : null}
-        </>
-      )}
+      </div>
     </div>
   );
 }
