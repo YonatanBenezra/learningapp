@@ -9,7 +9,6 @@ import {
   Settings,
   Trophy,
   User,
-  Wrench,
   type LucideIcon,
 } from "lucide-react";
 import Link from "next/link";
@@ -79,12 +78,6 @@ function buildNavGroups(): NavGroup[] {
             pathname === routes.contestHub || pathname.startsWith("/events/"),
         },
         {
-          href: routes.dashboardTools,
-          label: "Tools",
-          icon: Wrench,
-          isActive: (pathname) => pathname === routes.dashboardTools,
-        },
-        {
           href: workspaceRanking.href,
           label: workspaceRanking.label,
           icon: BarChart3,
@@ -136,15 +129,13 @@ export function DashboardSidebar({
   return (
     <aside
       className={cn(
-        "lp-dash-sidebar z-[190] flex h-dvh flex-col border-0 bg-[var(--dash-chrome,#0f172a)] py-3 transition-[width] duration-200 ease-out",
+        "lp-dash-sidebar lp-dash-htb-sidebar flex h-dvh flex-col border-0 bg-[var(--dash-chrome,#0f172a)] py-3 transition-[width] duration-200 ease-out",
         collapsed ? "w-16 px-1.5" : "w-[13rem] px-2.5",
-        /* Mobile: off-canvas drawer — always full labels */
-        "max-lg:fixed max-lg:inset-y-0 max-lg:left-0 max-lg:w-[13rem] max-lg:px-2.5 max-lg:-translate-x-full max-lg:transition-transform",
-        open && "max-lg:translate-x-0",
-        "lg:translate-x-0",
+        open && "is-open",
         className,
       )}
       data-collapsed={collapsed ? "true" : "false"}
+      data-mobile-open={open ? "true" : "false"}
       aria-label="Dashboard"
     >
       <div

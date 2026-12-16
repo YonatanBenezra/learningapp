@@ -11,7 +11,7 @@ import type { EventDetailsData } from "@/features/contests/event-details/types";
 function Panel({ children, className = "" }: { children: React.ReactNode; className?: string }) {
   return (
     <section
-      className={`rounded-[10px] border border-[#232C3D] bg-[#151C2B] p-5 ${className}`}
+      className={`lp-event-surface rounded-[10px] border p-5 ${className}`}
     >
       {children}
     </section>
@@ -20,7 +20,7 @@ function Panel({ children, className = "" }: { children: React.ReactNode; classN
 
 function PanelHeading({ children }: { children: React.ReactNode }) {
   return (
-    <h3 className="mb-3.5 text-[11px] font-semibold uppercase tracking-widest text-[#6B7891]">
+    <h3 className="lp-event-muted mb-3.5 text-[11px] font-semibold uppercase tracking-widest">
       {children}
     </h3>
   );
@@ -43,9 +43,9 @@ export function EventDetailsSidebar({ event }: { event: EventDetailsData }) {
             </Link>
           </div>
           <div className="flex items-end justify-between gap-3">
-            <p className="font-[family-name:var(--font-jetbrains-mono)] text-[28px] font-semibold leading-none text-white">
+            <p className="lp-event-ink font-[family-name:var(--font-jetbrains-mono)] text-[28px] font-semibold leading-none">
               {progress.flagsSolved}
-              <span className="text-base font-normal text-[#6B7891]">
+              <span className="lp-event-muted text-base font-normal">
                 {" "}
                 / {progress.flagsTotal} flags
               </span>
@@ -58,7 +58,7 @@ export function EventDetailsSidebar({ event }: { event: EventDetailsData }) {
             ) : null}
           </div>
           <div
-            className="mt-3 h-1.5 overflow-hidden rounded-full bg-[#232C3D]"
+            className="mt-3 h-1.5 overflow-hidden rounded-full bg-[var(--evt-border)]"
             role="progressbar"
             aria-valuenow={progress.flagsSolved}
             aria-valuemin={0}
@@ -71,20 +71,20 @@ export function EventDetailsSidebar({ event }: { event: EventDetailsData }) {
               }}
             />
           </div>
-          <div className="mt-3.5 grid grid-cols-3 gap-2 border-t border-[#232C3D] pt-3.5 text-center">
+          <div className="lp-event-divide mt-3.5 grid grid-cols-3 gap-2 border-t pt-3.5 text-center">
             <div>
-              <p className="text-[11px] uppercase text-[#6B7891]">Points</p>
-              <p className="mt-1 font-[family-name:var(--font-jetbrains-mono)] text-sm font-semibold text-white">
+              <p className="lp-event-muted text-[11px] uppercase">Points</p>
+              <p className="lp-event-ink mt-1 font-[family-name:var(--font-jetbrains-mono)] text-sm font-semibold">
                 {progress.points.toLocaleString()}
               </p>
             </div>
             <div>
-              <p className="text-[11px] uppercase text-[#6B7891]">Clock left</p>
+              <p className="lp-event-muted text-[11px] uppercase">Clock left</p>
               <PersonalClockLeft ms={progress.clockLeftMs} />
             </div>
             <div>
-              <p className="text-[11px] uppercase text-[#6B7891]">Bloods</p>
-              <p className="mt-1 font-[family-name:var(--font-jetbrains-mono)] text-sm font-semibold text-white">
+              <p className="lp-event-muted text-[11px] uppercase">Bloods</p>
+              <p className="lp-event-ink mt-1 font-[family-name:var(--font-jetbrains-mono)] text-sm font-semibold">
                 {progress.firstBloods}
               </p>
             </div>
@@ -98,7 +98,7 @@ export function EventDetailsSidebar({ event }: { event: EventDetailsData }) {
           <span className="flex size-11 items-center justify-center rounded-md bg-[#1B2434]">
             <HexLogo size={26} />
           </span>
-          <span className="text-sm font-semibold text-white">{event.host.name}</span>
+          <span className="lp-event-ink text-sm font-semibold">{event.host.name}</span>
         </div>
         <Link
           href={event.host.websiteUrl}
@@ -114,7 +114,7 @@ export function EventDetailsSidebar({ event }: { event: EventDetailsData }) {
         <div className="flex items-center gap-2">
           <AvatarStack seeds={event.going.operatorSeeds} />
           <p className="text-sm text-[#A4B1CD]">
-            <span className="font-[family-name:var(--font-jetbrains-mono)] font-bold text-white">
+            <span className="lp-event-ink font-[family-name:var(--font-jetbrains-mono)] font-bold">
               {event.going.operators?.toLocaleString() ?? "—"}
             </span>{" "}
             operators
@@ -123,14 +123,14 @@ export function EventDetailsSidebar({ event }: { event: EventDetailsData }) {
       </Panel>
 
       <Panel className="overflow-hidden !p-0">
-        <div className="border-b border-[#232C3D] p-5 pb-3.5">
+        <div className="lp-event-divide border-b p-5 pb-3.5">
           <PanelHeading>Specifications</PanelHeading>
         </div>
-        <div className="grid grid-cols-2 gap-px bg-[#232C3D]">
+        <div className="grid grid-cols-2 gap-px bg-[var(--evt-border)]">
           {event.specs.map((row) => (
-            <div key={row.id} className="bg-[#151C2B] px-4 py-3.5">
-              <p className="text-[11px] font-semibold uppercase text-[#6B7891]">{row.label}</p>
-              <p className="mt-1 text-sm font-semibold text-white">{row.value}</p>
+            <div key={row.id} className="lp-event-surface px-4 py-3.5">
+              <p className="lp-event-muted text-[11px] font-semibold uppercase">{row.label}</p>
+              <p className="lp-event-ink mt-1 text-sm font-semibold">{row.value}</p>
             </div>
           ))}
         </div>

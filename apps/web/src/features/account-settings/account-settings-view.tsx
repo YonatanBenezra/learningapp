@@ -40,7 +40,7 @@ function AccountSettingsContent() {
   }, [user]);
 
   useEffect(() => {
-    document.documentElement.dataset.workspace = "dashboard";
+    document.documentElement.dataset.workspace = "settings";
     return () => {
       delete document.documentElement.dataset.workspace;
     };

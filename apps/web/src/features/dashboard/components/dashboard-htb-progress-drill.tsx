@@ -45,10 +45,6 @@ const C = {
   track: "#1F2C42",
 } as const;
 
-/** Same stack as `.lp-dash-htb-product--academy` (Products row) */
-const ACADEMY_PRODUCT_PANEL_BG =
-  "radial-gradient(ellipse 80% 65% at 100% 100%, rgb(255 77 77 / 22%) 0%, transparent 55%), linear-gradient(155deg, #131b29 0%, #161f30 55%, #141c28 100%)";
-
 const DONUT = { size: 200, r: 84, stroke: 14, cx: 100, cy: 100 } as const;
 
 export type DifficultyKey = "easy" | "medium" | "hard";
@@ -144,7 +140,7 @@ export function DonutChart({ totalProblems, solvedCount, breakdown }: DonutChart
     totalProblems > 0 ? Math.round((solvedCount / totalProblems) * 1000) / 10 : 0;
 
   return (
-    <div className="flex w-[200px] shrink-0 flex-col items-center">
+    <div className="mx-auto flex w-full max-w-[200px] shrink-0 flex-col items-center">
       <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} className="shrink-0" aria-hidden>
         <g transform={`rotate(-90 ${cx} ${cy})`}>
           <circle
@@ -250,13 +246,12 @@ export function ProgressCard({
   return (
     <section
       className={cn(
-        "lp-dash-progress-panel flex min-w-0 flex-col gap-6 rounded-sm border border-[#1e2939] p-6 text-[#F2F5FA]",
+        "lp-dash-progress-panel flex w-full max-w-full min-w-0 flex-col gap-5 overflow-hidden rounded-sm border border-[#1e2939] p-4 text-[#F2F5FA] sm:gap-6 sm:p-6",
         "font-[family-name:var(--font-inter),var(--lp-font-sans),system-ui,sans-serif]",
       )}
-      style={{ background: ACADEMY_PRODUCT_PANEL_BG }}
     >
       <header className="flex flex-wrap items-center justify-between gap-3">
-        <h2 className="text-lg font-semibold tracking-tight text-[#F2F5FA]">Your progress</h2>
+        <h2 className="lp-dash-progress-ink text-lg font-semibold tracking-tight">Your progress</h2>
         <span
           className={cn(
             "lp-dash-progress-chip rounded-lg border border-[#2A3A55] bg-[#0E1626] px-3 py-1.5 text-[12px] font-medium uppercase tracking-wider text-[#8597B3]",
@@ -267,16 +262,16 @@ export function ProgressCard({
         </span>
       </header>
 
-      <div className="flex flex-col gap-5 min-[1000px]:flex-row min-[1000px]:items-stretch">
+      <div className="flex w-full min-w-0 flex-col gap-5 min-[1000px]:flex-row min-[1000px]:items-stretch">
         <DonutChart totalProblems={totalProblems} solvedCount={solvedCount} breakdown={breakdown} />
-        <div className="flex min-w-0 flex-1 flex-col gap-3 min-[640px]:flex-row">
+        <div className="lp-dash-progress-diff-grid flex w-full min-w-0 flex-col gap-3 lg:flex-row">
           <DifficultyTile kind="easy" bucket={breakdown.easy} />
           <DifficultyTile kind="medium" bucket={breakdown.medium} />
           <DifficultyTile kind="hard" bucket={breakdown.hard} />
         </div>
       </div>
 
-      <div className="grid gap-3 border-t border-black/10 pt-5 min-[640px]:grid-cols-3 dark:border-[#1F2C42]">
+      <div className="grid grid-cols-1 gap-3 border-t border-black/10 pt-5 lg:grid-cols-3 dark:border-[#1F2C42]">
         <StatCard
           icon={Clock}
           iconTint="amber"
@@ -347,10 +342,9 @@ export function DailyDrillCard({
         "lp-dash-drill-panel flex min-w-0 flex-col gap-6 rounded-sm border border-[#1e2939] p-6 text-[#F2F5FA]",
         "font-[family-name:var(--font-inter),var(--lp-font-sans),system-ui,sans-serif]",
       )}
-      style={{ background: ACADEMY_PRODUCT_PANEL_BG }}
     >
       <header className="flex flex-wrap items-center justify-between gap-3">
-        <h2 className="text-lg font-semibold tracking-tight">Daily drill</h2>
+        <h2 className="lp-dash-drill-ink text-lg font-semibold tracking-tight">Daily drill</h2>
         <div className={cn("flex items-center gap-2", monoClass())}>
           <span className="lp-dash-drill-chip rounded-lg border border-[#2A3A55] bg-[#0E1626] px-2.5 py-1.5 text-sm font-semibold tabular-nums text-[#F2F5FA]">
             {h}h
@@ -590,8 +584,8 @@ export function DashboardHtbProgressDrillRow({
   const ctaLabel = drill?.completed ? "Review daily drill" : "Start daily drill";
 
   return (
-    <div className="max-[999px]:rounded-2xl max-[999px]:border max-[999px]:border-[#1F2C42] max-[999px]:bg-[#0B1220] max-[999px]:p-5">
-      <div className="grid min-[1000px]:grid-cols-[1.6fr_1fr] gap-5">
+    <div className="lp-dash-progress-drill-wrap min-w-0 max-w-full overflow-hidden">
+      <div className="grid min-w-0 gap-5 min-[1000px]:grid-cols-[1.6fr_1fr]">
         <ProgressCard
           totalProblems={totalProblems}
           solvedCount={solvedCount}

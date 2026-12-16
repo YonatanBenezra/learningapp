@@ -41,7 +41,7 @@ export function DashboardFigmaSkeleton() {
       aria-busy="true"
       aria-label="Loading dashboard"
     >
-      <div className="lp-dash-figma-main">
+      <div className="lp-dash-figma-main flex w-full flex-col gap-8 lg:gap-10">
         <header className="lp-dash-htb-welcome">
           <Skel width={88} height={12} style={{ borderRadius: 2 }} />
           <Skel width="min(280px, 70vw)" height={34} style={{ marginTop: 10, borderRadius: 4 }} />
@@ -128,40 +128,91 @@ export function DashboardFigmaSkeleton() {
           </div>
         </section>
 
-        <div className="lp-dash-figma-grid">
-          <div className="lp-dash-figma-col lp-dash-figma-col--main">
-            <div className="lp-dash-figma-row1">
-              <div className="lp-dash-figma-panel lp-dash-figma-panel--solved lp-dash-figma-card lp-dash-figma-card--pad-lg lp-dash-figma-solved">
-                <div className="lp-dash-figma-solved-grow">
-                  <Skel width={72} height={16} />
-                  <div className="lp-dash-figma-solved-body">
-                    <Skel width={132} height={132} circle className="lp-dash-figma-skel-ring" />
-                    <div className="lp-dash-figma-diff-rows" style={{ flex: 1 }}>
-                      {[1, 2, 3].map((i) => (
-                        <Skel key={i} width="100%" height={36} style={{ borderRadius: 8 }} />
-                      ))}
+        <div className="lp-dash-progress-drill-wrap min-w-0 max-w-full overflow-hidden">
+          <div className="grid min-w-0 gap-5 min-[1000px]:grid-cols-[1.6fr_1fr]">
+            <section
+              className="lp-dash-progress-panel lp-dash-progress-panel--skel flex w-full max-w-full min-w-0 flex-col gap-5 overflow-hidden rounded-sm border border-[#1e2939] p-4 sm:gap-6 sm:p-6"
+              aria-hidden
+            >
+              <header className="flex flex-wrap items-center justify-between gap-3">
+                <Skel width={128} height={22} style={{ borderRadius: 6 }} />
+                <Skel width={108} height={32} style={{ borderRadius: 8 }} />
+              </header>
+
+              <div className="flex w-full min-w-0 flex-col gap-5 min-[1000px]:flex-row min-[1000px]:items-stretch">
+                <Skel
+                  width={200}
+                  height={200}
+                  circle
+                  className="lp-dash-figma-skel-ring mx-auto max-w-[200px]"
+                />
+                <div className="lp-dash-progress-diff-grid flex w-full min-w-0 flex-col gap-3 lg:flex-row">
+                  {[1, 2, 3].map((i) => (
+                    <div key={i} className="lp-dash-progress-skel-tile flex min-w-0 flex-col gap-2 p-3">
+                      <Skel width={72} height={14} style={{ borderRadius: 4 }} />
+                      <Skel width={88} height={22} style={{ borderRadius: 4 }} />
+                      <Skel width="100%" height={6} style={{ borderRadius: 999 }} />
+                      <Skel width={96} height={12} style={{ borderRadius: 3 }} />
                     </div>
-                  </div>
+                  ))}
                 </div>
-                <Skel width={140} height={36} style={{ borderRadius: 10 }} />
               </div>
 
-              <div className="lp-dash-figma-panel lp-dash-figma-panel--drill lp-dash-figma-card lp-dash-figma-card--pad-lg lp-dash-figma-drill">
-                <div className="lp-dash-figma-drill-main">
-                  <Skel width={100} height={16} />
-                  <Skel width="100%" height={120} style={{ borderRadius: 14 }} />
-                  <Skel width="100%" height={40} style={{ borderRadius: 10 }} />
-                </div>
-                <div className="lp-dash-figma-drill-footer">
-                  <Skel width={72} height={14} />
-                  <div className="lp-dash-figma-badge-slots">
-                    {[1, 2, 3, 4, 5].map((i) => (
-                      <Skel key={i} width={40} height={40} style={{ borderRadius: 10 }} />
-                    ))}
+              <div className="grid grid-cols-1 gap-3 border-t border-black/10 pt-5 lg:grid-cols-3 dark:border-[#1F2C42]">
+                {[1, 2, 3].map((i) => (
+                  <div key={i} className="lp-dash-progress-skel-tile flex gap-3 p-3">
+                    <Skel width={34} height={34} style={{ borderRadius: 8 }} />
+                    <div className="flex min-w-0 flex-1 flex-col gap-2">
+                      <Skel width="70%" height={13} style={{ borderRadius: 3 }} />
+                      <Skel width="55%" height={15} style={{ borderRadius: 3 }} />
+                    </div>
                   </div>
-                </div>
+                ))}
               </div>
-            </div>
+            </section>
+
+            <section
+              className="lp-dash-drill-panel lp-dash-drill-panel--skel flex min-w-0 flex-col gap-5 overflow-hidden rounded-sm border border-[#1e2939] p-4 sm:gap-6 sm:p-6"
+              aria-hidden
+            >
+              <header className="flex flex-wrap items-center justify-between gap-3">
+                <Skel width={96} height={22} style={{ borderRadius: 6 }} />
+                <div className="flex gap-2">
+                  <Skel width={44} height={32} style={{ borderRadius: 8 }} />
+                  <Skel width={44} height={32} style={{ borderRadius: 8 }} />
+                </div>
+              </header>
+
+              <div className="lp-dash-drill-skel-inner flex flex-col gap-4 rounded-xl border p-4 sm:p-5">
+                <div className="flex flex-wrap gap-2">
+                  <Skel width={56} height={24} style={{ borderRadius: 6 }} />
+                  <Skel width={48} height={24} style={{ borderRadius: 6 }} />
+                  <Skel width={52} height={24} style={{ borderRadius: 6 }} />
+                </div>
+                <Skel width="88%" height={22} style={{ borderRadius: 4 }} />
+                <Skel width="100%" height={14} style={{ borderRadius: 3 }} />
+                <Skel width="96%" height={14} style={{ borderRadius: 3 }} />
+                <Skel width="100%" height={40} style={{ borderRadius: 10, marginTop: 4 }} />
+              </div>
+
+              <div className="flex flex-col gap-3">
+                <div className="flex items-center justify-between gap-2">
+                  <Skel width={64} height={18} style={{ borderRadius: 4 }} />
+                  <Skel width={72} height={12} style={{ borderRadius: 3 }} />
+                </div>
+                <div className="grid grid-cols-5 gap-2 sm:gap-3">
+                  {[1, 2, 3, 4, 5].map((i) => (
+                    <div
+                      key={i}
+                      className="lp-dash-drill-skel-tile flex aspect-square items-center justify-center"
+                    >
+                      <Skel width={40} height={40} style={{ borderRadius: 10 }} />
+                    </div>
+                  ))}
+                </div>
+                <Skel width="100%" height={8} style={{ borderRadius: 4 }} />
+              </div>
+            </section>
           </div>
         </div>
       </div>

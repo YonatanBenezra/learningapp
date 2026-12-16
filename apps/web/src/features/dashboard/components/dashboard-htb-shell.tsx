@@ -142,7 +142,7 @@ export function DashboardHtbShell({ children, className }: DashboardHtbShellProp
       {mobileOpen ? (
         <button
           type="button"
-          className="fixed inset-0 z-[180] bg-black/55 backdrop-blur-[2px] lg:hidden"
+          className="fixed inset-0 z-[190] bg-black/55 backdrop-blur-[2px] lg:hidden"
           aria-label="Close menu"
           onClick={() => setMobileOpen(false)}
         />

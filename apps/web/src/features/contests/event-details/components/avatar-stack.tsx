@@ -22,7 +22,7 @@ export function AvatarStack({ seeds, className }: AvatarStackProps) {
         {shown.map((seed) => (
           <span
             key={seed}
-            className="inline-flex size-6 items-center justify-center rounded-full text-[10px] font-bold uppercase text-[#A4B1CD] ring-2 ring-[#0F1520]"
+            className="inline-flex size-6 items-center justify-center rounded-full text-[10px] font-bold uppercase text-[#A4B1CD] ring-2 ring-[var(--evt-bg)]"
             style={{ backgroundColor: colorFor(seed) }}
             aria-hidden
           >

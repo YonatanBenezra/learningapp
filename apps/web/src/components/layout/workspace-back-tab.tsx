@@ -10,6 +10,7 @@ const STORAGE_KEY = "ai-warss.ws-back-tab-y";
 const MIN_Y = 0.1;
 const MAX_Y = 0.9;
 const DEFAULT_Y = 0.36;
+const DEFAULT_Y_MOBILE = 0.14;
 const DRAG_THRESHOLD_PX = 6;
 
 function workspaceHeightPx() {
@@ -42,6 +43,26 @@ export function WorkspaceBackTab({ href = routes.problems }: WorkspaceBackTabPro
 
   useEffect(() => {
     setMounted(true);
+  }, []);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 899px)");
+    const applyDefault = () => {
+      try {
+        const saved = sessionStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          return;
+        }
+      } catch {
+        /* ignore */
+      }
+      const next = mq.matches ? DEFAULT_Y_MOBILE : DEFAULT_Y;
+      setYRatio(next);
+      yRatioRef.current = next;
+    };
+    applyDefault();
+    mq.addEventListener("change", applyDefault);
+    return () => mq.removeEventListener("change", applyDefault);
   }, []);
 
   useEffect(() => {
@@ -135,7 +156,7 @@ export function WorkspaceBackTab({ href = routes.problems }: WorkspaceBackTabPro
       onPointerUp={finishPointer}
       onPointerCancel={finishPointer}
     >
-      <ArrowLeft className="size-[1.45rem]" strokeWidth={2.35} aria-hidden />
+      <ArrowLeft className="size-5 min-[900px]:size-[1.45rem]" strokeWidth={2.35} aria-hidden />
     </button>
   );
 

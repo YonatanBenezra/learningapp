@@ -4,9 +4,6 @@ import { Menu, Search, X } from "lucide-react";
 import { FormEvent, useState } from "react";
 import { useRouter } from "next/navigation";
 import { routes } from "@/config/routes";
-import { DashboardNavApps } from "@/features/dashboard/components/dashboard-nav-apps";
-import { DashboardNavHelp } from "@/features/dashboard/components/dashboard-nav-help";
-import { DashboardNavNotifications } from "@/features/dashboard/components/dashboard-nav-notifications";
 import { DashboardNavUserMenu } from "@/features/dashboard/components/dashboard-nav-user-menu";
 import { ThemeToggle } from "@/features/theme/theme-toggle";
 import { cn } from "@/lib/utils";
@@ -70,7 +67,7 @@ export function DashboardHtbNav({
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search labs, contests, tools…"
+            placeholder="Search labs, contests…"
             aria-label="Search"
             className="h-9 w-full rounded-lg border-0 bg-black/[0.04] pl-9 pr-3 text-sm font-medium text-[var(--dash-chrome-text,#f1f5f9)] outline-none placeholder:text-[var(--dash-chrome-muted,#94a3b8)] transition-colors focus:bg-black/[0.06] dark:bg-white/[0.06] dark:focus:bg-white/[0.08]"
           />
@@ -79,9 +76,6 @@ export function DashboardHtbNav({
 
       <div className={cn("lp-dash-htb-nav-actions flex shrink-0 items-center gap-1.5 sm:gap-2")}>
         <ThemeToggle variant="topbar" />
-        <DashboardNavNotifications />
-        <DashboardNavHelp className="max-md:hidden" />
-        <DashboardNavApps className="max-lg:hidden" />
         <DashboardNavUserMenu user={user} />
       </div>
     </header>

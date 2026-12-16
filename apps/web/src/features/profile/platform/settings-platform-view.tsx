@@ -30,7 +30,7 @@ export function SettingsPlatformView() {
   const [pending, setPending] = useState(false);
 
   useEffect(() => {
-    document.documentElement.dataset.workspace = "dashboard";
+    document.documentElement.dataset.workspace = "settings";
     return () => {
       delete document.documentElement.dataset.workspace;
     };

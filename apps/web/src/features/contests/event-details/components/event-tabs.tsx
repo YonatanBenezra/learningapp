@@ -44,7 +44,7 @@ export function EventTabs({
   );
 
   return (
-    <nav className="mt-10 flex gap-7 overflow-x-auto border-b border-[#232C3D] pb-px" aria-label="Event sections">
+    <nav className="lp-event-divide mt-10 flex gap-7 overflow-x-auto border-b pb-px" aria-label="Event sections">
       {TABS.map((tab) => {
         const isActive = active === tab.id;
         const count =
@@ -56,11 +56,11 @@ export function EventTabs({
             <Link
               key={tab.id}
               href={external}
-              className="relative shrink-0 pb-3 text-sm font-semibold text-[#6B7891] transition-colors duration-150 hover:text-white"
+              className="lp-event-muted relative shrink-0 pb-3 text-sm font-semibold transition-colors duration-150 hover:text-[var(--evt-ink)]"
             >
               {tab.label}
               {count != null && count > 0 ? (
-                <span className="ml-1.5 rounded-full bg-[#232C3D] px-1.5 py-0.5 text-[11px] font-semibold text-[#A4B1CD]">
+                <span className="lp-event-body ml-1.5 rounded-full bg-[var(--evt-badge-neutral-bg)] px-1.5 py-0.5 text-[11px] font-semibold">
                   {count}
                 </span>
               ) : null}
@@ -75,13 +75,13 @@ export function EventTabs({
             onClick={() => setTab(tab.id)}
             className={cn(
               "relative shrink-0 pb-3 text-sm font-semibold transition-colors duration-150",
-              isActive ? "text-white" : "text-[#6B7891] hover:text-[#A4B1CD]",
+              isActive ? "text-[var(--evt-ink)]" : "text-[var(--evt-muted)] hover:text-[var(--evt-body)]",
             )}
             aria-current={isActive ? "page" : undefined}
           >
             {tab.label}
             {count != null && count > 0 ? (
-              <span className="ml-1.5 rounded-full bg-[#232C3D] px-1.5 py-0.5 text-[11px] font-semibold text-[#A4B1CD]">
+              <span className="lp-event-body ml-1.5 rounded-full bg-[var(--evt-badge-neutral-bg)] px-1.5 py-0.5 text-[11px] font-semibold">
                 {count}
               </span>
             ) : null}

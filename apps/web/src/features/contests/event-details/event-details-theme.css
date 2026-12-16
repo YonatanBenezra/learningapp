@@ -1,0 +1,119 @@
+/* CTF event details — theme tokens (default = dark arena) */
+.lp-event-details {
+  --evt-bg: #0f1520;
+  --evt-bg-raised: #151c2b;
+  --evt-bg-sunken: #0c111b;
+  --evt-bg-secondary: #1e2636;
+  --evt-bg-secondary-hover: #283246;
+  --evt-border: #232c3d;
+  --evt-border-soft: #2a3446;
+  --evt-border-hero: #1a2232;
+  --evt-ink: #ffffff;
+  --evt-muted: #6b7891;
+  --evt-body: #a4b1cd;
+  --evt-banner-bg: #141b29;
+  --evt-banner-border: rgb(255 255 255 / 10%);
+  --evt-hero-dot: rgb(255 255 255 / 7%);
+  --evt-badge-neutral-bg: #232c3d;
+  --evt-mission-header: #151c2b;
+  background-color: var(--evt-bg);
+  color: var(--evt-ink);
+}
+
+html[data-theme="light"] .lp-event-details {
+  --evt-bg: #f6f5f2;
+  --evt-bg-raised: #ffffff;
+  --evt-bg-sunken: #f8fafc;
+  --evt-bg-secondary: #f1f5f9;
+  --evt-bg-secondary-hover: #e2e8f0;
+  --evt-border: #e2e8f0;
+  --evt-border-soft: #cbd5e1;
+  --evt-border-hero: #e8ecf1;
+  --evt-ink: #0f172a;
+  --evt-muted: #64748b;
+  --evt-body: #475569;
+  --evt-banner-bg: #ffffff;
+  --evt-banner-border: rgb(15 23 42 / 10%);
+  --evt-hero-dot: rgb(15 23 42 / 6%);
+  --evt-badge-neutral-bg: #e2e8f0;
+  --evt-mission-header: #f1f5f9;
+}
+
+.lp-event-bg {
+  background-color: var(--evt-bg);
+}
+
+.lp-event-surface {
+  background-color: var(--evt-bg-raised);
+  border-color: var(--evt-border);
+}
+
+.lp-event-sunken {
+  background-color: var(--evt-bg-sunken);
+  border-color: var(--evt-border);
+}
+
+.lp-event-ink {
+  color: var(--evt-ink);
+}
+
+.lp-event-muted {
+  color: var(--evt-muted);
+}
+
+.lp-event-body {
+  color: var(--evt-body);
+}
+
+.lp-event-border-b {
+  border-color: var(--evt-border-hero);
+}
+
+.lp-event-divide {
+  border-color: var(--evt-border);
+}
+
+html[data-theme="light"] .lp-event-details .lp-event-hero-glow {
+  opacity: 0.35;
+}
+
+html[data-theme="light"] .lp-event-details .lp-event-hero-dots {
+  opacity: 0.45;
+}
+
+html[data-theme="light"] .lp-event-details .lp-event-banner-card {
+  border-color: var(--evt-banner-border);
+  background-color: var(--evt-banner-bg);
+  box-shadow:
+    0 24px 48px -28px rgb(15 23 42 / 18%),
+    0 0 0 1px rgb(15 23 42 / 4%);
+}
+
+html[data-theme="light"] .lp-event-details .lp-event-banner-card .lp-event-banner-title,
+html[data-theme="light"] .lp-event-details .lp-event-banner-card .text-white {
+  color: var(--evt-ink);
+}
+
+html[data-theme="light"] .lp-event-details .lp-event-banner-card .lp-event-banner-brand-muted {
+  color: var(--evt-muted);
+}
+
+html[data-theme="light"] .lp-event-details .lp-event-difficulty-badge {
+  background-color: var(--evt-badge-neutral-bg);
+  color: var(--evt-body);
+}
+
+html[data-theme="light"] .lp-event-details .lp-event-status-upcoming,
+html[data-theme="light"] .lp-event-details .lp-event-status-ended {
+  background-color: var(--evt-badge-neutral-bg);
+  color: var(--evt-muted);
+}
+
+/* Full-bleed inside dashboard content panel */
+.lp-dash-htb-workspace.lp-dash-shell .lp-dash-content-inner:has(> .lp-event-details) {
+  padding: 0;
+}
+
+html[data-theme="light"] .lp-dash-htb-workspace.lp-dash-shell .lp-dash-content-panel:has(.lp-event-details) {
+  background: var(--evt-bg, #f6f5f2);
+}
