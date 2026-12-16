@@ -10,6 +10,7 @@ npm run prisma:generate -w @ai-warss/api
 npm run prisma:migrate:deploy -w @ai-warss/api
 npm run content:sync-catalogue -w @ai-warss/api
 npm run content:seed-core-15 -w @ai-warss/api
+npm run models:fetch -w @ai-warss/api
 npm run build:api
 
 cd apps/web

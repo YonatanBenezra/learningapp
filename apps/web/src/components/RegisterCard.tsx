@@ -1,6 +1,5 @@
 "use client";
 
-import { Source_Sans_3 } from "next/font/google";
 import Link from "next/link";
 import { Check } from "lucide-react";
 import { FormEvent, Suspense, useEffect, useId, useMemo, useState } from "react";
@@ -11,17 +10,12 @@ import {
   authInputClass,
   authSubmitClass,
 } from "@/components/auth-card-frame";
+import { authCardSans } from "@/config/app-fonts";
 import { postAuthPath, routes } from "@/config/routes";
 import { authApi } from "@/features/auth/auth-api";
 import { setAuthenticatedUser } from "@/features/auth/auth-session";
 import { authToastError } from "@/features/auth/auth-toast";
 import { cn } from "@/lib/utils";
-
-const sourceSans = Source_Sans_3({
-  subsets: ["latin"],
-  weight: ["400", "600", "700"],
-  display: "swap",
-});
 
 const TAKEN_USERNAMES = new Set(["admin", "jewel", "taken", "aiwarss"]);
 
@@ -101,7 +95,7 @@ function RegisterCardInner() {
   }
 
   return (
-    <div className={sourceSans.className}>
+    <div className={authCardSans.className}>
       <AuthCardFrame
         srTitle="Register for AI Warss"
         heroHeadingId="register-hero-heading"

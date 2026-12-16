@@ -27,10 +27,15 @@ const nextConfig: NextConfig = {
     ];
   },
   async rewrites() {
+    const target = apiProxyTarget.replace(/\/$/, "");
     return [
       {
         source: "/backend/:path*",
-        destination: `${apiProxyTarget.replace(/\/$/, "")}/:path*`,
+        destination: `${target}/:path*`,
+      },
+      {
+        source: "/api/:path*",
+        destination: `${target}/:path*`,
       },
     ];
   },

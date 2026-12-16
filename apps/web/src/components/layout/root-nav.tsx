@@ -19,7 +19,9 @@ function isAuthPath(pathname: string) {
     pathname === routes.signUp ||
     pathname === routes.login ||
     pathname === routes.register ||
-    pathname === "/magic-link"
+    pathname === routes.forgotPassword ||
+    pathname === routes.resetPassword ||
+    pathname === routes.magicLink
   );
 }
 

@@ -1,6 +1,5 @@
 "use client";
 
-import { Source_Sans_3 } from "next/font/google";
 import Link from "next/link";
 import { FormEvent, Suspense, useId, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -10,17 +9,12 @@ import {
   authInputClass,
   authSubmitClass,
 } from "@/components/auth-card-frame";
+import { authCardSans } from "@/config/app-fonts";
 import { postAuthPath, routes } from "@/config/routes";
 import { authApi } from "@/features/auth/auth-api";
 import { setAuthenticatedUser } from "@/features/auth/auth-session";
 import { authToastError } from "@/features/auth/auth-toast";
 import { cn } from "@/lib/utils";
-
-const sourceSans = Source_Sans_3({
-  subsets: ["latin"],
-  weight: ["400", "600", "700"],
-  display: "swap",
-});
 
 function LoginCardInner() {
   const router = useRouter();
@@ -59,7 +53,7 @@ function LoginCardInner() {
   const submitDisabled = pending || !username.trim() || password.length < 8;
 
   return (
-    <div className={sourceSans.className}>
+    <div className={authCardSans.className}>
       <AuthCardFrame
         srTitle="Login to AI Warss"
         heroHeadingId="login-hero-heading"
@@ -157,7 +151,7 @@ function LoginCardInner() {
               </span>
               Remember Me
             </label>
-            <Link href="/magic-link" className="text-[14px] text-[#8799b5] hover:text-[#ff6b6b]">
+            <Link href={routes.forgotPassword} className="text-[14px] text-[#8799b5] hover:text-[#ff6b6b]">
               Forgot password?
             </Link>
           </div>
