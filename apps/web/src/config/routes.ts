@@ -5,6 +5,10 @@ export const routes = {
   /** Canonical sign-in page (LoginCard). */
   signIn: "/sign-in",
   signUp: "/sign-up",
+  forgotPassword: "/forgot-password",
+  resetPassword: "/reset-password",
+  /** @deprecated Redirects to {@link routes.forgotPassword} */
+  magicLink: "/magic-link",
   /** @deprecated Use {@link routes.signIn} */
   login: "/login",
   /** @deprecated Use {@link routes.signUp} */

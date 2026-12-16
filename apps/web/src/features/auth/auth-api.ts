@@ -13,6 +13,16 @@ export const authApi = {
       method: "POST",
       body: JSON.stringify({ login, password }),
     }),
+  forgotPassword: (email: string) =>
+    apiClient<{ ok: true; token?: string }>("/auth/forgot-password", {
+      method: "POST",
+      body: JSON.stringify({ email }),
+    }),
+  resetPassword: (token: string, password: string) =>
+    apiClient<{ ok: true }>("/auth/reset-password", {
+      method: "POST",
+      body: JSON.stringify({ token, password }),
+    }),
   refresh: () =>
     apiClient<{ user: User }>("/auth/refresh", {
       method: "POST",

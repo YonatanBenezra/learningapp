@@ -84,7 +84,7 @@ export function AuthFormFoot({ mode }: { mode: "sign-in" | "sign-up" }) {
 export function AuthRememberForgot({
   remember,
   onRemember,
-  forgotHref = "/magic-link",
+  forgotHref = "/forgot-password",
 }: {
   remember: boolean;
   onRemember: (v: boolean) => void;

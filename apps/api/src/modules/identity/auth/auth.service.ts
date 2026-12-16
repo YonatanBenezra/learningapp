@@ -1,7 +1,9 @@
 import {
+  BadRequestException,
   ConflictException,
   Injectable,
   Logger,
+  NotFoundException,
   NotImplementedException,
   UnauthorizedException,
 } from '@nestjs/common';
@@ -122,6 +124,76 @@ export class AuthService {
     }
 
     return this.issueSession(user, res);
+  }
+
+  async requestForgotPassword(
+    email: string,
+  ): Promise<{ ok: true; token?: string }> {
+    const normalized = email.trim().toLowerCase();
+    const user = await this.prisma.user.findUnique({
+      where: { email: normalized },
+    });
+    if (!user || user.deletedAt) {
+      throw new NotFoundException('No account found for this email.');
+    }
+
+    const identity = await this.prisma.identity.findFirst({
+      where: { userId: user.id, provider: AuthProvider.password },
+    });
+    if (!identity?.passwordHash) {
+      throw new BadRequestException(
+        'This account does not use a password. Sign in with your original method.',
+      );
+    }
+
+    const token = randomToken();
+    await this.prisma.magicLink.create({
+      data: {
+        userId: user.id,
+        tokenHash: hashToken(token),
+        expiresAt: new Date(Date.now() + MAGIC_LINK_TTL_MS),
+      },
+    });
+
+    if (this.config.get('NODE_ENV', { infer: true }) !== 'production') {
+      this.logger.log(`Password reset link for ${normalized}: ${token}`);
+      return { ok: true, token };
+    }
+    return { ok: true };
+  }
+
+  async resetPassword(token: string, password: string): Promise<{ ok: true }> {
+    const passwordHash = await hashPassword(password);
+    await this.prisma.$transaction(async (tx) => {
+      const link = await tx.magicLink.findFirst({
+        where: {
+          tokenHash: hashToken(token),
+          consumedAt: null,
+          expiresAt: { gt: new Date() },
+        },
+        include: { user: true },
+      });
+      if (!link || link.user.deletedAt) {
+        throw new UnauthorizedException('Invalid or expired reset link');
+      }
+
+      const identity = await tx.identity.findFirst({
+        where: { userId: link.userId, provider: AuthProvider.password },
+      });
+      if (!identity) {
+        throw new UnauthorizedException('Invalid or expired reset link');
+      }
+
+      await tx.identity.update({
+        where: { id: identity.id },
+        data: { passwordHash },
+      });
+      await tx.magicLink.update({
+        where: { id: link.id },
+        data: { consumedAt: new Date() },
+      });
+    });
+    return { ok: true };
   }
 
   async requestMagicLink(email: string): Promise<{ ok: true; token?: string }> {
