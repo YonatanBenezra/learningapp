@@ -9,6 +9,7 @@ import { mapContestToEventDetails } from "@/features/contests/event-details/map-
 import { contestsApi } from "@/features/contests/contests-api";
 import { ApiError } from "@/lib/api-client";
 import type { ContestDetail, ContestLeaderboardItem } from "@/types/contest";
+import "./event-details-theme.css";
 
 export function EventDetailsView({ slug }: { slug: string }) {
   const [contest, setContest] = useState<ContestDetail | null>(null);
@@ -68,7 +69,7 @@ export function EventDetailsView({ slug }: { slug: string }) {
 
   if (error === "auth") {
     return (
-      <main className="flex min-h-dvh items-center justify-center bg-[#0F1520] px-4 py-24 text-[#A4B1CD]">
+      <main className="lp-event-details lp-event-bg lp-event-body flex min-h-dvh items-center justify-center px-4 py-24">
         <p>
           Sign in to view this event.{" "}
           <Link href={routes.signIn} className="text-[#FF4D4D] underline">
@@ -81,7 +82,7 @@ export function EventDetailsView({ slug }: { slug: string }) {
 
   if (error === "load") {
     return (
-      <main className="flex min-h-dvh items-center justify-center bg-[#0F1520] px-4 py-24 text-[#A4B1CD]">
+      <main className="lp-event-details lp-event-bg lp-event-body flex min-h-dvh items-center justify-center px-4 py-24">
         <p>Could not load this event.</p>
       </main>
     );

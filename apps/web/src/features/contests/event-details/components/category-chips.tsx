@@ -15,15 +15,15 @@ export function CategoryChips({ categories, onSelect }: CategoryChipsProps) {
           key={cat.id}
           type="button"
           onClick={() => onSelect?.(cat.id)}
-          className="inline-flex items-center gap-2 rounded-lg border border-[#232C3D] bg-[#151C2B] px-3 py-2 text-left transition-colors duration-150 hover:border-[#2A3446]"
+          className="lp-event-surface inline-flex items-center gap-2 rounded-lg border px-3 py-2 text-left transition-colors duration-150 hover:border-[var(--evt-border-soft)]"
         >
           <span
             className="size-2 shrink-0 rounded-sm"
             style={{ backgroundColor: cat.color }}
             aria-hidden
           />
-          <span className="text-[13px] font-medium text-white">{cat.name}</span>
-          <span className="font-[family-name:var(--font-jetbrains-mono)] text-[11px] text-[#6B7891]">
+          <span className="lp-event-ink text-[13px] font-medium">{cat.name}</span>
+          <span className="lp-event-muted font-[family-name:var(--font-jetbrains-mono)] text-[11px]">
             {cat.count}
           </span>
         </button>

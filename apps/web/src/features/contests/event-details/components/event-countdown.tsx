@@ -16,7 +16,7 @@ export function EventCountdown({ endsAt, ended }: { endsAt: string; ended: boole
 
   if (ended) {
     return (
-      <p className="font-[family-name:var(--font-jetbrains-mono)] text-base font-semibold text-[#6B7891]">
+      <p className="lp-event-muted font-[family-name:var(--font-jetbrains-mono)] text-base font-semibold">
         Ended
       </p>
     );

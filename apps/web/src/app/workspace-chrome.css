@@ -21,6 +21,32 @@ html:has(.lp-ws) body {
   overflow: hidden;
 }
 
+/* Light mode — canvas behind split gutters / app padding (no dark ring) */
+html[data-theme="light"]:has(.lp-ws) {
+  background-color: var(--color-bg, #f6f5f2) !important;
+}
+
+html[data-theme="light"]:has(.lp-ws) body {
+  background-color: var(--color-bg, #f6f5f2) !important;
+}
+
+html[data-theme="light"]:has(.lp-ws) .lp-app,
+html[data-theme="light"]:has(.lp-ws) .lp-app > .lp-main.lp-app-main,
+html[data-theme="light"]:has(.lp-ws) .lp-ws,
+html[data-theme="light"]:has(.lp-ws) .lp-ws-split {
+  background-color: var(--color-bg, #f6f5f2);
+}
+
+html[data-theme="light"]:has(.lp-ws) .lp-ws-split-handle {
+  background-color: var(--color-bg, #f6f5f2);
+}
+
+html[data-theme="light"] .lp-ws-back-tab {
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--color-brand) 16%, transparent),
+    0 4px 14px -6px color-mix(in srgb, #0f172a 10%, transparent);
+}
+
 /* Draggable left-edge back tab (simulation workspace) */
 .lp-ws-back-tab {
   position: fixed;
@@ -98,13 +124,36 @@ html:has(.lp-ws-back-tab) .lp-app {
 }
 
 @media (max-width: 899px) {
+  /* Floating pill — fully inside viewport (no clipped left edge tab) */
   .lp-ws-back-tab {
-    width: 1.75rem;
-    height: 3rem;
+    left: max(0.625rem, env(safe-area-inset-left, 0px));
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 1px solid color-mix(in srgb, var(--color-brand) 55%, var(--lp-border));
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--color-card) 92%, transparent);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow:
+      0 0 0 1px color-mix(in srgb, var(--lp-ink) 6%, transparent),
+      0 6px 18px -8px color-mix(in srgb, #0f172a 28%, transparent);
+  }
+
+  .lp-ws-back-tab:hover {
+    background: color-mix(in srgb, var(--color-brand) 12%, var(--color-card));
   }
 
   html:has(.lp-ws-back-tab) .lp-app,
   html:has(.lp-ws--mobile):has(.lp-ws-back-tab) .lp-app {
-    padding-left: calc(1.75rem + 6px);
+    padding-left: 8px;
+  }
+}
+
+@media (max-width: 899px) {
+  html[data-theme="light"] .lp-ws-back-tab {
+    background: color-mix(in srgb, #ffffff 94%, transparent);
+    box-shadow:
+      0 0 0 1px color-mix(in srgb, var(--lp-border) 80%, transparent),
+      0 6px 16px -8px color-mix(in srgb, #0f172a 14%, transparent);
   }
 }

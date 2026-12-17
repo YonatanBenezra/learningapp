@@ -52,7 +52,9 @@ function syncDom(theme: Theme) {
   root.setAttribute("data-theme", theme);
   root.classList.toggle("dark", theme === "dark");
   root.style.colorScheme = theme;
-  root.style.backgroundColor = theme === "dark" ? "#070e1e" : "#f4f4f2";
+  const pageBg = theme === "dark" ? "#070e1e" : "#f4f4f2";
+  root.style.backgroundColor = pageBg;
+  document.body.style.backgroundColor = pageBg;
 }
 
 export function readThemePreference(): ThemePreference {

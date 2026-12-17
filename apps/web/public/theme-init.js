@@ -13,7 +13,11 @@
     r.setAttribute("data-theme", theme);
     r.classList.toggle("dark", theme === "dark");
     r.style.colorScheme = theme;
-    r.style.backgroundColor = theme === "dark" ? "#070e1e" : "#f4f4f2";
+    var bg = theme === "dark" ? "#070e1e" : "#f4f4f2";
+    r.style.backgroundColor = bg;
+    if (document.body) {
+      document.body.style.backgroundColor = bg;
+    }
     document.cookie =
       k + "=" + encodeURIComponent(pref) + ";path=/;max-age=31536000;samesite=lax";
   } catch (e) {}

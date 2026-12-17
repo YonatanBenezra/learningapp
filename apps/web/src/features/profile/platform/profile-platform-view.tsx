@@ -51,7 +51,7 @@ export function ProfilePlatformView() {
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    document.documentElement.dataset.workspace = "dashboard";
+    document.documentElement.dataset.workspace = "profile";
     return () => {
       delete document.documentElement.dataset.workspace;
     };

@@ -14,7 +14,7 @@ type DateStripProps = {
 function Cell({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div className="flex min-w-0 flex-col px-4 py-3 sm:px-5">
-      <span className="text-[11px] font-semibold uppercase tracking-wide text-[#6B7891]">
+      <span className="lp-event-muted text-[11px] font-semibold uppercase tracking-wide">
         {label}
       </span>
       <div className="mt-1.5 whitespace-nowrap">{children}</div>
@@ -24,22 +24,22 @@ function Cell({ label, children }: { label: string; children: React.ReactNode })
 
 export function DateStrip({ startAt, endAt, closesAt, window }: DateStripProps) {
   return (
-    <div className="inline-flex max-w-full flex-col overflow-hidden rounded-[10px] border border-[#232C3D] bg-[#151C2B]/80 sm:flex-row sm:divide-x sm:divide-[#232C3D]">
+    <div className="lp-event-surface inline-flex max-w-full flex-col overflow-hidden rounded-[10px] border bg-[color-mix(in_srgb,var(--evt-bg-raised)_92%,transparent)] sm:flex-row sm:divide-x sm:divide-[var(--evt-border)]">
       <Cell label="Starts">
         <p
-          className="flex items-center gap-2 text-sm font-semibold text-white"
+          className="lp-event-ink flex items-center gap-2 text-sm font-semibold"
           title="Based on your timezone"
         >
-          <Calendar className="size-4 shrink-0 text-[#6B7891]" aria-hidden />
+          <Calendar className="lp-event-muted size-4 shrink-0" aria-hidden />
           {formatEventDateTime(startAt)}
         </p>
       </Cell>
       <Cell label="Ends">
         <p
-          className="flex items-center gap-2 text-sm font-semibold text-white"
+          className="lp-event-ink flex items-center gap-2 text-sm font-semibold"
           title="Based on your timezone"
         >
-          <Calendar className="size-4 shrink-0 text-[#6B7891]" aria-hidden />
+          <Calendar className="lp-event-muted size-4 shrink-0" aria-hidden />
           {formatEventDateTime(endAt)}
         </p>
       </Cell>

@@ -1,9 +1,16 @@
 "use client";
 
+import { useEffect } from "react";
 import { PlatformWorkspaceSkeleton } from "@/components/ui/platform-workspace-skeleton";
 import { SkeletonBlock } from "@/components/ui/skeleton-block";
 
 export function ProfilePlatformSkeleton() {
+  useEffect(() => {
+    document.documentElement.dataset.workspace = "profile";
+    return () => {
+      delete document.documentElement.dataset.workspace;
+    };
+  }, []);
   return (
     <PlatformWorkspaceSkeleton label="Loading profile">
       <main className="lp-dash-figma-main lp-pf-page lp-hub-page !gap-5 !pb-24 !pt-6" aria-hidden>

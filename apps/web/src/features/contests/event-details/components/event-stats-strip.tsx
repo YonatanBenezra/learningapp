@@ -12,7 +12,7 @@ const ICONS = {
 export function EventStatsStrip({ cells }: { cells: EventStatCell[] }) {
   return (
       <section
-        className="mt-7 grid grid-cols-2 divide-y divide-[#232C3D] overflow-hidden rounded-[10px] border border-[#232C3D] bg-[#151C2B] sm:grid-cols-3 lg:grid-cols-5 lg:divide-x lg:divide-y-0"
+        className="lp-event-surface lp-event-divide mt-7 grid grid-cols-2 divide-y overflow-hidden rounded-[10px] border sm:grid-cols-3 lg:grid-cols-5 lg:divide-x lg:divide-y-0"
         aria-label="Event statistics"
       >
         {cells.map((cell, i) => {
@@ -30,13 +30,13 @@ export function EventStatsStrip({ cells }: { cells: EventStatCell[] }) {
                 <Icon className="size-5" strokeWidth={1.75} aria-hidden />
               </span>
               <div className="min-w-0">
-                <p className="text-[11px] font-semibold uppercase tracking-wide text-[#6B7891]">
+                <p className="lp-event-muted text-[11px] font-semibold uppercase tracking-wide">
                   {cell.label}
                 </p>
-                <p className="mt-1 font-[family-name:var(--font-jetbrains-mono)] text-lg font-semibold text-white">
+                <p className="lp-event-ink mt-1 font-[family-name:var(--font-jetbrains-mono)] text-lg font-semibold">
                   {cell.value}
                   {cell.suffix ? (
-                    <span className="ml-1 text-xs font-normal text-[#6B7891]">
+                    <span className="lp-event-muted ml-1 text-xs font-normal">
                       · {cell.suffix}
                     </span>
                   ) : null}

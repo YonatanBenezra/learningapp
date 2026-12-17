@@ -86,7 +86,7 @@ export function XpActivityCard({ brand, weeks, className }: XpActivityCardProps)
                   barCursor += 1;
                   const range = weekRangeLabel(week.start);
                   const label = `${range}: ${week.xp} XP earned`;
-                  const showTip = hoverIndex === idx || focusIndex === idx;
+                  const showTip = hoverIndex === idx;
 
                   return (
                     <div key={week.start} className="relative">

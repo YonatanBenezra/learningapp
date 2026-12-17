@@ -10,9 +10,6 @@ import { AiWarssLogo } from "@/components/brand/ai-warss-logo";
 import { brand } from "@/config/brand";
 import { routes } from "@/config/routes";
 import { useAuthSession } from "@/features/auth/use-auth-session";
-import { DashboardNavApps } from "@/features/dashboard/components/dashboard-nav-apps";
-import { DashboardNavHelp } from "@/features/dashboard/components/dashboard-nav-help";
-import { DashboardNavNotifications } from "@/features/dashboard/components/dashboard-nav-notifications";
 import { DashboardNavUserMenuSlot } from "@/features/dashboard/components/dashboard-nav-user-menu";
 import "@/features/dashboard/dashboard-figma.css";
 
@@ -73,9 +70,6 @@ export function HubNavbar({ hubHref, hubSuffix, ariaLabel, items, primaryAction 
 
         <div className="lp-dash-htb-nav-actions">
           {primaryAction}
-          <DashboardNavNotifications />
-          <DashboardNavHelp className="max-md:hidden" />
-          <DashboardNavApps className="max-lg:hidden" />
           <DashboardNavUserMenuSlot user={user} />
         </div>
       </div>

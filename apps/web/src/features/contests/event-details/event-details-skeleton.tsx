@@ -1,11 +1,12 @@
 "use client";
 
 import { cn } from "@/lib/utils";
+import "./event-details-theme.css";
 
 function Skel({ className }: { className?: string }) {
   return (
     <div
-      className={cn("block animate-pulse rounded-md bg-[#232C3D]/70", className)}
+      className={cn("lp-event-skel block animate-pulse rounded-md bg-[color-mix(in_srgb,var(--evt-border)_80%,transparent)]", className)}
       aria-hidden
     />
   );
@@ -14,12 +15,12 @@ function Skel({ className }: { className?: string }) {
 export function EventDetailsSkeleton() {
   return (
     <div
-      className="min-h-dvh bg-[#0F1520] text-white"
+      className="lp-event-details min-h-dvh"
       aria-busy="true"
       aria-live="polite"
       aria-label="Loading event details"
     >
-      <section className="relative overflow-hidden border-b border-[#1A2232]">
+      <section className="lp-event-border-b relative overflow-hidden border-b">
         <div className="relative mx-auto max-w-[1200px] px-6 pb-12 pt-10">
           <Skel className="h-4 w-36" />
           <div className="mt-7 grid items-center gap-10 lg:grid-cols-[1fr_520px] lg:gap-12">

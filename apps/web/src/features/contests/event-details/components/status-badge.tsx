@@ -4,8 +4,8 @@ import { cn } from "@/lib/utils";
 const STYLES: Record<EventBadgeKind, string> = {
   featured: "bg-[#0E3B2E] text-[#2EE6A6]",
   live: "bg-[#3B1418] text-[#FF5A5F]",
-  upcoming: "bg-[#232C3D] text-[#A4B1CD]",
-  ended: "bg-[#232C3D] text-[#6B7891]",
+  upcoming: "lp-event-status-upcoming bg-[var(--evt-badge-neutral-bg)] text-[var(--evt-body)]",
+  ended: "lp-event-status-ended bg-[var(--evt-badge-neutral-bg)] text-[var(--evt-muted)]",
 };
 
 const LABELS: Record<EventBadgeKind, string> = {
@@ -36,7 +36,7 @@ export function StatusBadge({ kind }: { kind: EventBadgeKind }) {
 
 export function DifficultyBadge({ label }: { label: string }) {
   return (
-    <span className="inline-flex rounded px-2 py-1 text-[11px] font-semibold uppercase tracking-wide bg-[#232C3D] text-[#A4B1CD]">
+    <span className="lp-event-difficulty-badge inline-flex rounded px-2 py-1 text-[11px] font-semibold uppercase tracking-wide bg-[var(--evt-badge-neutral-bg)] text-[var(--evt-body)]">
       {label}
     </span>
   );

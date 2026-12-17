@@ -12,6 +12,7 @@ import { EventTabs, tabFromSearchParams } from "@/features/contests/event-detail
 import { MissionBriefingCard } from "@/features/contests/event-details/components/mission-briefing-card";
 import { EventAbout } from "@/features/contests/event-details/components/event-about";
 import type { EventDetailsData, EventTabId } from "@/features/contests/event-details/types";
+import "./event-details-theme.css";
 
 type EventDetailsPageProps = {
   event: EventDetailsData;
@@ -24,7 +25,7 @@ function EventDetailsPageInner({ event }: EventDetailsPageProps) {
   const [tab, setTab] = useState<EventTabId>(() => tabFromSearchParams(searchParams));
 
   return (
-    <div className="min-h-dvh bg-[#0F1520] text-white">
+    <div className="lp-event-details min-h-dvh">
       <EventHeroSection event={event} />
 
       <div className="mx-auto max-w-[1200px] px-6">
@@ -41,7 +42,7 @@ function EventDetailsPageInner({ event }: EventDetailsPageProps) {
             <div>
               <EventAbout paragraphs={event.aboutParagraphs} />
               <section className="mt-8" aria-labelledby="categories-heading">
-                <h2 id="categories-heading" className="text-lg font-semibold text-white">
+                <h2 id="categories-heading" className="lp-event-ink text-lg font-semibold">
                   Categories
                 </h2>
                 <CategoryChips
@@ -66,7 +67,7 @@ function EventDetailsPageInner({ event }: EventDetailsPageProps) {
         ) : null}
 
         {tab === "updates" ? (
-          <div className="mt-8 pb-20 text-sm text-[#6B7891]">No updates yet for this event.</div>
+          <div className="lp-event-muted mt-8 pb-20 text-sm">No updates yet for this event.</div>
         ) : null}
       </div>
     </div>
@@ -75,7 +76,7 @@ function EventDetailsPageInner({ event }: EventDetailsPageProps) {
 
 export function EventDetailsPage(props: EventDetailsPageProps) {
   return (
-    <Suspense fallback={<div className="min-h-dvh bg-[#0F1520]" aria-busy />}>
+    <Suspense fallback={<div className="lp-event-details lp-event-bg min-h-dvh" aria-busy />}>
       <EventDetailsPageInner {...props} />
     </Suspense>
   );

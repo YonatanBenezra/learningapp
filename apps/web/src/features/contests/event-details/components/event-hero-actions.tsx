@@ -88,7 +88,7 @@ export function EventHeroActions({ event }: EventHeroActionsProps) {
       </button>
       <Link
         href={routes.contestScoreboard(event.slug)}
-        className="inline-flex h-[46px] items-center justify-center gap-2 rounded-md bg-[#1E2636] px-5 text-sm font-semibold text-white transition-colors duration-150 hover:bg-[#283246] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF4D4D]"
+        className="inline-flex h-[46px] items-center justify-center gap-2 rounded-md bg-[var(--evt-bg-secondary)] px-5 text-sm font-semibold text-[var(--evt-ink)] transition-colors duration-150 hover:bg-[var(--evt-bg-secondary-hover)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF4D4D]"
       >
         <BarChart3 className="size-4" aria-hidden />
         View scoreboard
@@ -96,7 +96,7 @@ export function EventHeroActions({ event }: EventHeroActionsProps) {
       <div className="relative" ref={shareRef}>
         <button
           type="button"
-          className="inline-flex size-[46px] items-center justify-center rounded-md border border-[#2A3446] text-[#A4B1CD] transition-colors duration-150 hover:border-[#FF4D4D]/40 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF4D4D]"
+          className="inline-flex size-[46px] items-center justify-center rounded-md border border-[var(--evt-border-soft)] text-[var(--evt-body)] transition-colors duration-150 hover:border-[#FF4D4D]/40 hover:text-[var(--evt-ink)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF4D4D]"
           aria-label="Share event"
           aria-expanded={shareOpen}
           onClick={() => setShareOpen((v) => !v)}
@@ -104,10 +104,10 @@ export function EventHeroActions({ event }: EventHeroActionsProps) {
           <Share2 className="size-4" aria-hidden />
         </button>
         {shareOpen ? (
-            <div className="absolute left-0 top-full z-20 mt-2 min-w-[160px] overflow-hidden rounded-md border border-[#232C3D] bg-[#151C2B] py-1 shadow-xl sm:left-auto sm:right-0">
+            <div className="lp-event-surface absolute left-0 top-full z-20 mt-2 min-w-[160px] overflow-hidden rounded-md border py-1 shadow-xl sm:left-auto sm:right-0">
               <button
                 type="button"
-                className="flex w-full items-center gap-2 px-3 py-2 text-left text-sm text-[#A4B1CD] hover:bg-[#1B2434] hover:text-white"
+                className="lp-event-body flex w-full items-center gap-2 px-3 py-2 text-left text-sm hover:bg-[var(--evt-bg-secondary)] hover:text-[var(--evt-ink)]"
                 onClick={() => void copyLink()}
               >
                 <Copy className="size-3.5" aria-hidden />
@@ -117,7 +117,7 @@ export function EventHeroActions({ event }: EventHeroActionsProps) {
                 href={`https://twitter.com/intent/tweet?url=${encodeURIComponent(typeof window !== "undefined" ? window.location.href : "")}`}
                 target="_blank"
                 rel="noreferrer"
-                className="flex w-full items-center gap-2 px-3 py-2 text-sm text-[#A4B1CD] hover:bg-[#1B2434] hover:text-white"
+                className="lp-event-body flex w-full items-center gap-2 px-3 py-2 text-sm hover:bg-[var(--evt-bg-secondary)] hover:text-[var(--evt-ink)]"
               >
                 X
               </a>
@@ -125,7 +125,7 @@ export function EventHeroActions({ event }: EventHeroActionsProps) {
                 href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(typeof window !== "undefined" ? window.location.href : "")}`}
                 target="_blank"
                 rel="noreferrer"
-                className="flex w-full items-center gap-2 px-3 py-2 text-sm text-[#A4B1CD] hover:bg-[#1B2434] hover:text-white"
+                className="lp-event-body flex w-full items-center gap-2 px-3 py-2 text-sm hover:bg-[var(--evt-bg-secondary)] hover:text-[var(--evt-ink)]"
               >
                 LinkedIn
               </a>

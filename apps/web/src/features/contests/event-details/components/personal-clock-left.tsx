@@ -19,7 +19,7 @@ export function PersonalClockLeft({ ms }: { ms: number | null }) {
 
   if (left == null) {
     return (
-      <p className="mt-1 font-[family-name:var(--font-jetbrains-mono)] text-sm font-semibold text-white">
+      <p className="lp-event-ink mt-1 font-[family-name:var(--font-jetbrains-mono)] text-sm font-semibold">
         —
       </p>
     );
@@ -29,7 +29,7 @@ export function PersonalClockLeft({ ms }: { ms: number | null }) {
   const label = hours > 0 ? `${hours}h ${minutes}m` : `${minutes}m ${pad2(countdownParts(left).seconds)}s`;
 
   return (
-    <p className="mt-1 font-[family-name:var(--font-jetbrains-mono)] text-sm font-semibold text-white">
+    <p className="lp-event-ink mt-1 font-[family-name:var(--font-jetbrains-mono)] text-sm font-semibold">
       {label}
     </p>
   );

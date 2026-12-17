@@ -1250,6 +1250,70 @@ html:not([data-theme="dark"]) .lp-dash-figma-chip {
   pointer-events: none;
 }
 
+/* Dashboard home — progress + daily drill skeleton tiles */
+.lp-dash-figma-skel .lp-dash-progress-skel-tile {
+  border-radius: 0.75rem;
+  border: 1px solid #1f2c42;
+  background: #0e1626;
+}
+
+.lp-dash-figma-skel .lp-dash-drill-skel-inner {
+  border-color: #1f2c42;
+  background: rgb(14 22 38 / 55%);
+}
+
+.lp-dash-figma-skel .lp-dash-drill-skel-tile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.75rem;
+  border: 1px solid #2a3a55;
+  background: #0e1626;
+}
+
+.lp-dash-figma-skel .lp-dash-progress-panel--skel .lp-dash-figma-skel-block,
+.lp-dash-figma-skel .lp-dash-drill-panel--skel .lp-dash-figma-skel-block {
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--dash-content-muted, #8799b5) 12%, transparent),
+    color-mix(in srgb, var(--dash-content-muted, #8799b5) 24%, transparent),
+    color-mix(in srgb, var(--dash-content-muted, #8799b5) 12%, transparent)
+  );
+  background-size: 200% 100%;
+}
+
+html[data-theme="light"] .lp-dash-htb-workspace.lp-dash-shell .lp-dash-figma-skel .lp-dash-progress-skel-tile,
+html[data-theme="light"] .lp-dash-htb-workspace.lp-dash-shell .lp-dash-figma-skel .lp-dash-drill-skel-tile {
+  border-color: rgb(15 23 42 / 10%);
+  background: #ffffff;
+}
+
+html[data-theme="light"] .lp-dash-htb-workspace.lp-dash-shell .lp-dash-figma-skel .lp-dash-drill-skel-inner {
+  border-color: rgb(132 204 22 / 22%);
+  background: linear-gradient(145deg, rgb(163 240 10 / 6%) 0%, #ffffff 50%, #f8fafc 100%);
+}
+
+html[data-theme="light"] .lp-dash-htb-workspace.lp-dash-shell .lp-dash-figma-skel .lp-dash-progress-panel--skel,
+html[data-theme="light"] .lp-dash-htb-workspace.lp-dash-shell .lp-dash-figma-skel .lp-dash-drill-panel--skel {
+  border-color: rgb(15 23 42 / 10%) !important;
+  background:
+    radial-gradient(ellipse 80% 65% at 100% 0%, rgb(255 77 77 / 6%) 0%, transparent 55%),
+    linear-gradient(155deg, #ffffff 0%, #f8fafc 100%) !important;
+  box-shadow: 0 4px 14px rgb(15 23 42 / 6%);
+}
+
+html[data-theme="light"] .lp-dash-htb-workspace.lp-dash-shell .lp-dash-figma-skel .lp-dash-progress-panel--skel .lp-dash-figma-skel-block,
+html[data-theme="light"] .lp-dash-htb-workspace.lp-dash-shell .lp-dash-figma-skel .lp-dash-drill-panel--skel .lp-dash-figma-skel-block {
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, #94a3b8 10%, #f1f5f9),
+    color-mix(in srgb, #94a3b8 18%, #e2e8f0),
+    color-mix(in srgb, #94a3b8 10%, #f1f5f9)
+  );
+  background-size: 200% 100%;
+}
+
+
 .lp-dash-figma-skel-ring {
   flex-shrink: 0;
 }
@@ -1316,19 +1380,44 @@ html[data-theme="light"] .lp-dash-htb-workspace.lp-dash-shell.lp-dash-figma--htb
   --segment-active-fg: #0f172a;
 }
 
-html[data-workspace="dashboard"],
-html[data-workspace="profile"] {
+html[data-theme="dark"][data-workspace="dashboard"],
+html[data-theme="dark"][data-workspace="profile"],
+html[data-theme="dark"][data-workspace="settings"] {
   background: #101927;
 }
 
 html[data-theme="light"][data-workspace="dashboard"],
-html[data-theme="light"][data-workspace="profile"] {
+html[data-theme="light"][data-workspace="profile"],
+html[data-theme="light"][data-workspace="settings"] {
   background: #ffffff;
 }
 
-html[data-workspace="dashboard"],
-html[data-workspace="profile"] {
+/* Simulator inside dashboard shell — light gutter, no dark frame */
+html[data-theme="light"] .lp-dash-htb-workspace.lp-dash-shell:has(.lp-ws) {
+  background: var(--color-bg, #f6f5f2) !important;
+}
+
+html[data-theme="light"] .lp-dash-htb-workspace.lp-dash-shell:has(.lp-ws) .lp-dash-shell-main {
+  background: var(--color-bg, #f6f5f2);
+}
+
+html[data-theme="light"] .lp-dash-htb-workspace.lp-dash-shell:has(.lp-ws) .lp-dash-content-panel {
+  background: var(--color-bg, #f6f5f2);
+  border-color: color-mix(in srgb, var(--lp-border) 55%, transparent);
+}
+
+html[data-theme="light"] .lp-dash-htb-workspace.lp-dash-shell:has(.lp-ws) .lp-dash-content-inner {
+  padding: 0;
+}
+
+html[data-workspace="dashboard"] {
   font-size: calc(100% - 0.5px);
+}
+
+html[data-workspace="profile"],
+html[data-workspace="settings"] {
+  /* +1px vs dashboard shell (dashboard uses calc(100% - 0.5px)) */
+  font-size: calc(100% + 0.5px);
 }
 
 .lp-dash-htb-nav {
@@ -1412,10 +1501,32 @@ html[data-theme="light"] .lp-dash-htb-workspace.lp-dash-shell {
 }
 
 @media (max-width: 1023px) {
-  .lp-dash-htb-workspace.lp-dash-shell .lp-dash-sidebar {
+  .lp-dash-htb-workspace.lp-dash-shell .lp-dash-htb-sidebar {
     position: fixed;
     inset: 0 auto 0 0;
+    z-index: 200;
+    width: 13rem;
+    max-width: min(13rem, 86vw);
     height: 100dvh;
+    padding-inline: 0.625rem;
+    box-shadow: none;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translate3d(-100%, 0, 0);
+    transition:
+      transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+      visibility 0s linear 0.22s;
+  }
+
+  .lp-dash-htb-workspace.lp-dash-shell .lp-dash-htb-sidebar.is-open,
+  .lp-dash-htb-workspace.lp-dash-shell .lp-dash-htb-sidebar[data-mobile-open="true"] {
+    visibility: visible;
+    pointer-events: auto;
+    box-shadow: 12px 0 40px rgb(0 0 0 / 35%);
+    transform: translate3d(0, 0, 0);
+    transition:
+      transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+      visibility 0s;
   }
 }
 
@@ -1767,6 +1878,60 @@ html[data-theme="light"] .lp-dash-htb-workspace.lp-dash-shell .lp-dash-drill-chi
 html[data-theme="light"] .lp-dash-htb-workspace.lp-dash-shell .lp-dash-progress-track {
   background: #e2e8f0 !important;
   stroke: #e2e8f0 !important;
+}
+
+/* Progress + drill panels (dark default; light overrides above) */
+.lp-dash-htb-workspace.lp-dash-shell .lp-dash-progress-panel,
+.lp-dash-htb-workspace.lp-dash-shell .lp-dash-drill-panel {
+  border-color: #1e2939;
+  color: #f2f5fa;
+  background:
+    radial-gradient(ellipse 80% 65% at 100% 100%, rgb(255 77 77 / 22%) 0%, transparent 55%),
+    linear-gradient(155deg, #131b29 0%, #161f30 55%, #141c28 100%);
+}
+
+/* Mobile stack wrapper: dark shell only in dark theme */
+@media (max-width: 999px) {
+  html[data-theme="dark"] .lp-dash-htb-workspace.lp-dash-shell .lp-dash-progress-drill-wrap {
+    border-radius: 1rem;
+    border: 1px solid #1f2c42;
+    background: #0b1220;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  html[data-theme="light"] .lp-dash-htb-workspace.lp-dash-shell .lp-dash-progress-drill-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    padding: 0;
+    border: none;
+    background: transparent;
+  }
+}
+
+/* Progress card: stack difficulty tiles on phones (avoids horizontal clip) */
+.lp-dash-htb-workspace .lp-dash-progress-panel {
+  box-sizing: border-box;
+  max-width: 100%;
+}
+
+.lp-dash-htb-workspace .lp-dash-progress-diff-grid {
+  width: 100%;
+  min-width: 0;
+}
+
+@media (max-width: 1023px) {
+  .lp-dash-htb-workspace .lp-dash-progress-diff-grid {
+    flex-direction: column;
+  }
+
+  .lp-dash-htb-workspace .lp-dash-progress-diff-grid .lp-dash-progress-tile {
+    flex: none;
+    width: 100%;
+  }
 }
 
 html[data-theme="light"] .lp-dash-htb-workspace.lp-dash-shell .lp-dash-drill-inner {
@@ -2569,6 +2734,25 @@ html[data-workspace="profile"] :is(.lp-dash-htb-nav-link, .hub-nav-link) {
     0 0 16px color-mix(in srgb, var(--ember) 26%, transparent);
 }
 
+html[data-theme="light"] .lp-dash-htb-nav-avatar,
+html:not([data-theme="dark"]) .lp-dash-htb-nav-avatar {
+  border-color: color-mix(in srgb, #ff7a45 70%, #e2e8f0);
+  background: linear-gradient(180deg, #fff7ed 0%, #ffedd5 100%);
+  color: #c2410c;
+  box-shadow:
+    0 0 0 1px rgb(15 23 42 / 6%),
+    0 0 0 2px color-mix(in srgb, #ff7a45 14%, transparent);
+}
+
+html[data-theme="light"] .lp-dash-htb-nav-avatar.is-active,
+html:not([data-theme="dark"]) .lp-dash-htb-nav-avatar.is-active {
+  border-color: #ff7a45;
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, #ff7a45 35%, transparent),
+    0 0 0 3px color-mix(in srgb, #ff7a45 16%, transparent),
+    0 0 12px color-mix(in srgb, #ff7a45 22%, transparent);
+}
+
 .lp-dash-htb-nav-avatar--menu {
   width: 40px;
   height: 40px;
@@ -2577,17 +2761,38 @@ html[data-workspace="profile"] :is(.lp-dash-htb-nav-link, .hub-nav-link) {
   border-width: 2px;
 }
 
+/* Portaled to body — use html-scoped tokens (not .lp-dash-shell children) */
 .lp-dash-htb-nav-user-menu {
+  --dash-menu-bg: #1e293b;
+  --dash-menu-text: #f1f5f9;
+  --dash-menu-muted: #94a3b8;
+  --dash-menu-border: rgb(255 255 255 / 12%);
+  --dash-menu-head: linear-gradient(180deg, rgb(255 77 77 / 8%) 0%, transparent 100%);
+  --dash-menu-danger: #f87171;
+
   width: min(280px, calc(100vw - 24px));
   overflow: hidden;
-  border: 1px solid var(--dash-border);
+  border: 1px solid var(--dash-menu-border);
   border-radius: 10px;
-  background: color-mix(in srgb, var(--dash-card) 96%, #0a1018);
-  backdrop-filter: blur(16px);
+  background: var(--dash-menu-bg);
+  color: var(--dash-menu-text);
   box-shadow:
     0 4px 6px rgb(0 0 0 / 12%),
     0 18px 48px rgb(0 0 0 / 42%);
   transform-origin: top right;
+}
+
+html[data-theme="light"] .lp-dash-htb-nav-user-menu,
+html:not([data-theme="dark"]) .lp-dash-htb-nav-user-menu {
+  --dash-menu-bg: #ffffff;
+  --dash-menu-text: #0f172a;
+  --dash-menu-muted: #475569;
+  --dash-menu-border: #e2e8f0;
+  --dash-menu-head: linear-gradient(180deg, rgb(255 77 77 / 6%) 0%, transparent 100%);
+  --dash-menu-danger: #b91c1c;
+  box-shadow:
+    0 1px 2px rgb(15 23 42 / 6%),
+    0 12px 32px rgb(15 23 42 / 12%);
 }
 
 .lp-dash-htb-nav-user-menu--portal {
@@ -2600,8 +2805,8 @@ html[data-workspace="profile"] :is(.lp-dash-htb-nav-link, .hub-nav-link) {
   align-items: center;
   gap: 12px;
   padding: 14px 14px 12px;
-  border-bottom: 1px solid var(--dash-border);
-  background: linear-gradient(180deg, rgb(255 77 77 / 6%) 0%, transparent 100%);
+  border-bottom: 1px solid var(--dash-menu-border);
+  background: var(--dash-menu-head);
 }
 
 .lp-dash-htb-nav-user-menu-meta {
@@ -2614,7 +2819,7 @@ html[data-workspace="profile"] :is(.lp-dash-htb-nav-link, .hub-nav-link) {
   font-size: 0.9375rem;
   font-weight: 600;
   line-height: 1.3;
-  color: var(--dash-text);
+  color: var(--dash-menu-text);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -2624,7 +2829,7 @@ html[data-workspace="profile"] :is(.lp-dash-htb-nav-link, .hub-nav-link) {
   margin: 4px 0 0;
   font-size: 0.75rem;
   line-height: 1.35;
-  color: var(--dash-muted, #8799b5);
+  color: var(--dash-menu-muted);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -2647,7 +2852,7 @@ html[data-workspace="profile"] :is(.lp-dash-htb-nav-link, .hub-nav-link) {
   background: transparent;
   font-size: 0.8125rem;
   font-weight: 600;
-  color: var(--dash-text);
+  color: var(--dash-menu-text);
   cursor: pointer;
   text-align: left;
   transition:
@@ -2667,8 +2872,8 @@ html[data-workspace="profile"] :is(.lp-dash-htb-nav-link, .hub-nav-link) {
 }
 
 .lp-dash-htb-nav-user-menu-logout:hover:not(:disabled) {
-  background: color-mix(in srgb, var(--red) 12%, transparent);
-  color: var(--red);
+  background: color-mix(in srgb, var(--dash-menu-danger) 12%, transparent);
+  color: var(--dash-menu-danger);
 }
 
 .lp-dash-htb-nav-user-menu-logout:active:not(:disabled) {

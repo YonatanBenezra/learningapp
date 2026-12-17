@@ -98,7 +98,7 @@ function BannerInner({
   uid: string;
 }) {
   return (
-    <div className="group relative h-[300px] w-full overflow-hidden rounded-[24px] border border-white/10 bg-[#141B29] shadow-[0_40px_90px_-30px_rgba(0,0,0,0.9),0_0_80px_-30px_rgba(255, 77, 77,0.35)] transition-transform duration-150 hover:-translate-y-1">
+    <div className="lp-event-banner-card group relative h-[300px] w-full overflow-hidden rounded-[24px] border bg-[var(--evt-banner-bg)] shadow-[0_40px_90px_-30px_rgba(0,0,0,0.9),0_0_80px_-30px_rgba(255,77,77,0.35)] transition-transform duration-150 hover:-translate-y-1">
       <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#FF4D4D] to-transparent opacity-70" aria-hidden />
       <div
         className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#5C8A00] via-[#7FB800]/70 to-transparent"
@@ -106,15 +106,15 @@ function BannerInner({
         aria-hidden
       />
       <div className="relative z-[1] flex h-full max-w-[58%] flex-col justify-center pl-6 md:pl-8">
-        <h2 className="text-[28px] font-extrabold leading-none tracking-tight text-white md:text-[36px]">
+        <h2 className="lp-event-banner-title text-[28px] font-extrabold leading-none tracking-tight text-white md:text-[36px]">
           {title}
         </h2>
         <p className="mt-4 h-[2px] w-[min(250px,90%)] rounded-full bg-white/70" aria-hidden />
         <div className="mt-4 flex items-center gap-2.5">
           <BrandHexIcon />
           <span className="text-lg md:text-xl">
-            <span className="font-bold tracking-wide text-white">{brandName}</span>
-            <span className="font-normal text-[#A4B1CD]"> CTF</span>
+            <span className="lp-event-banner-title font-bold tracking-wide text-white">{brandName}</span>
+            <span className="lp-event-banner-brand-muted font-normal text-[#A4B1CD]"> CTF</span>
           </span>
         </div>
         <p className="mt-3 inline-flex items-center gap-0.5 self-start rounded-md border border-[#FF4D4D]/25 bg-[#FF4D4D]/10 px-2 py-0.5 font-mono text-[11px] text-[#FF4D4D]">
