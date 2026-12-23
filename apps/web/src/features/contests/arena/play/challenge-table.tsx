@@ -31,29 +31,36 @@ function ChallengeRow({
       type="button"
       onClick={onSelect}
       className={cn(
-        "grid h-[38px] w-full grid-cols-[minmax(0,1fr)_80px_110px_1fr] items-center gap-2 border-b border-[#1A2232] px-4 text-left text-sm transition-colors hover:cursor-pointer hover:bg-[#1C2537] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF4D4D]/40 focus-visible:ring-inset",
-        active && "bg-[#1C2537]/80",
+        "ap-challenge-row hover:cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ap-accent)]/40 focus-visible:ring-inset",
+        active && "is-active",
       )}
     >
-      <span className="flex min-w-0 items-center gap-2 truncate text-white">
-        {solved ? <Check className="size-3.5 shrink-0 text-[#FF4D4D]" aria-hidden /> : null}
+      <span className="ap-challenge-row__title">
+        {solved ? (
+          <Check className="size-3.5 shrink-0 text-[var(--ap-accent)]" aria-hidden />
+        ) : null}
         <span className="truncate">{challenge.title}</span>
         {!solved && challenge.solves > 0 ? (
-          <span className="shrink-0 text-xs text-[#6B7891]">{challenge.solves} solves</span>
+          <span className="ap-challenge-row__meta">{challenge.solves} solves</span>
         ) : null}
         {solved ? (
-          <span className="shrink-0 text-xs text-[#6B7891]">
+          <span className="ap-challenge-row__meta">
             {challenge.solveTime ? `Solved in ${challenge.solveTime}` : "Solved"}
           </span>
         ) : null}
       </span>
-      <span className={cn("font-mono tabular-nums", solved ? "text-[#FF4D4D]" : "text-white")}>
+      <span
+        className={cn("ap-challenge-row__points", solved && "is-solved")}
+      >
         {challenge.currentPoints}
       </span>
-      <span className="text-sm lowercase" style={{ color: tone?.color ?? "#A4B1CD" }}>
+      <span
+        className="text-sm lowercase"
+        style={{ color: tone?.color ?? "var(--ap-text-secondary)" }}
+      >
         {difficultyLabel(challenge.difficulty)}
       </span>
-      <span className="text-right text-xs text-[#6B7891]">
+      <span className="ap-challenge-row__status">
         {solved ? "Captured" : challenge.variant === "attempted" ? "In progress" : "Not started"}
       </span>
     </button>
@@ -75,16 +82,16 @@ function TableSection({
 }) {
   const reduce = useReducedMotion();
   const [open, setOpen] = useState(true);
-  const accent = kind === "unsolved" ? "#FFAF00" : "#FF4D4D";
-
   return (
     <section className="mt-7 first:mt-0">
       <div className="flex h-9 items-end gap-3">
         <button
           type="button"
           onClick={() => setOpen((o) => !o)}
-          className="flex h-9 w-28 items-center justify-center gap-1 rounded-t-sm text-xs font-bold uppercase tracking-wide text-[#0F1520]"
-          style={{ backgroundColor: accent }}
+          className={cn(
+            "ap-section-tab",
+            kind === "unsolved" ? "is-unsolved" : "is-solved",
+          )}
           aria-expanded={open}
         >
           {kind}
@@ -93,9 +100,7 @@ function TableSection({
             aria-hidden
           />
         </button>
-        <p className="pb-1 text-[11px] font-medium uppercase tracking-[0.12em] text-[#A4B1CD]">
-          {title}
-        </p>
+        <p className="ap-section-head">{title}</p>
       </div>
       <AnimatePresence initial={false}>
         {open ? (
@@ -105,13 +110,13 @@ function TableSection({
             animate={{ height: "auto", opacity: 1 }}
             exit={reduce ? undefined : { height: 0, opacity: 0 }}
             transition={{ duration: reduce ? 0 : 0.22 }}
-            className="overflow-hidden bg-[#151C2B]"
+            className="ap-section-panel"
           >
             {challenges.length === 0 && kind === "solved" ? (
-              <div className="flex h-[180px] flex-col items-center justify-center gap-2 text-center">
-                <Frown className="size-6 text-[#A4B1CD]" aria-hidden />
-                <p className="text-sm text-[#A4B1CD]">No challenges solved yet.</p>
-                <p className="text-sm text-[#A4B1CD]">Start hacking!</p>
+              <div className="ap-empty-state flex h-[180px] flex-col items-center justify-center gap-2 text-center">
+                <Frown className="size-6" aria-hidden />
+                <p className="text-sm">No challenges solved yet.</p>
+                <p className="text-sm">Start hacking!</p>
               </div>
             ) : null}
             {challenges.map((ch) => (
@@ -153,9 +158,9 @@ export function ChallengeBoardTable({
 
   return (
     <div className="min-w-0">
-      <label className="relative mt-5 block w-full max-w-[420px]">
+      <label className="ap-search">
         <Search
-          className="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-[#6B7891]"
+          className="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2"
           aria-hidden
         />
         <input
@@ -163,7 +168,6 @@ export function ChallengeBoardTable({
           value={filters.query}
           onChange={(e) => onFiltersChange({ ...filters, query: e.target.value })}
           placeholder="Search challenges by name or category"
-          className="h-10 w-full rounded-full border border-[#2A3446] bg-transparent py-0 pl-4 pr-10 text-sm text-white outline-none transition-colors placeholder:text-[#6B7891] focus:border-[#FF4D4D] focus:ring-2 focus:ring-[#FF4D4D]/20"
         />
       </label>
 

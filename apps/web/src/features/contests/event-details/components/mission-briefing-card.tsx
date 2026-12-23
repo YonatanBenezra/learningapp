@@ -18,7 +18,7 @@ function splitRule(rule: LobbyRule): { title: string; description: string } {
 export function MissionBriefingCard({ rules }: { rules: LobbyRule[] }) {
   return (
     <section
-      className="lp-event-sunken mt-7 overflow-hidden rounded-[10px] border"
+      className="lp-event-sunken mt-8 overflow-hidden rounded-xl border"
       aria-labelledby="mission-briefing-heading"
     >
       <div className="flex h-10 items-center justify-between border-b border-[var(--evt-border)] bg-[var(--evt-mission-header)] px-4">

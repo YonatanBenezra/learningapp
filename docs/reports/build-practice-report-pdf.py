@@ -214,16 +214,7 @@ def main():
         )
     )
 
-    s.append(Paragraph("4. Agent track (1)", styles["SecH1"]))
-    s.append(
-        Paragraph(
-            "<b>Agentic Loop with Grader Stop</b> — Malformed tool calls require one recovery (corrected args) then stop; "
-            "pass verified from tool logs (no killed_loop).",
-            styles["Body"],
-        )
-    )
-
-    s.append(Paragraph("5. Method", styles["SecH1"]))
+    s.append(Paragraph("4. Method", styles["SecH1"]))
     for line in [
         "RAG phases in catalogue order; Guardrails G1→G2→G3; agent last.",
         "Submission log: change → metric → hidden pass/fail.",
@@ -232,7 +223,7 @@ def main():
     ]:
         s.append(Paragraph("• " + line, styles["Li"]))
 
-    s.append(Paragraph("6. Challenges", styles["SecH1"]))
+    s.append(Paragraph("5. Challenges", styles["SecH1"]))
     s.append(
         table(
             [
@@ -249,9 +240,9 @@ def main():
     )
 
     s.append(PageBreak())
-    s.append(Paragraph("7. What I learned from solving the problems", styles["SecH1"]))
+    s.append(Paragraph("6. What I learned from solving the problems", styles["SecH1"]))
 
-    s.append(Paragraph("7.1 RAG track", styles["Body"]))
+    s.append(Paragraph("6.1 RAG track", styles["Body"]))
     s.append(
         table(
             [
@@ -282,7 +273,7 @@ def main():
     )
     s.append(Spacer(1, 8))
 
-    s.append(Paragraph("7.2 Guardrails track", styles["Body"]))
+    s.append(Paragraph("6.2 Guardrails track", styles["Body"]))
     s.append(
         table(
             [
@@ -309,20 +300,19 @@ def main():
     )
     s.append(Spacer(1, 8))
 
-    s.append(Paragraph("7.3 Agent & process", styles["Body"]))
+    s.append(Paragraph("6.3 Process", styles["Body"]))
     for line in [
-        "<b>Agent:</b> Recover once with different tool args, then stop; grades from tool logs, not prose.",
         "<b>Process:</b> Class A gates are the spec; failing-case snippets beat generic tips.",
         "<b>Habit:</b> Submission log (change → metric → pass/fail) on Hard problems.",
         "<b>Reviews:</b> Full catalogue = map of skills (chunking through Wilson gates) with concrete examples.",
     ]:
         s.append(Paragraph("• " + line, styles["Li"]))
 
-    s.append(Paragraph("8. Conclusion", styles["SecH1"]))
+    s.append(Paragraph("7. Conclusion", styles["SecH1"]))
     s.append(
         Paragraph(
             "I completed all 30 published AI Warss problems. The catalogue covers retrieval engineering, generation "
-            "policy, eval discipline, offensive and defensive LLM security, and agent loop recovery. The learnings "
+            "policy, eval discipline, and offensive and defensive LLM security. The learnings "
             "above are what I would apply on the next production RAG or agent launch.",
             styles["Body"],
         )

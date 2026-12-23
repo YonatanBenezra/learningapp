@@ -317,23 +317,14 @@ function RankingTableRow({
   youRail?: boolean;
 }) {
   const reduceMotion = useReducedMotion();
+  const rowClass = `lp-lb-table-row${row.isYou ? " lp-lb-table-row--you" : ""}${
+    stickyYou ? " lp-lb-table-row--you-sticky" : ""
+  }${flash === "up" ? " lp-lb-table-row--flash-up" : ""}${
+    flash === "down" ? " lp-lb-table-row--flash-down" : ""
+  }`;
 
-  return (
-    <motion.div
-      layout={!reduceMotion}
-      transition={{ type: "spring", stiffness: 380, damping: 32, duration: reduceMotion ? 0 : 0.35 }}
-      initial={{ opacity: reduceMotion ? 1 : 0, y: reduceMotion ? 0 : 8 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, y: -6 }}
-    >
-      <Link
-        href={routes.profile(row.id)}
-        className={`lp-lb-table-row${row.isYou ? " lp-lb-table-row--you" : ""}${
-          stickyYou ? " lp-lb-table-row--you-sticky" : ""
-        }${flash === "up" ? " lp-lb-table-row--flash-up" : ""}${
-          flash === "down" ? " lp-lb-table-row--flash-down" : ""
-        }`}
-      >
+  const rowBody = (
+    <>
         <div className="lp-lb-rank-cell">
           <RankTrendArrow trend={row.trend} />
           <span className={`lp-lb-col-rank${row.isYou ? " lp-lb-col-rank--you" : ""}`}>
@@ -367,7 +358,24 @@ function RankingTableRow({
         <StatCell>{row.recent.toLocaleString("en-US")}</StatCell>
         <StatCell>{row.spent > 0 ? `−${row.spent.toLocaleString("en-US")}` : "0"}</StatCell>
         <StatCell>{row.streakDays > 0 ? `${row.streakDays}d` : "—"}</StatCell>
-      </Link>
+    </>
+  );
+
+  return (
+    <motion.div
+      layout={!reduceMotion}
+      transition={{ type: "spring", stiffness: 380, damping: 32, duration: reduceMotion ? 0 : 0.35 }}
+      initial={{ opacity: reduceMotion ? 1 : 0, y: reduceMotion ? 0 : 8 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, y: -6 }}
+    >
+      {row.isYou ? (
+        <Link href={routes.dashboardProfile} className={rowClass}>
+          {rowBody}
+        </Link>
+      ) : (
+        <div className={rowClass}>{rowBody}</div>
+      )}
     </motion.div>
   );
 }
@@ -384,6 +392,67 @@ function PodiumCard({
   const reduceMotion = useReducedMotion();
   const isFirst = learner.rank === 1;
   const ratingDisplay = useCountUp(learner.rating, delay + 0.15, 1000, true);
+
+  const linkBody = (
+    <>
+      <div className="lp-lb-podium-top">
+        <div className="lp-lb-podium-avatar-wrap">
+          <span
+            className={`lp-lb-podium-avatar ${isFirst ? "lp-lb-podium-avatar--60 lp-lb-podium-avatar--first" : `lp-lb-podium-avatar--52 ${avatarClass(learner.tone)}`}`}
+          >
+            {learner.initials}
+          </span>
+          <motion.span
+            className={`lp-lb-podium-medal lp-lb-podium-medal--${learner.rank}`}
+            initial={{ scale: reduceMotion ? 1 : isFirst ? 0.6 : 0.85, opacity: reduceMotion ? 1 : 0 }}
+            animate={{ scale: 1, opacity: 1 }}
+            transition={
+              isFirst && !reduceMotion
+                ? { type: "spring", stiffness: 420, damping: 14, delay: delay + 0.25 }
+                : { duration: 0.35, delay: delay + 0.15 }
+            }
+          >
+            {learner.rank}
+          </motion.span>
+        </div>
+        <div className="lp-lb-podium-identity">
+          <div className="lp-lb-learner-name-row">
+            <p className="lp-lb-podium-name">{learner.name}</p>
+            {isYou ? <span className="lp-lb-you-chip">YOU</span> : null}
+          </div>
+          <p className="lp-lb-podium-handle">
+            {learner.handle} · {rankTitleFromRating(learner.rating)}
+          </p>
+        </div>
+        {isFirst ? (
+          <span className="lp-lb-podium-rank-chip">♛ #1</span>
+        ) : (
+          <span className="lp-lb-podium-rank-label">#{learner.rank}</span>
+        )}
+      </div>
+      <div className="lp-lb-podium-rating-wrap">
+        <p className="lp-lb-podium-rating-kicker">Rating</p>
+        <p className="lp-lb-podium-rating-val">{ratingDisplay}</p>
+      </div>
+      <div className="lp-lb-podium-stats">
+        <div className="lp-lb-podium-stat-cell">
+          <span className="lp-lb-podium-stat-label">Solves</span>
+          <span className="lp-lb-podium-stat-val">{learner.solves}</span>
+        </div>
+        <div className="lp-lb-podium-stat-cell">
+          <span className="lp-lb-podium-stat-label">Recent</span>
+          <span className="lp-lb-podium-stat-val">{learner.recent}</span>
+        </div>
+        <div className="lp-lb-podium-stat-cell">
+          <span className="lp-lb-podium-stat-label">Streak</span>
+          <span className="lp-lb-podium-stat-val">
+            {learner.streakDays > 0 ? `${learner.streakDays}d` : "—"}
+          </span>
+        </div>
+      </div>
+      <PodiumStrongestIn tracks={learner.strongestTracks} />
+    </>
+  );
 
   return (
     <motion.article
@@ -404,64 +473,13 @@ function PodiumCard({
           transition={{ delay: delay + 0.1, duration: 0.6, ease: E }}
         />
       ) : null}
-      <Link href={routes.profile(learner.id)} className="lp-lb-podium-link">
-        <div className="lp-lb-podium-top">
-          <div className="lp-lb-podium-avatar-wrap">
-            <span
-              className={`lp-lb-podium-avatar ${isFirst ? "lp-lb-podium-avatar--60 lp-lb-podium-avatar--first" : `lp-lb-podium-avatar--52 ${avatarClass(learner.tone)}`}`}
-            >
-              {learner.initials}
-            </span>
-            <motion.span
-              className={`lp-lb-podium-medal lp-lb-podium-medal--${learner.rank}`}
-              initial={{ scale: reduceMotion ? 1 : isFirst ? 0.6 : 0.85, opacity: reduceMotion ? 1 : 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              transition={
-                isFirst && !reduceMotion
-                  ? { type: "spring", stiffness: 420, damping: 14, delay: delay + 0.25 }
-                  : { duration: 0.35, delay: delay + 0.15 }
-              }
-            >
-              {learner.rank}
-            </motion.span>
-          </div>
-          <div className="lp-lb-podium-identity">
-            <div className="lp-lb-learner-name-row">
-              <p className="lp-lb-podium-name">{learner.name}</p>
-              {isYou ? <span className="lp-lb-you-chip">YOU</span> : null}
-            </div>
-            <p className="lp-lb-podium-handle">
-              {learner.handle} · {rankTitleFromRating(learner.rating)}
-            </p>
-          </div>
-          {isFirst ? (
-            <span className="lp-lb-podium-rank-chip">♛ #1</span>
-          ) : (
-            <span className="lp-lb-podium-rank-label">#{learner.rank}</span>
-          )}
-        </div>
-        <div className="lp-lb-podium-rating-wrap">
-          <p className="lp-lb-podium-rating-kicker">Rating</p>
-          <p className="lp-lb-podium-rating-val">{ratingDisplay}</p>
-        </div>
-        <div className="lp-lb-podium-stats">
-          <div className="lp-lb-podium-stat-cell">
-            <span className="lp-lb-podium-stat-label">Solves</span>
-            <span className="lp-lb-podium-stat-val">{learner.solves}</span>
-          </div>
-          <div className="lp-lb-podium-stat-cell">
-            <span className="lp-lb-podium-stat-label">Recent</span>
-            <span className="lp-lb-podium-stat-val">{learner.recent}</span>
-          </div>
-          <div className="lp-lb-podium-stat-cell">
-            <span className="lp-lb-podium-stat-label">Streak</span>
-            <span className="lp-lb-podium-stat-val">
-              {learner.streakDays > 0 ? `${learner.streakDays}d` : "—"}
-            </span>
-          </div>
-        </div>
-        <PodiumStrongestIn tracks={learner.strongestTracks} />
-      </Link>
+      {isYou ? (
+        <Link href={routes.dashboardProfile} className="lp-lb-podium-link">
+          {linkBody}
+        </Link>
+      ) : (
+        <div className="lp-lb-podium-link">{linkBody}</div>
+      )}
     </motion.article>
   );
 }

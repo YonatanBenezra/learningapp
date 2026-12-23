@@ -58,12 +58,7 @@ export function CountdownPill({
 
   if (ended) {
     return (
-      <span
-        className={cn(
-          "inline-flex items-center rounded-full border border-[#2A3446] px-5 py-2 text-[13px] text-[#6B7891]",
-          className,
-        )}
-      >
+      <span className={cn("ap-countdown ap-countdown--ended", className)}>
         Event ended
       </span>
     );
@@ -75,8 +70,8 @@ export function CountdownPill({
     return (
       <span
         className={cn(
-          "inline-flex items-center rounded-full border border-[#2A3446] px-3 py-1.5 font-mono text-xs tabular-nums",
-          formatted.urgent ? "text-[#FF5A5F]" : "text-[#A4B1CD]",
+          "ap-countdown ap-countdown--compact font-mono text-xs tabular-nums",
+          formatted.urgent && "is-urgent",
           className,
         )}
       >
@@ -88,26 +83,21 @@ export function CountdownPill({
   const bits = ("bits" in formatted ? formatted.bits : []) ?? [];
 
   return (
-    <span
-      className={cn(
-        "inline-flex max-w-full flex-wrap items-center rounded-full border border-[#2A3446] py-2 pl-5 pr-4 text-[13px] text-[#A4B1CD]",
-        className,
-      )}
-    >
-      <span className="shrink-0 text-[#6B7891]">Ends in</span>
+    <span className={cn("ap-countdown", className)}>
+      <span className="ap-countdown__label shrink-0">Ends in</span>
       {bits.map((b, i) => (
         <span key={i} className="inline-flex items-center">
           <CountdownDivider />
           <span className="whitespace-nowrap px-3">
             <span
               className={cn(
-                "font-mono text-[13px] font-bold tabular-nums",
-                formatted.urgent ? "text-[#FF5A5F]" : "text-white",
+                "ap-countdown__value font-mono text-[13px] font-bold tabular-nums",
+                formatted.urgent && "is-urgent",
               )}
             >
               {b.v}
             </span>{" "}
-            <span className="text-[13px] text-[#A4B1CD]">{b.u}</span>
+            <span className="text-[13px] text-[var(--ap-text-secondary)]">{b.u}</span>
           </span>
         </span>
       ))}
@@ -116,5 +106,5 @@ export function CountdownPill({
 }
 
 function CountdownDivider() {
-  return <span className="h-4 w-px shrink-0 bg-[#2A3446]" aria-hidden />;
+  return <span className="ap-countdown__divider" aria-hidden />;
 }

@@ -44,7 +44,10 @@ export function EventTabs({
   );
 
   return (
-    <nav className="lp-event-divide mt-10 flex gap-7 overflow-x-auto border-b pb-px" aria-label="Event sections">
+    <nav
+      className="lp-event-divide -mx-[var(--evt-page-gutter)] mt-10 flex gap-8 overflow-x-auto border-b px-[var(--evt-page-gutter)] pb-px"
+      aria-label="Event sections"
+    >
       {TABS.map((tab) => {
         const isActive = active === tab.id;
         const count =

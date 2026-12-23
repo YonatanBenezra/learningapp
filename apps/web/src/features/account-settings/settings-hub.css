@@ -16,7 +16,7 @@
 }
 
 html[data-theme="light"] .lp-dash-htb-workspace.lp-dash-shell .lp-stg-page {
-  --stg-border: #e2e8f0;
+  --stg-border: color-mix(in srgb, var(--lp-border-subtle, #e6e3dc) 72%, transparent);
   --stg-surface: #ffffff;
 }
 

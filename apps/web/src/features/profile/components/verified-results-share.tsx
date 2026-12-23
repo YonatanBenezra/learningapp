@@ -18,20 +18,11 @@ function formatWhen(value: string) {
   }).format(date);
 }
 
-type VerifiedResultsShareProps = {
-  profileSlug: string | null;
-  profilePublished: boolean;
-};
-
-export function VerifiedResultsShare({
-  profileSlug,
-  profilePublished,
-}: VerifiedResultsShareProps) {
+export function VerifiedResultsShare() {
   const [results, setResults] = useState<OwnedSignedResult[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [pendingId, setPendingId] = useState<string | null>(null);
-  const [copied, setCopied] = useState<"report" | "profile" | null>(null);
 
   useEffect(() => {
     let cancelled = false;
@@ -76,20 +67,6 @@ export function VerifiedResultsShare({
     }
   }
 
-  async function copyLink(kind: "report" | "profile") {
-    if (!profileSlug) {
-      return;
-    }
-    const path =
-      kind === "report"
-        ? routes.profileReport(profileSlug)
-        : routes.profile(profileSlug);
-    const url = `${window.location.origin}${path}`;
-    await navigator.clipboard.writeText(url);
-    setCopied(kind);
-    window.setTimeout(() => setCopied(null), 2000);
-  }
-
   return (
     <section className="lp-acc-panel" aria-label="Verified results sharing">
       <div className="lp-acc-panel-head">
@@ -100,41 +77,16 @@ export function VerifiedResultsShare({
       </div>
 
       <p className="lp-acc-note">
-        Choose which signed results appear on your public employer profile and
-        report. Revoking share removes them from public view without invalidating
-        the credential.
+        Share a signed result with a verify link when you are ready. Each result has its own
+        verification page — no public profile page is required.
       </p>
-
-      {profilePublished && profileSlug ? (
-        <div className="lp-acc-actions lp-acc-actions--inline">
-          <button
-            type="button"
-            className="lp-acc-btn lp-acc-btn--ghost"
-            onClick={() => void copyLink("profile")}
-          >
-            {copied === "profile" ? "Copied" : "Copy profile link"}
-          </button>
-          <button
-            type="button"
-            className="lp-acc-btn lp-acc-btn--ghost"
-            onClick={() => void copyLink("report")}
-          >
-            {copied === "report" ? "Copied" : "Copy report link"}
-          </button>
-        </div>
-      ) : (
-        <p className="lp-acc-note">
-          Publish your profile before sharing employer links.
-        </p>
-      )}
 
       {loading ? <p className="lp-acc-note">Loading results…</p> : null}
       {error ? <p className="lp-acc-error">{error}</p> : null}
 
       {!loading && results.length === 0 ? (
         <p className="lp-acc-note">
-          No signed assessment results yet. Finish a verified sitting to share
-          one here.
+          No signed assessment results yet. Finish a verified sitting to manage sharing here.
         </p>
       ) : null}
 
@@ -150,6 +102,14 @@ export function VerifiedResultsShare({
                 {result.revoked ? (
                   <span className="lp-acc-result-flag">Revoked by AI Warss</span>
                 ) : null}
+                {result.shared ? (
+                  <a
+                    href={routes.verifyResult(result.id)}
+                    className="lp-acc-verify-link mt-1 inline-block text-sm font-medium text-platform-accent hover:underline"
+                  >
+                    Open verify link
+                  </a>
+                ) : null}
               </div>
               <label
                 className={`lp-acc-toggle lp-acc-toggle--compact${
@@ -163,7 +123,7 @@ export function VerifiedResultsShare({
                   onChange={() => void toggleShare(result)}
                 />
                 <span>
-                  <strong>Share on profile</strong>
+                  <strong>Allow verify link</strong>
                 </span>
               </label>
             </li>

@@ -47,21 +47,28 @@ function CategoryItem({
       className={cn(
         "relative flex h-10 w-full items-center gap-3 rounded-sm px-3 text-left transition-colors",
         active
-          ? "bg-[#18202F] text-white"
-          : "text-[#A4B1CD] hover:bg-[#151C2B]",
+          ? "bg-[var(--ap-surface-elevated)] text-[var(--ap-text)]"
+          : "text-[var(--ap-text-secondary)] hover:bg-[var(--ap-surface)]",
       )}
     >
       {active ? (
-        <span className="absolute left-0 top-1 bottom-1 w-0.5 rounded-sm bg-[#FF4D4D]" aria-hidden />
+        <span
+          className="absolute top-1 bottom-1 left-0 w-0.5 rounded-sm bg-[var(--ap-accent)]"
+          aria-hidden
+        />
       ) : null}
       <span className="play-category-tile flex size-6 shrink-0 items-center justify-center rounded-sm">
-        {Icon ? <Icon className="size-3.5" aria-hidden /> : <span className="size-2 rounded-sm bg-[#6B7891]" />}
+        {Icon ? (
+          <Icon className="size-3.5" aria-hidden />
+        ) : (
+          <span className="size-2 rounded-sm bg-[var(--ap-text-muted)]" />
+        )}
       </span>
       <span className="min-w-0 flex-1 truncate text-sm">{label}</span>
       <span
         className={cn(
           "font-mono text-xs tabular-nums",
-          active ? "text-[#A4B1CD]" : "text-[#6B7891]",
+          active ? "text-[var(--ap-text-secondary)]" : "text-[var(--ap-text-muted)]",
         )}
       >
         {count}

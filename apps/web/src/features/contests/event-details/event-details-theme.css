@@ -1,5 +1,7 @@
 /* CTF event details — theme tokens (default = dark arena) */
 .lp-event-details {
+  --evt-page-gutter: clamp(1.25rem, 2.8vw, 2.75rem);
+  --evt-page-max: 100%;
   --evt-bg: #0f1520;
   --evt-bg-raised: #151c2b;
   --evt-bg-sunken: #0c111b;
@@ -26,14 +28,15 @@ html[data-theme="light"] .lp-event-details {
   --evt-bg-sunken: #f8fafc;
   --evt-bg-secondary: #f1f5f9;
   --evt-bg-secondary-hover: #e2e8f0;
-  --evt-border: #e2e8f0;
-  --evt-border-soft: #cbd5e1;
-  --evt-border-hero: #e8ecf1;
+  /* Platform subtle borders — avoid slate-200 “ring” on cream */
+  --evt-border: var(--lp-border-subtle, #e6e3dc);
+  --evt-border-soft: color-mix(in srgb, var(--lp-border-strong, #d3cfc6) 55%, transparent);
+  --evt-border-hero: color-mix(in srgb, var(--evt-ink) 6%, transparent);
   --evt-ink: #0f172a;
   --evt-muted: #64748b;
   --evt-body: #475569;
   --evt-banner-bg: #ffffff;
-  --evt-banner-border: rgb(15 23 42 / 10%);
+  --evt-banner-border: color-mix(in srgb, var(--evt-ink) 6%, transparent);
   --evt-hero-dot: rgb(15 23 42 / 6%);
   --evt-badge-neutral-bg: #e2e8f0;
   --evt-mission-header: #f1f5f9;
@@ -73,6 +76,74 @@ html[data-theme="light"] .lp-event-details {
   border-color: var(--evt-border);
 }
 
+.lp-event-page-container {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--evt-page-max);
+  margin-inline: auto;
+  padding-inline: var(--evt-page-gutter);
+}
+
+.lp-event-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  border: 1px solid var(--evt-border);
+  background: color-mix(in srgb, var(--evt-bg-raised) 88%, transparent);
+  padding: 0.4rem 0.85rem 0.4rem 0.65rem;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--evt-muted);
+  transition:
+    color 0.15s ease,
+    border-color 0.15s ease,
+    background-color 0.15s ease;
+}
+
+.lp-event-back-link:hover {
+  border-color: var(--evt-border-soft);
+  background: var(--evt-bg-raised);
+  color: var(--evt-ink);
+}
+
+.lp-event-section-title {
+  font-size: 1.125rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--evt-ink);
+}
+
+.lp-event-hero-dots-grid {
+  background-image: radial-gradient(var(--evt-hero-dot) 1px, transparent 1px);
+  background-size: 22px 22px;
+  mask-image: radial-gradient(ellipse 80% 70% at 70% 40%, #000 20%, transparent 72%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 70% 40%, #000 20%, transparent 72%);
+}
+
+.lp-event-details .lp-event-skel {
+  background-color: color-mix(in srgb, var(--evt-muted) 14%, var(--evt-bg-sunken));
+}
+
+html[data-theme="light"] .lp-event-details .lp-event-skel {
+  background-color: color-mix(in srgb, var(--evt-border) 85%, var(--evt-bg-raised));
+}
+
+html[data-theme="light"] .lp-event-details .lp-event-divide {
+  border-color: color-mix(in srgb, var(--evt-border) 65%, transparent);
+}
+
+html[data-theme="light"] .lp-event-details .lp-event-surface {
+  border-color: color-mix(in srgb, var(--evt-border) 70%, transparent);
+}
+
+html[data-theme="light"] .lp-event-details .lp-event-surface--elevated {
+  border-color: color-mix(in srgb, var(--evt-border) 55%, transparent);
+  box-shadow:
+    0 1px 2px rgb(15 23 42 / 3%),
+    0 8px 24px -20px rgb(15 23 42 / 8%);
+}
+
 html[data-theme="light"] .lp-event-details .lp-event-hero-glow {
   opacity: 0.35;
 }
@@ -84,9 +155,7 @@ html[data-theme="light"] .lp-event-details .lp-event-hero-dots {
 html[data-theme="light"] .lp-event-details .lp-event-banner-card {
   border-color: var(--evt-banner-border);
   background-color: var(--evt-banner-bg);
-  box-shadow:
-    0 24px 48px -28px rgb(15 23 42 / 18%),
-    0 0 0 1px rgb(15 23 42 / 4%);
+  box-shadow: 0 20px 48px -32px rgb(15 23 42 / 14%);
 }
 
 html[data-theme="light"] .lp-event-details .lp-event-banner-card .lp-event-banner-title,
@@ -114,6 +183,6 @@ html[data-theme="light"] .lp-event-details .lp-event-status-ended {
   padding: 0;
 }
 
-html[data-theme="light"] .lp-dash-htb-workspace.lp-dash-shell .lp-dash-content-panel:has(.lp-event-details) {
-  background: var(--evt-bg, #f6f5f2);
+.lp-dash-htb-workspace.lp-dash-shell:has(.lp-event-details) .lp-event-details {
+  --evt-page-gutter: clamp(1.25rem, 3.2vw, 3rem);
 }

@@ -98,7 +98,7 @@ function BannerInner({
   uid: string;
 }) {
   return (
-    <div className="lp-event-banner-card group relative h-[300px] w-full overflow-hidden rounded-[24px] border bg-[var(--evt-banner-bg)] shadow-[0_40px_90px_-30px_rgba(0,0,0,0.9),0_0_80px_-30px_rgba(255,77,77,0.35)] transition-transform duration-150 hover:-translate-y-1">
+    <div className="lp-event-banner-card group relative h-[280px] w-full overflow-hidden rounded-[24px] border bg-[var(--evt-banner-bg)] shadow-[0_40px_90px_-30px_rgba(0,0,0,0.9),0_0_80px_-30px_rgba(255,77,77,0.35)] transition-transform duration-150 hover:-translate-y-1 sm:h-[320px] xl:h-[340px]">
       <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#FF4D4D] to-transparent opacity-70" aria-hidden />
       <div
         className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#5C8A00] via-[#7FB800]/70 to-transparent"

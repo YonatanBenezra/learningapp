@@ -26,6 +26,7 @@ import {
   scoringBannerMessage,
   scoringClosed,
 } from "./play-contest-phase";
+import "./arena-play-theme.css";
 import "./play-category-sidebar.css";
 import "./play-dashboard.css";
 import "./play-htb.css";
@@ -134,19 +135,19 @@ export function EventPlay({ initial }: { initial: ContestDetail }) {
   );
 
   return (
-    <div className="arena-play min-h-full bg-[#0F1520] pb-10 text-[#A4B1CD]">
+    <div className="arena-play ap-page min-h-full pb-10">
       {personalOver ? (
-        <p className="border-b border-[#232C3D] bg-[#151C2B] py-2 text-center text-xs text-[#6B7891]">
+        <p className="ap-banner border-b py-2 text-center text-xs">
           Your personal timer has ended — challenges may still be open for capture.
         </p>
       ) : null}
 
       {scoringBanner ? (
-        <div className="border-b border-[#232C3D] bg-[#0F1520]/90">
-          <div className="lp-play-container px-6 py-2 text-xs leading-relaxed text-[#6B7891]">
+        <div className="ap-banner ap-banner--scoring border-b">
+          <div className="lp-play-container px-6 py-2 text-xs leading-relaxed">
             {scoringBanner}{" "}
             {virtualHref ? (
-              <Link href={virtualHref} className="font-medium text-[#FF4D4D] hover:underline">
+              <Link href={virtualHref} className="ap-link-accent">
                 Virtual practice
               </Link>
             ) : null}
@@ -194,7 +195,7 @@ export function EventPlay({ initial }: { initial: ContestDetail }) {
 
         <button
           type="button"
-          className="fixed bottom-4 right-4 z-30 flex size-12 items-center justify-center rounded-full border border-[#2A3446] bg-[#151C2B] text-white shadow-lg xl:hidden"
+          className="ap-fab fixed bottom-4 right-4 z-30 flex size-12 items-center justify-center rounded-full xl:hidden"
           aria-label="Open activity panel"
           onClick={() => setRailSheetOpen(true)}
         >

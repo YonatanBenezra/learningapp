@@ -8,11 +8,13 @@ import {
   filterPracticeProblems,
   practiceTabCounts,
 } from "@/features/practice-hub/filter-problems";
+import { CatalogLayoutToggle } from "@/components/layout/catalog-layout-toggle";
 import { ProblemGrid } from "@/features/practice-hub/components/problem-grid";
 import { ProblemSearch } from "@/features/practice-hub/components/problem-search";
+import { ProblemTable } from "@/features/practice-hub/components/problem-table";
 import { ProblemTabs } from "@/features/practice-hub/components/problem-tabs";
 import { usePracticeProblems } from "@/features/practice-hub/use-practice-problems";
-import type { PracticeTab } from "@/features/practice-hub/types";
+import type { PracticeLayoutView, PracticeTab } from "@/features/practice-hub/types";
 
 const TAB_IDS: PracticeTab[] = ["all", "rag", "guardrails", "agent", "todo", "solved"];
 
@@ -21,6 +23,10 @@ function parseTab(raw: string | null): PracticeTab {
     return raw as PracticeTab;
   }
   return "all";
+}
+
+function parseLayout(raw: string | null): PracticeLayoutView {
+  return raw === "table" ? "table" : "grid";
 }
 
 const SEARCH_PLACEHOLDER: Record<PracticeTab, string> = {
@@ -36,6 +42,7 @@ export function PracticeHubView() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const tab = parseTab(searchParams.get("tab"));
+  const layout = parseLayout(searchParams.get("view"));
   const [query, setQuery] = useState(() => searchParams.get("q")?.trim() ?? "");
   const { user: sessionUser, resolved: sessionResolved } = useAuthSession();
   const { problems, error, loading } = usePracticeProblems();
@@ -53,6 +60,19 @@ export function PracticeHubView() {
       params.set("tab", next);
       router.replace(`?${params.toString()}`, { scroll: false });
       setQuery("");
+    },
+    [router, searchParams],
+  );
+
+  const setLayout = useCallback(
+    (next: PracticeLayoutView) => {
+      const params = new URLSearchParams(searchParams.toString());
+      if (next === "grid") {
+        params.delete("view");
+      } else {
+        params.set("view", next);
+      }
+      router.replace(`?${params.toString()}`, { scroll: false });
     },
     [router, searchParams],
   );
@@ -81,11 +101,16 @@ export function PracticeHubView() {
         <div className="min-w-0 shrink overflow-hidden">
           <ProblemTabs tab={tab} counts={tabCounts ?? undefined} onTab={setTab} />
         </div>
-        <div className="ml-auto shrink-0">
+        <div className="ml-auto flex shrink-0 items-center gap-2">
           <ProblemSearch
             value={query}
             onChange={setQuery}
             placeholder={SEARCH_PLACEHOLDER[tab]}
+          />
+          <CatalogLayoutToggle
+            view={layout}
+            onChange={setLayout}
+            label="Practice catalog layout"
           />
         </div>
       </div>
@@ -93,6 +118,8 @@ export function PracticeHubView() {
         <p className="py-16 text-center text-sm text-platform-muted">
           Could not load problems. Check the API and refresh.
         </p>
+      ) : layout === "table" ? (
+        <ProblemTable problems={filtered} />
       ) : (
         <ProblemGrid problems={filtered} />
       )}

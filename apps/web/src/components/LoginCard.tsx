@@ -67,7 +67,7 @@ function LoginCardInner() {
         heroBody="Train agents, capture flags, and climb the ranks on the AI Warss platform."
         onSubmit={onSubmit}
       >
-        <Link href={routes.signIn} className="mb-8 inline-flex w-fit scale-110 origin-left" aria-label="AI Warss home">
+        <Link href={routes.signIn} className="lp-auth-card-logo mb-8 inline-flex w-fit" aria-label="AI Warss home">
           <AiWarssLogo size="md" showWordmark />
         </Link>
 

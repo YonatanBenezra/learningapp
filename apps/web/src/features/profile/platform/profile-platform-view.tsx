@@ -140,22 +140,6 @@ export function ProfilePlatformView() {
     }
   };
 
-  const onPublish = async () => {
-    if (!data || previewFilled) return;
-    setPending(true);
-    try {
-      const slug = data.settings.slug ?? data.username;
-      await authApi.updateProfile({
-        displayName: data.name,
-        slug,
-        enabled: true,
-      });
-      await load();
-    } finally {
-      setPending(false);
-    }
-  };
-
   if (error === "auth") {
     return (
       <main className="lp-dash-figma-main lp-pf-page">
@@ -193,12 +177,7 @@ export function ProfilePlatformView() {
   return (
     <Fragment>
       <main className="lp-dash-figma-main lp-pf-page lp-hub-page !gap-5 !pb-24 !pt-6 text-platform-text">
-        <ProfileHeader
-          data={data}
-          onEdit={() => setEditOpen(true)}
-          onPublish={onPublish}
-          publishPending={pending}
-        />
+        <ProfileHeader data={data} onEdit={() => setEditOpen(true)} />
 
         <ProfileQuickStats
           rank={data.rank}

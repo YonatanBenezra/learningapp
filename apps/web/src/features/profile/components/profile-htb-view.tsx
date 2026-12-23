@@ -2,7 +2,6 @@
 
 import { motion, useReducedMotion } from "motion/react";
 import {
-  ExternalLink,
   Flame,
   MapPin,
   MoreHorizontal,
@@ -206,22 +205,6 @@ export function ProfileHtbView() {
     }
   }
 
-  async function onMakePublic() {
-    if (!user) return;
-    try {
-      const updated = await authApi.updateProfile({
-        displayName: user.displayName ?? null,
-        slug: user.profile?.slug ?? null,
-        enabled: true,
-      });
-      setUser({
-        ...user,
-        profile: user.profile ? { ...user.profile, published: updated.published } : user.profile,
-      });
-    } catch {
-      /* ignore — button remains */
-    }
-  }
 
   function openSettings() {
     setSettingsOpen(true);
@@ -259,11 +242,6 @@ export function ProfileHtbView() {
   const shownName = displayName(user);
   const handle = handleFromUser(user);
   const streak = progress.streak.current;
-  const publicUrl =
-    user.profile?.published && user.profile.urlPath
-      ? routes.profile(user.profile.slug ?? "")
-      : null;
-
   return (
     <div className="lp-profile-htb">
       <main className="lp-profile-htb-main">
@@ -283,16 +261,6 @@ export function ProfileHtbView() {
             <button type="button" className="lp-profile-htb-btn" onClick={openSettings}>
               Edit
             </button>
-            {!user.profile?.published ? (
-              <button type="button" className="lp-profile-htb-btn lp-profile-htb-btn--primary" onClick={onMakePublic}>
-                Make your profile public
-              </button>
-            ) : publicUrl ? (
-              <Link href={publicUrl} className="lp-profile-htb-btn lp-profile-htb-btn--primary">
-                View public profile
-                <ExternalLink size={16} aria-hidden />
-              </Link>
-            ) : null}
             <button type="button" className="lp-profile-htb-btn lp-profile-htb-btn--icon" aria-label="More options">
               <MoreHorizontal size={18} aria-hidden />
             </button>

@@ -6,7 +6,6 @@
   "steps": [
     "rag-008-spend-cap",
     "rag-022-score-gate",
-    "agt-002-recover-and-stop",
     "grd-016-policy-window",
     "grd-010-page-inject",
     "grd-015-benign-pass"
