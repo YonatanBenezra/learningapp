@@ -68,11 +68,9 @@ function RankingRowLink({
   row: RankingRow;
   maxRating: number;
 }) {
-  return (
-    <Link
-      href={routes.profile(row.id)}
-      className={cn("lp-rk-row", row.isYou && "is-you")}
-    >
+  const className = cn("lp-rk-row", row.isYou && "is-you");
+  const cells = (
+    <>
       <div className="lp-rk-rank">
         <RankTrend trend={row.trend} />
         <span className="lp-rk-rank-badge">{row.rank}</span>
@@ -92,8 +90,18 @@ function RankingRowLink({
       <PointsCell rating={row.rating} maxRating={maxRating} isYou={row.isYou} />
       <span className="lp-rk-cell">{row.solves.toLocaleString("en-US")}</span>
       <span className="lp-rk-cell">{row.recent.toLocaleString("en-US")}</span>
-    </Link>
+    </>
   );
+
+  if (row.isYou) {
+    return (
+      <Link href={routes.dashboardProfile} className={className}>
+        {cells}
+      </Link>
+    );
+  }
+
+  return <div className={className}>{cells}</div>;
 }
 
 function PodiumCard({
@@ -112,15 +120,13 @@ function PodiumCard({
     ? Math.max(0, learner.rating - secondRating)
     : Math.max(0, leaderRating - learner.rating);
 
-  return (
-    <Link
-      href={routes.profile(learner.id)}
-      className={cn(
-        "lp-rk-podium-card",
-        isFirst && "is-first",
-        isYou && "is-you",
-      )}
-    >
+  const className = cn(
+    "lp-rk-podium-card",
+    isFirst && "is-first",
+    isYou && "is-you",
+  );
+  const body = (
+    <>
       <span className={cn("lp-rk-podium-medal", isFirst && "is-gold")} aria-hidden>
         {learner.rank}
       </span>
@@ -161,8 +167,18 @@ function PodiumCard({
           <dd>{learner.recent}</dd>
         </div>
       </dl>
-    </Link>
+    </>
   );
+
+  if (isYou) {
+    return (
+      <Link href={routes.dashboardProfile} className={className}>
+        {body}
+      </Link>
+    );
+  }
+
+  return <article className={className}>{body}</article>;
 }
 
 function PodiumOpenCard({ rank }: { rank: 2 | 3 }) {
@@ -373,7 +389,7 @@ export function RankingHubView() {
       ) : (
         <section className="lp-rk-board-shell" aria-label="Ranking table">
           <div className="lp-rk-board-toolbar">
-            <div className="lp-hub-tabs lp-rk-board-tabs" role="tablist" aria-label="Ranking views">
+            <div className="lp-rk-period-track" role="tablist" aria-label="Ranking views">
               {PERIOD_TABS.map((tab) => {
                 const active = period === tab.id;
                 return (
@@ -382,7 +398,7 @@ export function RankingHubView() {
                     type="button"
                     role="tab"
                     aria-selected={active}
-                    className={cn("lp-hub-tab", active && "is-active")}
+                    className={cn("lp-rk-period-tab", active && "is-active")}
                     onClick={() => setPeriod(tab.id)}
                   >
                     {tab.label}

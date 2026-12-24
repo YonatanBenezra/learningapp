@@ -32,11 +32,6 @@ export function RootNav() {
     return null;
   }
 
-  /** Public profiles (`/u/:slug`) use {@link DashboardHtbShell} chrome only — hide global marketing nav. */
-  if (pathname === "/u" || pathname.startsWith("/u/")) {
-    return null;
-  }
-
   /* Signed-in app pages draw the app navbar in their own layout (DashboardHtbShell). */
   if (
     pathname === routes.dashboard ||

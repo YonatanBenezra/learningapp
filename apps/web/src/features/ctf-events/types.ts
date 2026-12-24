@@ -1,4 +1,8 @@
+import type { CatalogLayoutView } from "@/components/layout/catalog-layout-toggle";
+
 export type CtfEventTab = "live" | "upcoming" | "joined" | "past";
+
+export type CtfLayoutView = CatalogLayoutView;
 
 export type CtfEventBadge = "featured" | "mcp";
 

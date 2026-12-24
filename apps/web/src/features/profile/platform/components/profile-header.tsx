@@ -1,8 +1,8 @@
 "use client";
 
-import { Copy, Pencil } from "lucide-react";
+import { Pencil } from "lucide-react";
 import Link from "next/link";
-import { useCallback, useState, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import { routes } from "@/config/routes";
 import type { ProfileWorkspace } from "@/features/profile/platform/types";
 import { cn } from "@/lib/utils";
@@ -10,8 +10,6 @@ import { cn } from "@/lib/utils";
 type ProfileHeaderProps = {
   data: ProfileWorkspace;
   onEdit: () => void;
-  onPublish: () => void;
-  publishPending?: boolean;
 };
 
 function initials(name: string) {
@@ -20,28 +18,11 @@ function initials(name: string) {
   return name.slice(0, 2).toUpperCase();
 }
 
-export function ProfileHeader({ data, onEdit, onPublish, publishPending }: ProfileHeaderProps) {
-  const publicHref = data.settings.urlPath;
-  const [copied, setCopied] = useState(false);
-
+export function ProfileHeader({ data, onEdit }: ProfileHeaderProps) {
   const jobTitle = data.accountSettings?.jobTitle?.trim() ?? "";
   const country = data.country?.trim() ?? "";
   const xpRemaining = Math.max(0, data.xpToNext - data.xp);
   const xpPct = data.xpToNext > 0 ? Math.min(100, (data.xp / data.xpToNext) * 100) : 0;
-
-  const onCopyLink = useCallback(async () => {
-    if (typeof window === "undefined") return;
-    const url = publicHref
-      ? `${window.location.origin}${publicHref}`
-      : window.location.href;
-    try {
-      await navigator.clipboard.writeText(url);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 2000);
-    } catch {
-      /* ignore */
-    }
-  }, [publicHref]);
 
   const metaParts: ReactNode[] = [
     <span key="user" style={{ fontFamily: "var(--font-roboto-mono)" }}>
@@ -82,14 +63,7 @@ export function ProfileHeader({ data, onEdit, onPublish, publishPending }: Profi
         <div className="lp-pf-hero-main">
           <div className="lp-pf-hero-name-row">
             <h1>{data.name}</h1>
-            <span
-              className={cn(
-                "lp-pf-status",
-                data.published ? "is-public" : "is-private",
-              )}
-            >
-              {data.published ? "Public profile" : "Private — only you"}
-            </span>
+            <span className="lp-pf-status is-private">Only you</span>
           </div>
           <p className="lp-pf-hero-meta">
             {metaParts.map((part, index) => (
@@ -110,31 +84,6 @@ export function ProfileHeader({ data, onEdit, onPublish, publishPending }: Profi
             <Pencil className="size-4" strokeWidth={2.25} aria-hidden />
             Edit profile
           </button>
-          <button
-            type="button"
-            onClick={() => void onCopyLink()}
-            className="inline-flex h-10 items-center gap-2 rounded-lg border border-platform-border bg-platform-input px-3.5 text-sm font-semibold text-platform-text transition-colors hover:bg-platform-card-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-platform-accent"
-          >
-            <Copy className="size-4" strokeWidth={2.25} aria-hidden />
-            {copied ? "Copied" : "Copy link"}
-          </button>
-          {!data.published ? (
-            <button
-              type="button"
-              disabled={publishPending}
-              onClick={onPublish}
-              className="inline-flex h-10 items-center rounded-lg bg-platform-accent px-4 text-sm font-bold text-platform-accent-on transition-[opacity,filter] hover:brightness-105 disabled:opacity-60"
-            >
-              Make public
-            </button>
-          ) : publicHref ? (
-            <Link
-              href={publicHref}
-              className="inline-flex h-10 items-center rounded-lg bg-platform-accent px-4 text-sm font-bold text-platform-accent-on transition-[filter] hover:brightness-105"
-            >
-              View public profile
-            </Link>
-          ) : null}
         </div>
       </div>
 
@@ -215,10 +164,7 @@ export function PlatformCard({
   id?: string;
 }) {
   return (
-    <section
-      id={id}
-      className={cn("lp-pf-surface", className)}
-    >
+    <section id={id} className={cn("lp-pf-surface", className)}>
       {title ? (
         <div className="lp-pf-card-head">
           <h2>{title}</h2>

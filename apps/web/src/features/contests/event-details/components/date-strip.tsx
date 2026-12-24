@@ -24,7 +24,7 @@ function Cell({ label, children }: { label: string; children: React.ReactNode })
 
 export function DateStrip({ startAt, endAt, closesAt, window }: DateStripProps) {
   return (
-    <div className="lp-event-surface inline-flex max-w-full flex-col overflow-hidden rounded-[10px] border bg-[color-mix(in_srgb,var(--evt-bg-raised)_92%,transparent)] sm:flex-row sm:divide-x sm:divide-[var(--evt-border)]">
+    <div className="lp-event-surface lp-event-surface--elevated inline-flex w-full max-w-3xl flex-col overflow-hidden rounded-xl border bg-[color-mix(in_srgb,var(--evt-bg-raised)_92%,transparent)] sm:flex-row sm:divide-x sm:divide-[var(--evt-border)]">
       <Cell label="Starts">
         <p
           className="lp-event-ink flex items-center gap-2 text-sm font-semibold"

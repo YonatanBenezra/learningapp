@@ -12,7 +12,7 @@ const ICONS = {
 export function EventStatsStrip({ cells }: { cells: EventStatCell[] }) {
   return (
       <section
-        className="lp-event-surface lp-event-divide mt-7 grid grid-cols-2 divide-y overflow-hidden rounded-[10px] border sm:grid-cols-3 lg:grid-cols-5 lg:divide-x lg:divide-y-0"
+        className="lp-event-surface lp-event-surface--elevated lp-event-divide mt-8 grid grid-cols-2 divide-y overflow-hidden rounded-2xl border sm:grid-cols-3 lg:grid-cols-5 lg:divide-x lg:divide-y-0"
         aria-label="Event statistics"
       >
         {cells.map((cell, i) => {
@@ -21,7 +21,7 @@ export function EventStatsStrip({ cells }: { cells: EventStatCell[] }) {
           return (
             <div
               key={cell.id}
-              className={`flex gap-3.5 p-[18px_22px] ${spanLast ? "col-span-2 sm:col-span-1 lg:col-span-1" : ""}`}
+              className={`flex gap-4 p-5 md:p-[1.35rem_1.5rem] ${spanLast ? "col-span-2 sm:col-span-1 lg:col-span-1" : ""}`}
             >
               <span
                 className="flex size-10 shrink-0 items-center justify-center rounded-md"

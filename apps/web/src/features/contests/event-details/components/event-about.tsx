@@ -8,7 +8,7 @@ type EventAboutProps = {
 export function EventAbout({ paragraphs }: EventAboutProps) {
   return (
     <section aria-labelledby="event-about-heading">
-      <h2 id="event-about-heading" className="lp-event-ink text-lg font-semibold">
+      <h2 id="event-about-heading" className="lp-event-section-title">
         About the event
       </h2>
       <div className="lp-event-body mt-5 space-y-6 text-[15px] leading-[1.7]">

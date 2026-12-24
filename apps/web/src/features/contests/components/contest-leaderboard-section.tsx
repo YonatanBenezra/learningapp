@@ -144,13 +144,7 @@ export function ContestLeaderboardSection({
                 >
                   <td>{row.rank}</td>
                   <td>
-                    {row.profileSlug ? (
-                      <Link href={routes.profile(row.profileSlug)} className="lp-link">
-                        {row.displayName}
-                      </Link>
-                    ) : (
-                      row.displayName
-                    )}
+                    {row.displayName}
                     {row.isYou ? <span className="lp-ctd-lb-you"> You</span> : null}
                   </td>
                   <td>{row.totalScore}</td>

@@ -1,0 +1,44 @@
+/**
+ * Engineering-grid design system tokens (dark, single accent).
+ * Reuse via var(--eg-*) in sections below the navbar.
+ */
+:root {
+  --eg-bg: #06040f;
+  --eg-accent: #e85002;
+  --eg-accent-hover: #cf4802;
+  --eg-text: #fafafa;
+  --eg-muted: #a3a3a3;
+  --eg-line: #292929;
+  --eg-frame: 1280px;
+  --eg-container: 1200px;
+  --eg-nav-h: 78px;
+  --eg-radius-btn: 8px;
+  --eg-radius-pill: 999px;
+}
+
+@theme inline {
+  --color-eg-bg: var(--eg-bg);
+  --color-eg-accent: var(--eg-accent);
+  --color-eg-accent-hover: var(--eg-accent-hover);
+  --color-eg-text: var(--eg-text);
+  --color-eg-muted: var(--eg-muted);
+  --color-eg-line: var(--eg-line);
+  --font-eg-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-eg-body: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+/** Centered content frame with vertical rail lines (1280px). */
+.eg-frame {
+  width: min(var(--eg-frame), 100%);
+  margin-inline: auto;
+  border-left: 1px solid var(--eg-line);
+  border-right: 1px solid var(--eg-line);
+}
+
+.eg-bracket-label::before {
+  content: "[ ";
+}
+
+.eg-bracket-label::after {
+  content: " ]";
+}

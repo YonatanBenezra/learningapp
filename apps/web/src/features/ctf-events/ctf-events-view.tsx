@@ -4,14 +4,16 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { CtfEventsSkeleton } from "@/features/ctf-events/components/ctf-events-skeleton";
 import { useAuthSession } from "@/features/auth/use-auth-session";
+import { CatalogLayoutToggle } from "@/components/layout/catalog-layout-toggle";
 import { EventGrid } from "@/features/ctf-events/components/event-grid";
 import { EventSearch } from "@/features/ctf-events/components/event-search";
+import { EventTable } from "@/features/ctf-events/components/event-table";
 import { EventTabs } from "@/features/ctf-events/components/event-tabs";
 import { filterArenaEvents } from "@/features/ctf-events/filter-events";
 import { mapArenaToCtfEvent } from "@/features/ctf-events/map-arena-to-ctf";
 import { ctfTabCounts } from "@/features/ctf-events/tab-counts";
 import { useCtfContests } from "@/features/ctf-events/use-ctf-contests";
-import type { CtfEventTab } from "@/features/ctf-events/types";
+import type { CtfEventTab, CtfLayoutView } from "@/features/ctf-events/types";
 
 const TAB_IDS: CtfEventTab[] = ["live", "upcoming", "joined", "past"];
 
@@ -20,6 +22,10 @@ function parseTab(raw: string | null): CtfEventTab {
     return raw as CtfEventTab;
   }
   return "live";
+}
+
+function parseLayout(raw: string | null): CtfLayoutView {
+  return raw === "table" ? "table" : "grid";
 }
 
 const SEARCH_PLACEHOLDER: Record<CtfEventTab, string> = {
@@ -33,6 +39,7 @@ export function CtfEventsView() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const tab = parseTab(searchParams.get("tab"));
+  const layout = parseLayout(searchParams.get("view"));
   const [query, setQuery] = useState("");
   const { user: sessionUser, resolved: sessionResolved } = useAuthSession();
   const { events: arenaEvents, apiFailed, error, loading } = useCtfContests();
@@ -50,6 +57,19 @@ export function CtfEventsView() {
       params.set("tab", next);
       router.replace(`?${params.toString()}`, { scroll: false });
       setQuery("");
+    },
+    [router, searchParams],
+  );
+
+  const setLayout = useCallback(
+    (next: CtfLayoutView) => {
+      const params = new URLSearchParams(searchParams.toString());
+      if (next === "grid") {
+        params.delete("view");
+      } else {
+        params.set("view", next);
+      }
+      router.replace(`?${params.toString()}`, { scroll: false });
     },
     [router, searchParams],
   );
@@ -78,11 +98,16 @@ export function CtfEventsView() {
         <div className="min-w-0 shrink overflow-hidden">
           <EventTabs tab={tab} counts={tabCounts ?? undefined} onTab={setTab} />
         </div>
-        <div className="ml-auto shrink-0">
+        <div className="ml-auto flex shrink-0 items-center gap-2">
           <EventSearch
             value={query}
             onChange={setQuery}
             placeholder={SEARCH_PLACEHOLDER[tab]}
+          />
+          <CatalogLayoutToggle
+            view={layout}
+            onChange={setLayout}
+            label="Contest catalog layout"
           />
         </div>
       </div>
@@ -95,6 +120,8 @@ export function CtfEventsView() {
         <p className="py-16 text-center text-sm text-platform-muted">
           Could not load contests. Check the API and refresh.
         </p>
+      ) : layout === "table" ? (
+        <EventTable events={events} />
       ) : (
         <EventGrid events={events} />
       )}

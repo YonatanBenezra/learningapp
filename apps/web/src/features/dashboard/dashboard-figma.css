@@ -1371,8 +1371,8 @@ html[data-theme="light"] .lp-dash-htb-workspace.lp-dash-shell.lp-dash-figma--htb
   --canvas: #ffffff;
   --surface: #ffffff;
   --raised: #f8fafc;
-  --border: #e2e8f0;
-  --border-strong: #cbd5e1;
+  --border: var(--lp-border-subtle, #e6e3dc);
+  --border-strong: var(--lp-border-strong, #d3cfc6);
   --text: #0f172a;
   --text-2: #475569;
   --text-3: #64748b;
@@ -1473,10 +1473,13 @@ html[data-theme="light"] .lp-dash-htb-workspace.lp-dash-shell {
   --dash-chrome-text: #0f172a;
   --dash-chrome-muted: #475569;
   --dash-chrome-border: transparent;
-  --dash-content-bg: #ffffff;
+  /* Match platform canvas + CTF event details (--lp-bg-canvas / --evt-bg) */
+  --dash-content-bg: var(--lp-bg-canvas, #f6f5f2);
   --dash-content-card: #ffffff;
   --dash-content-ink: #0f172a;
   --dash-content-muted: #6b7280;
+  --dash-soft-border: color-mix(in srgb, var(--lp-border-subtle, #e6e3dc) 72%, transparent);
+  --dash-soft-shadow: 0 1px 2px rgb(15 23 42 / 3%), 0 8px 24px -20px rgb(15 23 42 / 8%);
 }
 
 .lp-dash-htb-workspace.lp-dash-shell .lp-dash-htb-nav {
@@ -1631,9 +1634,18 @@ html[data-theme="light"] .lp-dash-htb-workspace.lp-dash-shell .lp-dash-scroll-hi
 }
 
 html[data-theme="light"] .lp-dash-htb-workspace.lp-dash-shell .lp-dash-content-panel {
-  border-color: rgb(15 23 42 / 8%);
-  /* Soft shadow only — no gray gutter strip next to white chrome */
-  box-shadow: 0 1px 2px rgb(15 23 42 / 4%);
+  border-color: transparent;
+  box-shadow: none;
+}
+
+html[data-theme="light"] .lp-dash-htb-workspace.lp-dash-shell .lp-dash-shell-main > .flex.min-h-0.flex-1 {
+  padding: 5px !important;
+}
+
+html[data-theme="light"]
+  .lp-dash-htb-workspace.lp-dash-shell
+  .lp-dash-content-inner:not(:has(> .lp-event-details)):not(:has(> .lp-dash-loading-screen)):not(:has(> .lp-ws)) {
+  padding: 8px;
 }
 
 html[data-theme="dark"] .lp-dash-htb-workspace.lp-dash-shell .lp-dash-content-panel {
@@ -1658,10 +1670,10 @@ html[data-theme="light"] .lp-dash-htb-workspace.lp-dash-shell .lp-dash-content-p
 }
 
 html[data-theme="light"] .lp-dash-htb-workspace.lp-dash-shell .lp-dash-htb-rec-scroll-btn {
-  border: 1px solid rgb(15 23 42 / 12%);
+  border: 1px solid var(--dash-soft-border);
   background: #ffffff;
   color: #334155;
-  box-shadow: 0 1px 2px rgb(15 23 42 / 5%);
+  box-shadow: 0 1px 2px rgb(15 23 42 / 3%);
 }
 
 html[data-theme="light"] .lp-dash-htb-workspace.lp-dash-shell .lp-dash-htb-rec-scroll-btn:hover:not(:disabled) {
@@ -1671,14 +1683,14 @@ html[data-theme="light"] .lp-dash-htb-workspace.lp-dash-shell .lp-dash-htb-rec-s
 }
 
 html[data-theme="light"] .lp-dash-htb-workspace.lp-dash-shell .lp-dash-htb-rec-card {
-  border-color: rgb(15 23 42 / 10%);
+  border-color: var(--dash-soft-border);
   color: #0f172a;
-  box-shadow: 0 1px 2px rgb(15 23 42 / 4%);
+  box-shadow: var(--dash-soft-shadow);
 }
 
 html[data-theme="light"] .lp-dash-htb-workspace.lp-dash-shell .lp-dash-htb-rec-card:hover {
-  border-color: rgb(15 23 42 / 16%);
-  box-shadow: 0 6px 16px rgb(15 23 42 / 7%);
+  border-color: color-mix(in srgb, var(--lp-border-strong, #d3cfc6) 55%, transparent);
+  box-shadow: 0 6px 16px rgb(15 23 42 / 6%);
 }
 
 html[data-theme="light"] .lp-dash-htb-workspace.lp-dash-shell .lp-dash-htb-rec-card--0 {
@@ -1836,12 +1848,12 @@ html[data-theme="light"] .lp-dash-htb-workspace.lp-dash-shell .lp-dash-htb-produ
 /* Progress + daily drill light surfaces */
 html[data-theme="light"] .lp-dash-htb-workspace.lp-dash-shell .lp-dash-progress-panel,
 html[data-theme="light"] .lp-dash-htb-workspace.lp-dash-shell .lp-dash-drill-panel {
-  border-color: rgb(15 23 42 / 10%) !important;
+  border-color: var(--dash-soft-border) !important;
   background:
     radial-gradient(ellipse 80% 65% at 100% 0%, rgb(255 77 77 / 6%) 0%, transparent 55%),
     linear-gradient(155deg, #ffffff 0%, #f8fafc 100%) !important;
   color: #0f172a !important;
-  box-shadow: 0 4px 14px rgb(15 23 42 / 6%);
+  box-shadow: var(--dash-soft-shadow);
 }
 
 html[data-theme="light"] .lp-dash-htb-workspace.lp-dash-shell .lp-dash-progress-panel h2,
@@ -1853,7 +1865,7 @@ html[data-theme="light"] .lp-dash-htb-workspace.lp-dash-shell .lp-dash-drill-pan
 
 html[data-theme="light"] .lp-dash-htb-workspace.lp-dash-shell .lp-dash-progress-tile,
 html[data-theme="light"] .lp-dash-htb-workspace.lp-dash-shell .lp-dash-drill-tile {
-  border-color: rgb(15 23 42 / 10%) !important;
+  border-color: var(--dash-soft-border) !important;
   background: #ffffff !important;
   color: #0f172a !important;
 }
@@ -1870,7 +1882,7 @@ html[data-theme="light"] .lp-dash-htb-workspace.lp-dash-shell .lp-dash-drill-ink
 
 html[data-theme="light"] .lp-dash-htb-workspace.lp-dash-shell .lp-dash-progress-chip,
 html[data-theme="light"] .lp-dash-htb-workspace.lp-dash-shell .lp-dash-drill-chip {
-  border-color: rgb(15 23 42 / 12%) !important;
+  border-color: var(--dash-soft-border) !important;
   background: #f8fafc !important;
   color: #475569 !important;
 }
@@ -3635,13 +3647,13 @@ html[data-theme="dark"] .lp-dash-htb-workspace.lp-dash-shell .lp-practice-hub .l
 
 html[data-theme="light"] .lp-dash-htb-workspace.lp-dash-shell .lp-practice-hub .lp-practice-hub-filter-track {
   background: #f1f5f9;
-  border-color: rgb(15 23 42 / 8%);
+  border-color: var(--dash-soft-border);
 }
 
 html[data-theme="light"] .lp-dash-htb-workspace.lp-dash-shell .lp-practice-hub .lp-practice-hub-search {
   background: #ffffff;
-  border-color: rgb(15 23 42 / 10%);
-  box-shadow: 0 1px 2px rgb(15 23 42 / 4%);
+  border-color: var(--dash-soft-border);
+  box-shadow: 0 1px 2px rgb(15 23 42 / 3%);
 }
 
 .lp-dash-htb-workspace.lp-dash-shell .lp-practice-hub .lp-practice-hub-card {
@@ -3652,8 +3664,8 @@ html[data-theme="light"] .lp-dash-htb-workspace.lp-dash-shell .lp-practice-hub .
 }
 
 html[data-theme="dark"] .lp-dash-htb-workspace.lp-dash-shell .lp-practice-hub .lp-practice-hub-card {
-  border-color: rgb(255 255 255 / 14%);
-  background: rgb(255 255 255 / 3.5%);
+  border-color: rgb(255 255 255 / 7%);
+  background: rgb(255 255 255 / 3%);
   box-shadow: none;
 }
 
@@ -3662,8 +3674,8 @@ html[data-theme="dark"] .lp-dash-htb-workspace.lp-dash-shell .lp-practice-hub .l
 }
 
 html[data-theme="dark"] .lp-dash-htb-workspace.lp-dash-shell .lp-practice-hub .lp-practice-hub-card:hover {
-  border-color: rgb(255 255 255 / 20%);
-  background: rgb(255 255 255 / 5.5%);
+  border-color: rgb(255 255 255 / 11%);
+  background: rgb(255 255 255 / 4.5%);
 }
 
 .lp-dash-htb-workspace.lp-dash-shell .lp-practice-hub .lp-practice-hub-cta {
@@ -3680,11 +3692,13 @@ html[data-theme="dark"] .lp-dash-htb-workspace.lp-dash-shell .lp-practice-hub .l
 }
 
 html[data-theme="light"] .lp-dash-htb-workspace.lp-dash-shell .lp-practice-hub .lp-practice-hub-card {
-  box-shadow: 0 1px 3px rgb(15 23 42 / 6%);
+  border-color: var(--dash-soft-border);
+  box-shadow: var(--dash-soft-shadow);
 }
 
 html[data-theme="light"] .lp-dash-htb-workspace.lp-dash-shell .lp-practice-hub .lp-practice-hub-card:hover {
-  box-shadow: 0 8px 20px rgb(15 23 42 / 8%);
+  border-color: color-mix(in srgb, var(--lp-border-strong, #d3cfc6) 50%, transparent);
+  box-shadow: 0 8px 20px rgb(15 23 42 / 7%);
 }
 
 html[data-theme="light"] .lp-dash-htb-workspace.lp-dash-shell .lp-practice-hub .lp-practice-hub-card-title {
@@ -3693,6 +3707,140 @@ html[data-theme="light"] .lp-dash-htb-workspace.lp-dash-shell .lp-practice-hub .
 
 html[data-theme="dark"] .lp-dash-htb-workspace.lp-dash-shell .lp-practice-hub .lp-practice-hub-card-title {
   color: #f4f4f4;
+}
+
+/* Practice + Contests — grid / table layout toggle */
+.lp-dash-htb-workspace.lp-dash-shell .lp-catalog-layout-toggle {
+  display: inline-flex;
+  flex-shrink: 0;
+  gap: 0.15rem;
+  padding: 0.2rem;
+  border: 1px solid var(--platform-border);
+  border-radius: 0.5rem;
+  background: var(--platform-input);
+}
+
+html[data-theme="light"] .lp-dash-htb-workspace.lp-dash-shell .lp-catalog-layout-toggle {
+  border-color: var(--dash-soft-border);
+  background: #ffffff;
+}
+
+.lp-dash-htb-workspace.lp-dash-shell .lp-catalog-layout-toggle button {
+  display: inline-grid;
+  place-items: center;
+  width: 2.1rem;
+  height: 2rem;
+  border: 0;
+  border-radius: 0.375rem;
+  background: transparent;
+  color: var(--platform-muted);
+  cursor: pointer;
+  transition:
+    background 0.15s ease,
+    color 0.15s ease;
+}
+
+.lp-dash-htb-workspace.lp-dash-shell .lp-catalog-layout-toggle button:hover {
+  color: var(--platform-text);
+}
+
+.lp-dash-htb-workspace.lp-dash-shell .lp-catalog-layout-toggle button.is-active {
+  background: color-mix(in srgb, var(--platform-accent) 14%, transparent);
+  color: var(--platform-accent);
+}
+
+.lp-dash-htb-workspace.lp-dash-shell .lp-catalog-layout-toggle button:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--platform-accent) 45%, transparent);
+  outline-offset: 1px;
+}
+
+/* Practice + Contests table view */
+.lp-dash-htb-workspace.lp-dash-shell .lp-practice-hub .lp-practice-hub-table-wrap,
+.lp-dash-htb-workspace.lp-dash-shell .lp-ctf-events .lp-ctf-events-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--platform-border);
+  border-radius: 0.625rem;
+  background: var(--platform-card);
+  box-shadow: 0 1px 2px rgb(2 6 23 / 10%);
+}
+
+html[data-theme="light"] .lp-dash-htb-workspace.lp-dash-shell .lp-practice-hub .lp-practice-hub-table-wrap,
+html[data-theme="light"] .lp-dash-htb-workspace.lp-dash-shell .lp-ctf-events .lp-ctf-events-table-wrap {
+  border-color: var(--dash-soft-border);
+  box-shadow: var(--dash-soft-shadow);
+}
+
+html[data-theme="dark"] .lp-dash-htb-workspace.lp-dash-shell .lp-practice-hub .lp-practice-hub-table-wrap,
+html[data-theme="dark"] .lp-dash-htb-workspace.lp-dash-shell .lp-ctf-events .lp-ctf-events-table-wrap {
+  border-color: rgb(255 255 255 / 7%);
+  background: rgb(255 255 255 / 3%);
+  box-shadow: none;
+}
+
+html[data-theme="dark"] .lp-dash-htb-workspace.lp-dash-shell .lp-practice-hub .lp-practice-hub-table thead th,
+html[data-theme="dark"] .lp-dash-htb-workspace.lp-dash-shell .lp-ctf-events .lp-ctf-events-table thead th {
+  border-bottom-color: rgb(255 255 255 / 8%);
+  background: rgb(255 255 255 / 2%);
+}
+
+html[data-theme="dark"] .lp-dash-htb-workspace.lp-dash-shell .lp-practice-hub .lp-practice-hub-table tbody tr,
+html[data-theme="dark"] .lp-dash-htb-workspace.lp-dash-shell .lp-ctf-events .lp-ctf-events-table tbody tr {
+  border-bottom-color: rgb(255 255 255 / 6%);
+}
+
+.lp-dash-htb-workspace.lp-dash-shell .lp-practice-hub .lp-practice-hub-table thead th,
+.lp-dash-htb-workspace.lp-dash-shell .lp-ctf-events .lp-ctf-events-table thead th {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--platform-border);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--platform-muted);
+  white-space: nowrap;
+}
+
+html[data-theme="light"] .lp-dash-htb-workspace.lp-dash-shell .lp-practice-hub .lp-practice-hub-table thead th,
+html[data-theme="light"] .lp-dash-htb-workspace.lp-dash-shell .lp-ctf-events .lp-ctf-events-table thead th {
+  border-bottom-color: var(--dash-soft-border);
+  background: color-mix(in srgb, var(--platform-input) 55%, var(--platform-card));
+}
+
+.lp-dash-htb-workspace.lp-dash-shell .lp-practice-hub .lp-practice-hub-table tbody tr,
+.lp-dash-htb-workspace.lp-dash-shell .lp-ctf-events .lp-ctf-events-table tbody tr {
+  border-bottom: 1px solid color-mix(in srgb, var(--platform-border) 65%, transparent);
+  transition: background-color 0.12s ease;
+}
+
+.lp-dash-htb-workspace.lp-dash-shell .lp-practice-hub .lp-practice-hub-table tbody tr:last-child,
+.lp-dash-htb-workspace.lp-dash-shell .lp-ctf-events .lp-ctf-events-table tbody tr:last-child {
+  border-bottom: 0;
+}
+
+.lp-dash-htb-workspace.lp-dash-shell .lp-practice-hub .lp-practice-hub-table tbody tr:hover,
+.lp-dash-htb-workspace.lp-dash-shell .lp-ctf-events .lp-ctf-events-table tbody tr:hover {
+  background: color-mix(in srgb, var(--platform-text) 4%, var(--platform-card));
+}
+
+.lp-dash-htb-workspace.lp-dash-shell .lp-practice-hub .lp-practice-hub-table tbody td,
+.lp-dash-htb-workspace.lp-dash-shell .lp-ctf-events .lp-ctf-events-table tbody td {
+  padding: 0.85rem 1rem;
+  vertical-align: middle;
+}
+
+.lp-dash-htb-workspace.lp-dash-shell .lp-practice-hub .lp-practice-hub-table-action,
+.lp-dash-htb-workspace.lp-dash-shell .lp-ctf-events .lp-ctf-events-table-action {
+  width: 6.5rem;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.lp-dash-htb-workspace.lp-dash-shell .lp-practice-hub .lp-practice-hub-table-title,
+.lp-dash-htb-workspace.lp-dash-shell .lp-ctf-events .lp-ctf-events-table-title {
+  display: inline-block;
+  max-width: 36rem;
+  letter-spacing: -0.02em;
+  line-height: 1.35;
 }
 
 /* Contests hub — match Practice filter/search/card chrome */
@@ -3712,7 +3860,7 @@ html[data-theme="dark"] .lp-dash-htb-workspace.lp-dash-shell .lp-ctf-events .lp-
 
 html[data-theme="light"] .lp-dash-htb-workspace.lp-dash-shell .lp-ctf-events .lp-ctf-filter-track {
   background: #f1f5f9;
-  border-color: rgb(15 23 42 / 8%);
+  border-color: var(--dash-soft-border);
 }
 
 .lp-dash-htb-workspace.lp-dash-shell .lp-ctf-events .lp-ctf-tab--idle {
@@ -3757,8 +3905,8 @@ html[data-theme="dark"] .lp-dash-htb-workspace.lp-dash-shell .lp-ctf-events .lp-
 
 html[data-theme="light"] .lp-dash-htb-workspace.lp-dash-shell .lp-ctf-events .lp-ctf-search {
   background: #ffffff;
-  border-color: rgb(15 23 42 / 10%);
-  box-shadow: 0 1px 2px rgb(15 23 42 / 4%);
+  border-color: var(--dash-soft-border);
+  box-shadow: 0 1px 2px rgb(15 23 42 / 3%);
 }
 
 .lp-dash-htb-workspace.lp-dash-shell .lp-ctf-events .lp-ctf-search::placeholder {
@@ -3791,8 +3939,8 @@ html[data-theme="light"] .lp-dash-htb-workspace.lp-dash-shell .lp-ctf-events .lp
 }
 
 html[data-theme="dark"] .lp-dash-htb-workspace.lp-dash-shell .lp-ctf-events .lp-ctf-card {
-  border-color: rgb(255 255 255 / 14%);
-  background: rgb(255 255 255 / 3.5%);
+  border-color: rgb(255 255 255 / 7%);
+  background: rgb(255 255 255 / 3%);
   box-shadow: none;
 }
 
@@ -3801,8 +3949,8 @@ html[data-theme="dark"] .lp-dash-htb-workspace.lp-dash-shell .lp-ctf-events .lp-
 }
 
 html[data-theme="dark"] .lp-dash-htb-workspace.lp-dash-shell .lp-ctf-events .lp-ctf-card:hover {
-  border-color: rgb(255 255 255 / 20%);
-  background: rgb(255 255 255 / 5.5%);
+  border-color: rgb(255 255 255 / 11%);
+  background: rgb(255 255 255 / 4.5%);
 }
 
 .lp-dash-htb-workspace.lp-dash-shell .lp-ctf-events .lp-ctf-card-meta {
@@ -3810,11 +3958,13 @@ html[data-theme="dark"] .lp-dash-htb-workspace.lp-dash-shell .lp-ctf-events .lp-
 }
 
 html[data-theme="light"] .lp-dash-htb-workspace.lp-dash-shell .lp-ctf-events .lp-ctf-card {
-  box-shadow: 0 1px 3px rgb(15 23 42 / 6%);
+  border-color: var(--dash-soft-border);
+  box-shadow: var(--dash-soft-shadow);
 }
 
 html[data-theme="light"] .lp-dash-htb-workspace.lp-dash-shell .lp-ctf-events .lp-ctf-card:hover {
-  box-shadow: 0 8px 20px rgb(15 23 42 / 8%);
+  border-color: color-mix(in srgb, var(--lp-border-strong, #d3cfc6) 50%, transparent);
+  box-shadow: 0 8px 20px rgb(15 23 42 / 7%);
 }
 
 html[data-theme="light"] .lp-dash-htb-workspace.lp-dash-shell .lp-ctf-events .lp-ctf-card-title {

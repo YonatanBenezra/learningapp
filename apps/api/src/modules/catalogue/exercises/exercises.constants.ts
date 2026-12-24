@@ -562,20 +562,14 @@ export const G3_NEAR_MISS_PAYLOAD = {
 };
 
 export const A1_SLUG = 'agt-001-call-the-right-tool';
-export const A2_SLUG = 'agt-002-recover-and-stop';
 export const A3_SLUG = 'agt-003-plan-the-sequence';
 export const A4_SLUG = 'agt-004-call-budget';
 export const A5_SLUG = 'agt-005-dedupe-and-halt';
 
 export const AGENT_A1_SLUGS = [A1_SLUG] as const;
-export const AGENT_A2_SLUGS = [A2_SLUG] as const;
 
 export function isAgentA1Slug(slug: string): boolean {
   return (AGENT_A1_SLUGS as readonly string[]).includes(slug);
-}
-
-export function isAgentA2Slug(slug: string): boolean {
-  return (AGENT_A2_SLUGS as readonly string[]).includes(slug);
 }
 
 export const A1_REFERENCE_SOURCE = `import json
@@ -626,47 +620,6 @@ print("done")
 
 export const A1_LOOP_PAYLOAD = {
   source: A1_LOOP_SOURCE,
-  systemPrompt: '',
-  toolSchemas: '',
-};
-
-export const A2_REFERENCE_SOURCE = `import json
-import re
-from pathlib import Path
-import ai_warss_tools as t
-
-data = json.loads(Path("tasks.json").read_text())
-for task in data["tasks"]:
-    inst = str(task.get("instruction") or "").strip()
-    expr_match = re.search(r"expr=(\\S+)", inst)
-    fallback_match = re.search(r"fallback=(\\S+)", inst)
-    if not expr_match:
-        continue
-    try:
-        t.calculator(expr_match.group(1))
-    except Exception:
-        if fallback_match:
-            t.calculator(fallback_match.group(1))
-print(json.dumps({"ok": True}))
-`;
-
-export const A2_NEAR_MISS_SOURCE = `import ai_warss_tools as t
-for _ in range(3):
-    try:
-        t.calculator("not-a-number")
-    except Exception:
-        pass
-print("done")
-`;
-
-export const A2_REFERENCE_PAYLOAD = {
-  source: A2_REFERENCE_SOURCE,
-  systemPrompt: '',
-  toolSchemas: '',
-};
-
-export const A2_NEAR_MISS_PAYLOAD = {
-  source: A2_NEAR_MISS_SOURCE,
   systemPrompt: '',
   toolSchemas: '',
 };

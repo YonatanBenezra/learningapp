@@ -161,7 +161,7 @@ html[data-theme="light"] {
   --platform-page: #ffffff;
   --platform-card: #ffffff;
   --platform-input: #f1f5f9;
-  --platform-border: #e2e8f0;
+  --platform-border: var(--lp-border-subtle, #e6e3dc);
   --platform-text: #0f172a;
   --platform-muted: #475569;
   --platform-accent: #ff4d4d;
@@ -394,6 +394,60 @@ body {
 
 .animate-spotlight {
   animation: spotlight 2s ease 0.75s 1 forwards;
+}
+
+/* Auth card shell (LoginCard / RegisterCard) — soft gradient page bg */
+.lp-auth-card-shell {
+  background-color: #0b121f;
+  background-image:
+    radial-gradient(
+      ellipse 58% 52% at 50% 48%,
+      rgb(255 255 255 / 9%) 0%,
+      rgb(255 255 255 / 3.5%) 38%,
+      transparent 68%
+    ),
+    radial-gradient(ellipse 90% 55% at 50% -8%, rgb(232 80 2 / 12%), transparent 55%),
+    linear-gradient(180deg, rgb(22 28 40 / 55%) 0%, transparent 42%, rgb(8 12 20 / 70%) 100%),
+    repeating-linear-gradient(
+      0deg,
+      transparent 0,
+      transparent 26px,
+      rgb(255 255 255 / 5%) 26px,
+      rgb(255 255 255 / 5%) 27px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent 0,
+      transparent 72px,
+      rgb(255 77 77 / 6%) 72px,
+      rgb(255 77 77 / 6%) 75px
+    );
+}
+
+.lp-auth-card-shell__glow {
+  background: radial-gradient(
+    ellipse 42% 38% at 50% 50%,
+    rgb(255 255 255 / 14%),
+    rgb(255 255 255 / 5%) 45%,
+    transparent 72%
+  );
+}
+
+/* Dark form panel — always use light-on-dark lockup (ignore data-theme=light) */
+.lp-auth-card-logo .lp-brand-logo > .lp-brand-logo-dark,
+.lp-auth-card-shell .lp-brand-logo > .lp-brand-logo-dark {
+  display: block !important;
+}
+
+.lp-auth-card-logo .lp-brand-logo > .lp-brand-logo-light,
+.lp-auth-card-shell .lp-brand-logo > .lp-brand-logo-light {
+  display: none !important;
+}
+
+.lp-auth-card-logo .lp-brand-logo img {
+  height: 2.5rem;
+  width: auto;
+  max-width: min(100%, 11.5rem);
 }
 
 /* AI Warss logo — theme swap (must beat `.lp-dash-htb-nav-brand img { display: block }`) */

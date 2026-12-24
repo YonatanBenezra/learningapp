@@ -6,13 +6,8 @@ import { cn } from "@/lib/utils";
 
 const BRAND = "#ff4d4d";
 
-export const authGridStyle = {
-  backgroundColor: "#0b121f",
-  backgroundImage: `
-    repeating-linear-gradient(0deg, transparent 0, transparent 26px, rgb(255 255 255 / 5%) 26px, rgb(255 255 255 / 5%) 27px),
-    repeating-linear-gradient(90deg, transparent 0, transparent 72px, rgb(255 77 77 / 6%) 72px, rgb(255 77 77 / 6%) 75px)
-  `,
-} as const;
+/** @deprecated Use `.lp-auth-card-shell` in globals.css */
+export const authGridStyle = {} as const;
 
 export const authInputClass =
   "h-[56px] w-full rounded-xl border border-[#263243] bg-[#1e2939] px-5 text-[16px] text-[#f4f4f4] placeholder:text-[#6a7a94] outline-none transition-shadow focus:border-[#ff4d4d] focus:ring-2 focus:ring-[#ff4d4d]/30";
@@ -81,14 +76,8 @@ export function AuthCardFrame({
   const meshMobileId = useId().replace(/:/g, "");
 
   return (
-    <div
-      className="relative flex min-h-dvh items-center justify-center px-4 py-8"
-      style={authGridStyle}
-    >
-      <div
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_80%_50%_at_50%_-10%,rgb(255_77_77_/_12%),transparent_55%)]"
-        aria-hidden
-      />
+    <div className="lp-auth-card-shell relative flex min-h-dvh items-center justify-center px-4 py-8">
+      <div className="pointer-events-none absolute inset-0 lp-auth-card-shell__glow" aria-hidden />
       <h1 className="sr-only">{srTitle}</h1>
 
       <div className="relative z-10 w-full max-w-[960px] rounded-none shadow-2xl shadow-black/40 ring-1 ring-white/5">

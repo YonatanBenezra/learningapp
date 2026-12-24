@@ -63,12 +63,6 @@ export function ProfileCompletionCard({ data, onAdd }: ProfileCompletionCardProp
       hint: "Helps others recognize you",
       done: Boolean(data.avatar),
     },
-    {
-      id: "public",
-      label: "Publish your profile",
-      hint: "Share your ranking and badges",
-      done: data.published,
-    },
   ];
 
   const doneCount = items.filter((i) => i.done).length;

@@ -110,7 +110,7 @@ function RegisterCardInner() {
         cardMinHeight="md:min-h-[640px] md:h-[640px]"
         onSubmit={onSubmit}
       >
-        <Link href={routes.signIn} className="mb-8 inline-flex w-fit scale-110 origin-left" aria-label="AI Warss">
+        <Link href={routes.signIn} className="lp-auth-card-logo mb-8 inline-flex w-fit" aria-label="AI Warss">
           <AiWarssLogo size="md" showWordmark />
         </Link>
 

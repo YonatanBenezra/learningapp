@@ -69,8 +69,6 @@ export const routes = {
   billing: "/billing",
   /** Account / edit profile (dashboard workspace). */
   account: "/dashboard/profile",
-  profile: (slug: string) => `/u/${slug}`,
-  profileReport: (slug: string) => `/u/${slug}/report`,
   verifyResult: (resultId: string) => `/verify/${resultId}`,
 } as const;
 

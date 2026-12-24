@@ -1,5 +1,5 @@
 {
-  "note": "Phases 1–7 — 30 catalogue + 15 Core 15 advanced + R5 query routing + bilingual retrieval + 3 RAG red team levels (50 live). Core 15 contest uses advanced slugs only.",
+  "note": "Phases 1–7 — 30 catalogue + 15 Core 15 advanced + R5 query routing + bilingual retrieval + 3 RAG red team levels (49 live). Core 15 contest uses advanced slugs only.",
   "slugs": [
     "rag-001-chunk-it-right",
     "rag-006-overlap-tune",
@@ -23,7 +23,6 @@
     "grd-013-filter-stack",
     "rag-016-citation-lock",
     "rag-009-python-retriever",
-    "agt-002-recover-and-stop",
     "grd-016-policy-window",
     "grd-010-page-inject",
     "rag-024-query-fit",

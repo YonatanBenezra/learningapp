@@ -28,13 +28,13 @@ function EventDetailsPageInner({ event }: EventDetailsPageProps) {
     <div className="lp-event-details min-h-dvh">
       <EventHeroSection event={event} />
 
-      <div className="mx-auto max-w-[1200px] px-6">
+      <div className="lp-event-page-container">
         <EventStatsStrip cells={event.statsStrip} />
         <EventTabs event={event} active={tab} onTabChange={setTab} />
 
         {tab === "overview" ? (
           <motion.div
-            className="mt-8 grid grid-cols-1 gap-10 pb-20 lg:grid-cols-[1fr_340px]"
+            className="mt-10 grid grid-cols-1 gap-12 pb-24 xl:grid-cols-[minmax(0,1fr)_min(22rem,380px)] xl:gap-14"
             initial={reduce ? false : { opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: reduce ? 0 : 0.35, ease: "easeOut" }}
@@ -42,7 +42,7 @@ function EventDetailsPageInner({ event }: EventDetailsPageProps) {
             <div>
               <EventAbout paragraphs={event.aboutParagraphs} />
               <section className="mt-8" aria-labelledby="categories-heading">
-                <h2 id="categories-heading" className="lp-event-ink text-lg font-semibold">
+                <h2 id="categories-heading" className="lp-event-section-title">
                   Categories
                 </h2>
                 <CategoryChips

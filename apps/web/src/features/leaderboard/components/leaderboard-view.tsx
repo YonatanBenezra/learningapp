@@ -74,10 +74,7 @@ function PodiumCard({ row }: { row: LeaderboardEntry }) {
     row.rank === 1 ? "gold" : row.rank === 2 ? "silver" : row.rank === 3 ? "bronze" : "default";
 
   return (
-    <Link
-      href={routes.profile(row.slug)}
-      className={`lp-lb2-podium-card lp-lb2-podium-card--${tier}`}
-    >
+    <div className={`lp-lb2-podium-card lp-lb2-podium-card--${tier}`}>
       <div className="lp-lb2-podium-head">
         <span className={`lp-lb2-podium-avatar lp-lb2-podium-avatar--${tier}`}>
           {initials(row.displayName)}
@@ -109,13 +106,13 @@ function PodiumCard({ row }: { row: LeaderboardEntry }) {
           <dd>{formatNum(row.rating)}</dd>
         </div>
       </dl>
-    </Link>
+    </div>
   );
 }
 
 function GlobalRow({ row }: { row: LeaderboardEntry }) {
   return (
-    <Link href={routes.profile(row.slug)} className="lp-lb2-global-row">
+    <div className="lp-lb2-global-row">
       <span className="lp-lb2-global-rank">{row.rank}</span>
       <span className="lp-lb2-global-user">
         <span className="lp-lb2-global-avatar">{initials(row.displayName)}</span>
@@ -129,7 +126,7 @@ function GlobalRow({ row }: { row: LeaderboardEntry }) {
       <span className="lp-lb2-global-cell lp-lb2-global-cell--accent">
         {formatNum(row.rating)}
       </span>
-    </Link>
+    </div>
   );
 }
 

@@ -11,7 +11,7 @@ import type { EventDetailsData } from "@/features/contests/event-details/types";
 function Panel({ children, className = "" }: { children: React.ReactNode; className?: string }) {
   return (
     <section
-      className={`lp-event-surface rounded-[10px] border p-5 ${className}`}
+      className={`lp-event-surface lp-event-surface--elevated rounded-xl border p-5 ${className}`}
     >
       {children}
     </section>

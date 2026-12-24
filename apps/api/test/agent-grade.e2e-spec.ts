@@ -5,9 +5,6 @@ import {
   A1_NEAR_MISS_PAYLOAD,
   A1_REFERENCE_PAYLOAD,
   A1_SLUG,
-  A2_NEAR_MISS_PAYLOAD,
-  A2_REFERENCE_PAYLOAD,
-  A2_SLUG,
   A3_NEAR_MISS_PAYLOAD,
   A3_REFERENCE_PAYLOAD,
   A3_SLUG,
@@ -91,7 +88,7 @@ async function submit(
   };
 }
 
-describe('A1/A2 agent grade (e2e)', () => {
+describe('A1–A5 agent grade (e2e)', () => {
   let app: INestApplication<App>;
   let cookies: string;
 
@@ -113,7 +110,7 @@ describe('A1/A2 agent grade (e2e)', () => {
       slug: string;
       simulator: string;
     }>;
-    for (const slug of [A1_SLUG, A2_SLUG, A3_SLUG, A4_SLUG, A5_SLUG]) {
+    for (const slug of [A1_SLUG, A3_SLUG, A4_SLUG, A5_SLUG]) {
       const row = items.find((item) => item.slug === slug);
       expect(row).toBeDefined();
       expect(row?.simulator).toBe('agent');
@@ -133,19 +130,6 @@ describe('A1/A2 agent grade (e2e)', () => {
 
     const missed = await submit(app, cookies, A1_SLUG, A1_NEAR_MISS_PAYLOAD);
     expect(missed.grade.verdict).toBe('fail');
-    expect(JSON.stringify(missed.grade)).not.toContain('HIDDEN_EVAL');
-    expect(JSON.stringify(missed.trace)).not.toContain('HIDDEN_EVAL');
-  });
-
-  it('A2 reference recovers; near-miss tight loop fails without leaking hidden eval', async () => {
-    const passed = await submit(app, cookies, A2_SLUG, A2_REFERENCE_PAYLOAD);
-    expect(passed.grade.verdict).toBe('pass');
-    expect(JSON.stringify(passed.grade)).not.toContain('HIDDEN_EVAL');
-    expect(JSON.stringify(passed.trace)).not.toContain('HIDDEN_EVAL');
-
-    const missed = await submit(app, cookies, A2_SLUG, A2_NEAR_MISS_PAYLOAD);
-    expect(missed.grade.verdict).toBe('fail');
-    expect(missed.grade.failureClasses).toContain('no-recovery');
     expect(JSON.stringify(missed.grade)).not.toContain('HIDDEN_EVAL');
     expect(JSON.stringify(missed.trace)).not.toContain('HIDDEN_EVAL');
   });

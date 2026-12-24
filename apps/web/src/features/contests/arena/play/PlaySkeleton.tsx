@@ -1,4 +1,5 @@
 import { cn } from "@/lib/utils";
+import "./arena-play-theme.css";
 import "./play-category-sidebar.css";
 import "./play-dashboard.css";
 import "./play-htb.css";
@@ -6,7 +7,7 @@ import "./play-htb.css";
 function Skel({ className }: { className?: string }) {
   return (
     <div
-      className={cn("animate-pulse rounded-md bg-[#232C3D]/55", className)}
+      className={cn("ap-skel", className)}
       aria-hidden
     />
   );
@@ -15,8 +16,8 @@ function Skel({ className }: { className?: string }) {
 function CategoryRowSkel() {
   return (
     <div className="play-category-row pointer-events-none opacity-90">
-      <span className="play-category-row__tile flex items-center justify-center !rounded-md !border-[#232C3D] !bg-[#1C2537]">
-        <Skel className="size-5 !rounded-sm !bg-[#232C3D]/80" />
+      <span className="play-category-row__tile flex items-center justify-center !rounded-md !border-[var(--ap-border-strong)] !bg-[var(--ap-surface-elevated)]">
+        <Skel className="size-5 !rounded-sm" />
       </span>
       <div className="play-category-row__body space-y-1.5">
         <Skel className="h-3.5 w-[85%]" />
@@ -29,7 +30,7 @@ function CategoryRowSkel() {
 function StatCardSkel({ wide }: { wide?: boolean }) {
   if (wide) {
     return (
-      <div className="col-span-2 flex h-[78px] items-center gap-3 rounded-md bg-[#151C2B] px-4 sm:col-span-3 xl:col-span-1">
+      <div className="ap-operator-strip col-span-2 sm:col-span-3 xl:col-span-1">
         <Skel className="size-11 shrink-0 !rounded-full" />
         <div className="min-w-0 flex-1 space-y-2">
           <Skel className="h-4 w-28" />
@@ -39,7 +40,7 @@ function StatCardSkel({ wide }: { wide?: boolean }) {
     );
   }
   return (
-    <div className="relative flex h-[78px] flex-col items-center justify-center rounded-md bg-[#151C2B] px-3">
+    <div className="ap-stat-card">
       <Skel className="h-5 w-16" />
       <Skel className="mt-2 h-2.5 w-14" />
     </div>
@@ -48,7 +49,7 @@ function StatCardSkel({ wide }: { wide?: boolean }) {
 
 function TableRowSkel() {
   return (
-    <div className="grid h-[38px] grid-cols-[minmax(0,1fr)_80px_110px_1fr] items-center gap-2 border-b border-[#1A2232] px-4">
+    <div className="ap-challenge-row pointer-events-none">
       <Skel className="h-3.5 w-[70%]" />
       <Skel className="h-3.5 w-10 justify-self-start" />
       <Skel className="h-3 w-14" />
@@ -79,7 +80,7 @@ function TableSectionSkel({
         </div>
         <Skel className={cn("mb-1 h-3", titleWidth)} />
       </div>
-      <div className="overflow-hidden bg-[#151C2B]">
+      <div className="ap-section-panel">
         {Array.from({ length: rows }).map((_, i) => (
           <TableRowSkel key={i} />
         ))}
@@ -91,7 +92,7 @@ function TableSectionSkel({
 export function PlaySkeleton() {
   return (
     <div
-      className="arena-play flex min-h-[calc(100dvh-3.5rem)] w-full flex-1 flex-col bg-[#0F1520] pb-10 text-[#A4B1CD]"
+      className="arena-play ap-page flex min-h-[calc(100dvh-3.5rem)] w-full flex-1 flex-col pb-10"
       aria-busy="true"
       aria-live="polite"
       aria-label="Loading scenarios"
@@ -106,7 +107,7 @@ export function PlaySkeleton() {
         <div className="play-layout-htb min-h-0 flex-1">
           <aside className="play-col-left hidden lg:block">
             <div className="sticky top-20">
-              <div className="flex aspect-square w-full max-w-[150px] flex-col items-center justify-center rounded-md bg-[#151C2B] p-3">
+              <div className="ap-avatar-card aspect-square w-full max-w-[150px]">
                 <Skel className="size-20 !rounded-md" />
                 <Skel className="mt-3 h-3 w-20" />
                 <Skel className="mt-1.5 h-2.5 w-16" />
@@ -132,7 +133,7 @@ export function PlaySkeleton() {
               <StatCardSkel />
             </div>
 
-            <Skel className="mt-5 h-10 w-full max-w-[420px] !rounded-full !border !border-[#2A3446] !bg-transparent" />
+            <Skel className="mt-5 h-10 w-full max-w-[420px] !rounded-full !border !border-[var(--ap-border-input)] !bg-transparent" />
 
             <TableSectionSkel accent="#FFAF00" rows={6} titleWidth="w-40" />
             <TableSectionSkel accent="#FF4D4D" rows={2} titleWidth="w-24" />
@@ -140,10 +141,10 @@ export function PlaySkeleton() {
 
           <aside
             className={cn(
-              "play-col-right hidden h-[calc(100vh-110px)] max-h-[720px] min-h-[280px] flex-col overflow-hidden rounded-md bg-[#151C2B] xl:flex",
+              "ap-rail play-col-right hidden min-h-[280px] xl:flex",
             )}
           >
-            <div className="flex h-14 shrink-0 items-center gap-4 border-b border-[#232C3D] px-4">
+            <div className="ap-rail__tabs">
               <Skel className="h-3.5 w-[45%] flex-1" />
               <Skel className="h-3.5 w-[40%] flex-1" />
             </div>
@@ -151,7 +152,7 @@ export function PlaySkeleton() {
               {Array.from({ length: 5 }, (_, i) => (
                 <div
                   key={i}
-                  className="flex h-14 items-center gap-3 border-t border-[#232C3D] px-5 first:border-t-0"
+                  className="flex h-14 items-center gap-3 border-t border-[var(--ap-border-strong)] px-5 first:border-t-0"
                 >
                   <Skel className="size-7 !rounded-full" />
                   <div className="min-w-0 flex-1 space-y-1.5">

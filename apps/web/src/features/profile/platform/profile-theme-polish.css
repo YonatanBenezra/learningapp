@@ -385,7 +385,7 @@ html[data-theme="dark"] .lp-pf-chip {
 }
 
 html[data-theme="light"] .lp-dash-htb-workspace.lp-dash-shell .lp-pf-page {
-  --pf-border: #e2e8f0;
+  --pf-border: color-mix(in srgb, var(--lp-border-subtle, #e6e3dc) 72%, transparent);
   --pf-surface: #ffffff;
 }
 

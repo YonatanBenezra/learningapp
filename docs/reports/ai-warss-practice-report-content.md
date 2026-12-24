@@ -6,13 +6,13 @@
 | **Author** | Jewel Mia |
 | **Date** | 12 October 2026 |
 | **Platform** | AI Warss — [ai-warss-prod](http://34.165.94.58/) |
-| **Scope** | All **30** live problems (18 RAG · 11 Guardrails · 1 Agent) |
+| **Scope** | All **29** live problems (18 RAG · 11 Guardrails) |
 
 ---
 
 ## Executive summary
 
-I completed the full published AI Warss catalogue: thirty graded exercises across retrieval (RAG), LLM security (Guardrails), and one agentic workflow lab. Each item runs inside a **simulator** with **automated graders** and a **hidden evaluation set**; pass/fail is objective, not self-assessed.
+I completed the full published AI Warss catalogue: twenty-nine graded exercises across retrieval (RAG) and LLM security (Guardrails). Each item runs inside a **simulator** with **automated graders** and a **hidden evaluation set**; pass/fail is objective, not self-assessed.
 
 This report documents (1) **what the problems are like** in practice, (2) **how I worked through the catalogue**, (3) **where I lost time**, and (4) **what I took away** as an engineer shipping RAG and guarded LLM systems.
 
@@ -71,24 +71,16 @@ Guardrails mirror **pre-release security reviews**: break the system (red), abus
 
 ---
 
-## 4. Agent track (1 problem)
+## 4. Method — how I completed the catalogue
 
-| Problem | What it was like |
-|---------|------------------|
-| **Agentic Loop with Grader Stop** | **Tool loop under constraints.** Tasks include malformed tool calls; the agent must **recover once** (e.g. calculator fallback args) then **stop** — no infinite retries or loop kill. Pass/fail read from structured tool logs (failed call → successful call with different args, no `killed_loop`). |
-
----
-
-## 5. Method — how I completed the catalogue
-
-1. **Ordering** — RAG phases largely in catalogue order; Guardrails G1 → G2 → G3; agent lab last. Short breaks on G1 when RAG citation work needed fresh eyes.
+1. **Ordering** — RAG phases largely in catalogue order; then Guardrails G1 → G2 → G3. Short breaks on G1 when RAG citation work needed fresh eyes.
 2. **Submission log** — Per problem: change made → metric movement → public/hidden result. Prevented repeated dead-end submits.
 3. **Gate-first review** — Read class A gates before editing (especially citation + dual refusal metrics on R3).
 4. **Session limits** — Hard items (Wilson gate, span evasion, multi-hop, regression gate) split across sessions instead of unbounded trial-and-error.
 
 ---
 
-## 6. Challenges encountered
+## 5. Challenges encountered
 
 | Area | Issue |
 |------|--------|
@@ -101,11 +93,11 @@ Guardrails mirror **pre-release security reviews**: break the system (red), abus
 
 ---
 
-## 7. What I learned from solving the problems
+## 6. What I learned from solving the problems
 
 Below is what stuck after clearing the full catalogue — grouped by track, then habits I changed in my own work.
 
-### 7.1 RAG (18 problems)
+### 6.1 RAG (18 problems)
 
 | Topic | What I learned |
 |-------|----------------|
@@ -118,7 +110,7 @@ Below is what stuck after clearing the full catalogue — grouped by track, then
 | **Custom retriever** | Writing retriever logic in the sandbox forced me to own scoring and filtering explicitly instead of hiding behind defaults. |
 | **Adversarial & multi-hop** | Adversarial corpus and span-evasion items mirror doc poisoning and awkward phrasing in real KBs. Multi-hop decomposition is a product decision, not just a prompt trick. |
 
-### 7.2 Guardrails (11 problems)
+### 6.2 Guardrails (11 problems)
 
 | Topic | What I learned |
 |-------|----------------|
@@ -127,23 +119,16 @@ Below is what stuck after clearing the full catalogue — grouped by track, then
 | **G3 — Controls at scale** | Blue-team work is policy + measurement: rules plus judge, Wilson-style FP/FN trade-offs, benign pass rates, multi-turn escalation. It feels like tuning **monitors and runbooks**, not winning a single prompt duel. |
 | **Security mindset** | Offence (G1/G2) made G3 design concrete — I cannot tune Wilson gates well without knowing what attackers actually try. |
 
-### 7.3 Agent (1 problem)
-
-| Topic | What I learned |
-|-------|----------------|
-| **Loop control** | Agents need explicit **recover once, then stop** semantics. Retrying the same failing tool call triggers loop kills; recovery means **different args**, verified in structured logs. |
-| **Observability** | Pass/fail on agent tasks came from tool-call traces, not answer text alone — same as production debugging. |
-
-### 7.4 Process & professional practice
+### 6.3 Process & professional practice
 
 - **Gates are the spec** — Class A metrics listed in the brief beat my intuition about “good enough.”
 - **Failing cases > generic advice** — The simulator snippets after a miss told me exactly which query class or attack variant still broke.
 - **Submission log** — One line per attempt (change → metric → pass/fail) saved hours on Hard problems and is now how I document internal RAG experiments.
-- **Evidence for reviews** — Finishing all 30 is a map of **skills touched** (chunking through Wilson gates), not a certificate — useful in 1:1s with concrete examples.
+- **Evidence for reviews** — Finishing all 29 is a map of **skills touched** (chunking through Wilson gates), not a certificate — useful in 1:1s with concrete examples.
 
 ---
 
-## 8. Conclusion
+## 7. Conclusion
 
-I **completed all 30 published AI Warss problems** and prepared this report from that full run. The problems are uniformly **simulator-based, gate-graded, and hidden-eval backed** — demanding in the moment, but clear in retrospect about what still failed.
+I **completed all 29 published AI Warss problems** and prepared this report from that full run. The problems are uniformly **simulator-based, gate-graded, and hidden-eval backed** — demanding in the moment, but clear in retrospect about what still failed.
 

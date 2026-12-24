@@ -23,13 +23,8 @@ export function OperatorRailPanel({
   const [tab, setTab] = useState<RailTab>("activity");
 
   return (
-    <aside
-      className={cn(
-        "flex h-[calc(100vh-110px)] max-h-[720px] flex-col overflow-hidden rounded-md bg-[#151C2B]",
-        className,
-      )}
-    >
-      <div className="flex h-14 shrink-0 items-stretch border-b border-[#232C3D] px-4">
+    <aside className={cn("ap-rail", className)}>
+      <div className="ap-rail__tabs">
         {(
           [
             { id: "activity" as const, label: "Global activity" },
@@ -42,15 +37,9 @@ export function OperatorRailPanel({
               key={t.id}
               type="button"
               onClick={() => setTab(t.id)}
-              className={cn(
-                "relative flex flex-1 items-center justify-center text-sm transition-colors",
-                active ? "font-semibold text-white" : "text-[#A4B1CD] hover:text-white",
-              )}
+              className={cn("ap-rail__tab", active && "is-active")}
             >
               {t.label}
-              {active ? (
-                <span className="absolute inset-x-2 bottom-0 h-0.5 bg-[#FF4D4D]" aria-hidden />
-              ) : null}
             </button>
           );
         })}
@@ -61,14 +50,14 @@ export function OperatorRailPanel({
           activity.length === 0 ? (
             <div className="flex flex-1 flex-col items-center justify-center gap-3 px-6 text-center">
               <span className="relative flex size-12 items-center justify-center">
-                <MessageSquare className="size-8 text-white/80" aria-hidden />
+                <MessageSquare className="size-8 text-[var(--ap-text)] opacity-80" aria-hidden />
                 <MessageSquare
-                  className="absolute -bottom-0.5 -right-1 size-5 text-[#FF4D4D]"
+                  className="absolute -bottom-0.5 -right-1 size-5 text-[var(--ap-accent)]"
                   aria-hidden
                 />
               </span>
-              <p className="text-sm font-bold text-white">Game on</p>
-              <p className="text-[13px] leading-relaxed text-[#A4B1CD]">
+              <p className="text-sm font-bold text-[var(--ap-text)]">Game on</p>
+              <p className="ap-empty-state text-[13px] leading-relaxed">
                 Captures and first bloods from the board show up here as operators solve challenges.
               </p>
             </div>
@@ -78,7 +67,7 @@ export function OperatorRailPanel({
             </div>
           )
         ) : around.length === 0 ? (
-          <div className="flex flex-1 flex-col items-center justify-center px-6 text-center text-sm text-[#6B7891]">
+          <div className="flex flex-1 flex-col items-center justify-center px-6 text-center text-sm text-[var(--ap-text-muted)]">
             Climb the board to see operators near your rank.
           </div>
         ) : (

@@ -1,0 +1,545 @@
+/* Contest arena (/contests/[slug]/arena) — light + dark */
+
+.arena-play {
+  --ap-bg: #0f1520;
+  --ap-surface: #151c2b;
+  --ap-surface-elevated: #1c2537;
+  --ap-border: #1a2232;
+  --ap-border-strong: #232c3d;
+  --ap-border-input: #2a3446;
+  --ap-text: #ffffff;
+  --ap-text-secondary: #a4b1cd;
+  --ap-text-muted: #6b7891;
+  --ap-accent: var(--color-brand, #ff4d4d);
+  --ap-accent-on: #0f1520;
+  --ap-unsolved-accent: #ffaf00;
+  --ap-progress-track: #2e3b1a;
+  --ap-radius: 0.5rem;
+  --ap-radius-pill: 9999px;
+  --ap-shadow: none;
+}
+
+html[data-theme="light"] .arena-play {
+  --ap-bg: var(--dash-content-bg, #f6f5f2);
+  --ap-surface: #ffffff;
+  --ap-surface-elevated: #f8fafc;
+  --ap-border: color-mix(in srgb, var(--lp-border-subtle, #e6e3dc) 72%, transparent);
+  --ap-border-strong: color-mix(in srgb, var(--lp-border-subtle, #e6e3dc) 88%, transparent);
+  --ap-border-input: color-mix(in srgb, var(--lp-border-subtle, #e6e3dc) 95%, transparent);
+  --ap-text: var(--dash-content-ink, #0f172a);
+  --ap-text-secondary: #475569;
+  --ap-text-muted: #64748b;
+  --ap-accent-on: #ffffff;
+  --ap-progress-track: #e2e8f0;
+  --ap-shadow: var(--dash-soft-shadow, 0 1px 2px rgb(15 23 42 / 3%), 0 8px 24px -20px rgb(15 23 42 / 8%));
+}
+
+html[data-arena-nav="1"] {
+  --ap-accent: var(--color-brand, #ff4d4d);
+  --ap-nav-bg: #0f1520;
+  --ap-nav-border: #1a2232;
+  --ap-nav-text: #ffffff;
+  --ap-nav-muted: #6b7891;
+  --ap-nav-hover: #a4b1cd;
+  --ap-bg: #0f1520;
+  --ap-surface-elevated: #151c2b;
+  --ap-border-input: #2a3446;
+  --ap-text: #ffffff;
+  --ap-text-secondary: #a4b1cd;
+  --ap-text-muted: #6b7891;
+}
+
+html[data-theme="light"][data-arena-nav="1"] {
+  --ap-bg: var(--dash-content-bg, #f6f5f2);
+  --ap-nav-bg: #ffffff;
+  --ap-nav-border: color-mix(in srgb, var(--lp-border-subtle, #e6e3dc) 72%, transparent);
+  --ap-nav-text: var(--dash-content-ink, #0f172a);
+  --ap-nav-muted: #64748b;
+  --ap-nav-hover: #334155;
+  --ap-surface: #ffffff;
+  --ap-surface-elevated: #f8fafc;
+  --ap-border-input: color-mix(in srgb, var(--lp-border-subtle, #e6e3dc) 95%, transparent);
+  --ap-text: var(--dash-content-ink, #0f172a);
+  --ap-text-secondary: #475569;
+  --ap-text-muted: #64748b;
+}
+
+html[data-arena-nav="1"] .lp-app-main {
+  padding-top: 0;
+  background: var(--ap-bg);
+}
+
+.arena-play.ap-page {
+  background: var(--ap-bg);
+  color: var(--ap-text-secondary);
+}
+
+.arena-play .ap-banner {
+  border-color: var(--ap-border-strong);
+  background: var(--ap-surface);
+  color: var(--ap-text-muted);
+}
+
+.arena-play .ap-banner--scoring {
+  background: color-mix(in srgb, var(--ap-bg) 92%, var(--ap-surface));
+}
+
+.arena-play .ap-link-accent {
+  font-weight: 500;
+  color: var(--ap-accent);
+}
+
+.arena-play .ap-link-accent:hover {
+  text-decoration: underline;
+}
+
+.arena-play .ap-surface-card {
+  border-radius: var(--ap-radius);
+  background: var(--ap-surface);
+  box-shadow: var(--ap-shadow);
+}
+
+.arena-play .ap-stat-card {
+  position: relative;
+  display: flex;
+  height: 4.875rem;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--ap-radius);
+  background: var(--ap-surface);
+  padding: 0 0.75rem;
+  box-shadow: var(--ap-shadow);
+}
+
+.arena-play .ap-stat-card__value {
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 1.125rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--ap-text);
+}
+
+.arena-play .ap-stat-card__value.is-muted {
+  color: var(--ap-text-secondary);
+}
+
+.arena-play .ap-stat-card__label {
+  margin-top: 0.25rem;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ap-text-muted);
+}
+
+.arena-play .ap-stat-card__progress {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 0.25rem;
+  overflow: hidden;
+  border-radius: 0 0 var(--ap-radius) var(--ap-radius);
+  background: var(--ap-progress-track);
+}
+
+.arena-play .ap-stat-card__progress > span {
+  display: block;
+  height: 100%;
+  background: var(--ap-accent);
+}
+
+.arena-play .ap-operator-strip {
+  display: flex;
+  height: 4.875rem;
+  align-items: center;
+  gap: 0.75rem;
+  border-radius: var(--ap-radius);
+  background: var(--ap-surface);
+  padding: 0 1rem;
+  box-shadow: var(--ap-shadow);
+}
+
+.arena-play .ap-operator-strip__name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--ap-text);
+}
+
+.arena-play .ap-operator-strip__meta {
+  font-size: 0.75rem;
+  color: var(--ap-text-muted);
+}
+
+.arena-play .ap-avatar-card {
+  display: flex;
+  aspect-ratio: 1;
+  width: 100%;
+  max-width: 9.375rem;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--ap-radius);
+  background: var(--ap-surface);
+  padding: 0.75rem;
+  box-shadow: var(--ap-shadow);
+}
+
+.arena-play .ap-avatar-card__name {
+  margin-top: 0.75rem;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: center;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--ap-text);
+}
+
+.arena-play .ap-rail {
+  display: flex;
+  height: calc(100vh - 110px);
+  max-height: 45rem;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: var(--ap-radius);
+  background: var(--ap-surface);
+  box-shadow: var(--ap-shadow);
+}
+
+.arena-play .ap-rail__tabs {
+  display: flex;
+  height: 3.5rem;
+  flex-shrink: 0;
+  align-items: stretch;
+  border-bottom: 1px solid var(--ap-border-strong);
+  padding: 0 1rem;
+}
+
+.arena-play .ap-rail__tab {
+  position: relative;
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.875rem;
+  color: var(--ap-text-secondary);
+  transition: color 0.15s ease;
+}
+
+.arena-play .ap-rail__tab:hover {
+  color: var(--ap-text);
+}
+
+.arena-play .ap-rail__tab.is-active {
+  font-weight: 600;
+  color: var(--ap-text);
+}
+
+.arena-play .ap-rail__tab.is-active::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0.5rem;
+  bottom: 0;
+  height: 2px;
+  background: var(--ap-accent);
+}
+
+.arena-play .ap-search {
+  position: relative;
+  margin-top: 1.25rem;
+  display: block;
+  width: 100%;
+  max-width: 26.25rem;
+}
+
+.arena-play .ap-search input {
+  height: 2.5rem;
+  width: 100%;
+  border-radius: var(--ap-radius-pill);
+  border: 1px solid var(--ap-border-input);
+  background: var(--ap-surface);
+  padding: 0 2.5rem 0 1rem;
+  font-size: 0.875rem;
+  color: var(--ap-text);
+  outline: none;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.arena-play .ap-search input::placeholder {
+  color: var(--ap-text-muted);
+}
+
+.arena-play .ap-search input:focus {
+  border-color: color-mix(in srgb, var(--ap-accent) 55%, var(--ap-border-input));
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ap-accent) 18%, transparent);
+}
+
+.arena-play .ap-search svg {
+  color: var(--ap-text-muted);
+}
+
+.arena-play .ap-section-head {
+  padding-bottom: 0.25rem;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ap-text-secondary);
+}
+
+.arena-play .ap-section-panel {
+  overflow: hidden;
+  background: var(--ap-surface);
+  box-shadow: var(--ap-shadow);
+}
+
+.arena-play .ap-challenge-row {
+  display: grid;
+  height: 2.375rem;
+  width: 100%;
+  grid-template-columns: minmax(0, 1fr) 80px 110px 1fr;
+  align-items: center;
+  gap: 0.5rem;
+  border-bottom: 1px solid var(--ap-border);
+  padding: 0 1rem;
+  text-align: left;
+  font-size: 0.875rem;
+  transition: background-color 0.12s ease;
+}
+
+.arena-play .ap-challenge-row:hover {
+  background: var(--ap-surface-elevated);
+}
+
+.arena-play .ap-challenge-row.is-active {
+  background: color-mix(in srgb, var(--ap-surface-elevated) 88%, var(--ap-accent) 6%);
+}
+
+.arena-play .ap-challenge-row__title {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 0.5rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--ap-text);
+}
+
+.arena-play .ap-challenge-row__meta {
+  flex-shrink: 0;
+  font-size: 0.75rem;
+  color: var(--ap-text-muted);
+}
+
+.arena-play .ap-challenge-row__points {
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-variant-numeric: tabular-nums;
+  color: var(--ap-text);
+}
+
+.arena-play .ap-challenge-row__points.is-solved {
+  color: var(--ap-accent);
+}
+
+.arena-play .ap-challenge-row__status {
+  text-align: right;
+  font-size: 0.75rem;
+  color: var(--ap-text-muted);
+}
+
+.arena-play .ap-section-tab {
+  display: flex;
+  height: 2.25rem;
+  width: 7rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  border-radius: 0.25rem 0.25rem 0 0;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ap-accent-on);
+}
+
+.arena-play .ap-section-tab.is-unsolved {
+  background: var(--ap-unsolved-accent);
+}
+
+.arena-play .ap-section-tab.is-solved {
+  background: var(--ap-accent);
+}
+
+.arena-play .ap-fab {
+  border: 1px solid var(--ap-border-input);
+  background: var(--ap-surface);
+  color: var(--ap-text);
+  box-shadow: var(--ap-shadow);
+}
+
+.arena-play .ap-empty-state {
+  color: var(--ap-text-secondary);
+}
+
+/* Category sidebar */
+.arena-play .play-category-row:hover .play-category-row__label {
+  color: var(--ap-text);
+}
+
+.arena-play .play-category-row.is-active {
+  background: var(--ap-surface-elevated);
+}
+
+.arena-play .play-category-row.is-active::after {
+  border-left-color: var(--ap-surface-elevated);
+}
+
+.arena-play .play-category-row__tile {
+  background: var(--ap-surface);
+  color: var(--ap-text-secondary);
+}
+
+.arena-play .play-category-row.is-active .play-category-row__tile {
+  background: color-mix(in srgb, var(--ap-surface-elevated) 85%, var(--ap-text) 4%);
+  color: var(--ap-text);
+}
+
+.arena-play .play-category-row__label {
+  color: var(--ap-text-secondary);
+}
+
+.arena-play .play-category-row.is-active .play-category-row__label {
+  color: var(--ap-text);
+}
+
+.arena-play .play-category-row__track {
+  background: var(--ap-progress-track);
+}
+
+.arena-play .play-category-row__fill,
+.arena-play .play-category-row__edge {
+  background: var(--ap-accent);
+}
+
+.arena-play .play-category-sidebar__more {
+  color: var(--ap-text);
+}
+
+.arena-play .play-category-sidebar__more:hover {
+  color: var(--ap-accent);
+}
+
+.arena-play .play-category-sidebar__more:focus-visible {
+  outline-color: var(--ap-accent);
+}
+
+.arena-play .play-category-tile {
+  background: var(--ap-surface);
+  color: var(--ap-text-muted);
+}
+
+.arena-play .play-difficulty-label {
+  color: var(--ap-text-muted);
+}
+
+.arena-play .play-activity-scroll {
+  scrollbar-color: var(--ap-border-strong) transparent;
+}
+
+.arena-play .play-activity-scroll::-webkit-scrollbar-thumb {
+  background: var(--ap-border-strong);
+}
+
+/* Event nav */
+.arena-event-nav__bar {
+  border-bottom-color: var(--ap-nav-border);
+  background: var(--ap-nav-bg);
+}
+
+.arena-event-nav__title {
+  color: var(--ap-nav-text);
+}
+
+.arena-event-nav__tab {
+  color: var(--ap-nav-muted);
+}
+
+.arena-event-nav__tab:hover {
+  color: var(--ap-nav-hover);
+}
+
+.arena-event-nav__tab.is-active {
+  color: var(--ap-nav-text);
+}
+
+.arena-event-nav__tab.is-active::after {
+  background: var(--ap-accent);
+}
+
+.arena-event-nav__icon-btn {
+  color: var(--ap-nav-hover);
+}
+
+.arena-event-nav__icon-btn:hover {
+  background: var(--ap-surface-elevated);
+  color: var(--ap-nav-text);
+}
+
+html[data-arena-nav="1"] .lp-app-main {
+  background: var(--ap-bg);
+}
+
+/* Countdown (arena event nav) */
+.arena-event-nav .ap-countdown {
+  display: inline-flex;
+  max-width: 100%;
+  flex-wrap: wrap;
+  align-items: center;
+  border-radius: var(--ap-radius-pill);
+  border: 1px solid var(--ap-border-input);
+  padding: 0.5rem 1rem 0.5rem 1.25rem;
+  font-size: 0.8125rem;
+  color: var(--ap-text-secondary);
+}
+
+.arena-event-nav .ap-countdown--ended {
+  padding-inline: 1.25rem;
+  color: var(--ap-text-muted);
+}
+
+.arena-event-nav .ap-countdown--compact {
+  padding: 0.375rem 0.75rem;
+}
+
+.arena-event-nav .ap-countdown__label {
+  color: var(--ap-text-muted);
+}
+
+.arena-event-nav .ap-countdown__value {
+  color: var(--ap-text);
+}
+
+.arena-event-nav .ap-countdown__value.is-urgent,
+.arena-event-nav .ap-countdown--compact.is-urgent {
+  color: #ff5a5f;
+}
+
+.arena-event-nav .ap-countdown__divider {
+  height: 1rem;
+  width: 1px;
+  flex-shrink: 0;
+  background: var(--ap-border-input);
+}
+
+.arena-play .ap-skel {
+  border-radius: var(--ap-radius);
+  background: color-mix(in srgb, var(--ap-border-strong) 55%, transparent);
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}

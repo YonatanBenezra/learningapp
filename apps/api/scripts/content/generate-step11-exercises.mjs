@@ -28,7 +28,6 @@ const PARTS = [
 
 const AGENT_TEMPLATES = [
   'agt-001-call-the-right-tool',
-  'agt-002-recover-and-stop',
   'agt-003-plan-the-sequence',
   'agt-004-call-budget',
   'agt-005-dedupe-and-halt',

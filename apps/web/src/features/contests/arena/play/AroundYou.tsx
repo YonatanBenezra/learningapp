@@ -23,18 +23,18 @@ export function AroundYou({
   return (
     <section
       className={cn(
-        "overflow-hidden bg-[#151C2B]",
-        !embedded && "rounded-sm border border-[#232C3D]",
+        "overflow-hidden bg-[var(--ap-surface)]",
+        !embedded && "rounded-sm border border-[var(--ap-border-strong)]",
       )}
     >
       {embedded ? null : (
         <div className="flex h-12 items-center justify-between gap-2 px-5">
-          <h2 className="text-[11px] font-semibold uppercase tracking-wider text-[#6B7891]">
+          <h2 className="text-[11px] font-semibold uppercase tracking-wider text-[var(--ap-text-muted)]">
             Around you
           </h2>
           <Link
             href={routes.contestScoreboard(contestSlug)}
-            className="text-xs text-[#6B7891] transition-colors hover:text-[#A4B1CD]"
+            className="text-xs text-[var(--ap-text-muted)] transition-colors hover:text-[var(--ap-text-secondary)]"
           >
             Scoreboard →
           </Link>
@@ -42,7 +42,7 @@ export function AroundYou({
       )}
       <ul>
         {rows.length === 0 ? (
-          <li className="border-t border-[#232C3D] px-5 py-8 text-center text-sm text-[#6B7891]">
+          <li className="border-t border-[var(--ap-border-strong)] px-5 py-8 text-center text-sm text-[var(--ap-text-muted)]">
             Join and climb the board to see operators near your rank.
           </li>
         ) : null}
@@ -50,28 +50,31 @@ export function AroundYou({
           <li
             key={row.rank}
             className={cn(
-              "relative flex h-11 items-center gap-3 border-t border-[#232C3D] px-5",
-              row.isYou && "bg-[#FF4D4D]/[0.03]",
+              "relative flex h-11 items-center gap-3 border-t border-[var(--ap-border-strong)] px-5",
+              row.isYou && "bg-[color-mix(in_srgb,var(--ap-accent)_6%,transparent)]",
             )}
           >
             {row.isYou ? (
-              <span className="absolute left-0 top-2 bottom-2 w-0.5 bg-[#FF4D4D]/70" aria-hidden />
+              <span
+                className="absolute top-2 bottom-2 left-0 w-0.5 bg-[color-mix(in_srgb,var(--ap-accent)_70%,transparent)]"
+                aria-hidden
+              />
             ) : null}
             <span
               className={cn(
                 "w-7 font-mono text-sm tabular-nums",
-                row.isYou ? "text-[#FF4D4D]" : "text-[#6B7891]",
+                row.isYou ? "text-[var(--ap-accent)]" : "text-[var(--ap-text-muted)]",
               )}
             >
               {row.rank}
             </span>
-            <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-[#1C2537] text-[10px] font-medium text-[#A4B1CD]">
+            <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-[var(--ap-surface-elevated)] text-[10px] font-medium text-[var(--ap-text-secondary)]">
               {row.name.slice(0, 2).toUpperCase()}
             </span>
-            <span className="flex min-w-0 flex-1 items-center gap-2 truncate text-sm text-[#A4B1CD]">
+            <span className="flex min-w-0 flex-1 items-center gap-2 truncate text-sm text-[var(--ap-text-secondary)]">
               {row.name}
               {row.isYou ? (
-                <span className="shrink-0 rounded border border-[#FF4D4D]/40 px-1.5 py-0.5 text-[9px] font-semibold uppercase text-[#FF4D4D]">
+                <span className="shrink-0 rounded border border-[color-mix(in_srgb,var(--ap-accent)_40%,transparent)] px-1.5 py-0.5 text-[9px] font-semibold uppercase text-[var(--ap-accent)]">
                   You
                 </span>
               ) : null}
@@ -79,7 +82,7 @@ export function AroundYou({
             <span
               className={cn(
                 "font-mono text-sm tabular-nums",
-                row.isYou ? "text-[#FF4D4D]" : "text-[#A4B1CD]",
+                row.isYou ? "text-[var(--ap-accent)]" : "text-[var(--ap-text-secondary)]",
               )}
             >
               {row.score.toLocaleString()}
@@ -88,7 +91,9 @@ export function AroundYou({
         ))}
       </ul>
       {hint ? (
-        <p className="border-t border-[#232C3D] py-2.5 text-center text-xs text-[#6B7891]">{hint}</p>
+        <p className="border-t border-[var(--ap-border-strong)] py-2.5 text-center text-xs text-[var(--ap-text-muted)]">
+          {hint}
+        </p>
       ) : null}
     </section>
   );
