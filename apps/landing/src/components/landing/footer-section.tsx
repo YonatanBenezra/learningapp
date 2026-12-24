@@ -1,10 +1,11 @@
-import { landingAnchors, navLinks, productAppUrl, site } from "@/config/site";
+import { appPaths, landingAnchors, navLinks, productAppUrl, signUpAppUrl, site } from "@/config/site";
 import { LandingLogo } from "./landing-logo";
 
-const practiceUrl = productAppUrl("/practice");
-const loginUrl = productAppUrl("/login");
-const contestsUrl = productAppUrl("/contests");
-const rankingUrl = productAppUrl("/dashboard/ranking");
+const signUpUrl = signUpAppUrl();
+const practiceUrl = productAppUrl(appPaths.practice);
+const loginUrl = productAppUrl(appPaths.signIn);
+const contestsUrl = productAppUrl(appPaths.contests);
+const rankingUrl = productAppUrl(appPaths.ranking);
 
 const FOOTER_COLUMNS = [
   {
@@ -16,6 +17,7 @@ const FOOTER_COLUMNS = [
   {
     title: "Application",
     links: [
+      { label: "Create account", href: signUpUrl, external: true },
       { label: "Log in", href: loginUrl, external: true },
       { label: "Start practice", href: practiceUrl, external: true },
       { label: "Contests", href: contestsUrl, external: true },
@@ -46,7 +48,7 @@ export function FooterSection() {
               <LandingLogo className="lp-footer__logo" />
               <p className="lp-bracket lp-bracket--on-dark">{site.tagline}</p>
               <p className="lp-footer__blurb">{site.description}</p>
-              <a href={practiceUrl} className="lp-btn lp-btn--brace lp-footer__cta">
+              <a href={signUpUrl} className="lp-btn lp-btn--brace lp-footer__cta">
                 {"{ Start practice }"}
               </a>
             </div>
@@ -85,11 +87,18 @@ export function FooterSection() {
 
           <div className="lp-footer__bar">
             <p className="lp-footer__legal">
-              © {year} {site.name}. Marketing site — product at{" "}
-              <a href={practiceUrl} className="lp-footer__link lp-footer__link--accent">
-                app
+              © {year} {site.name}.{" "}
+              <a href={signUpUrl} className="lp-footer__link lp-footer__link--accent">
+                Create account
               </a>
-              .
+              {" · "}
+              <a href={loginUrl} className="lp-footer__link">
+                Log in
+              </a>
+              {" · "}
+              <a href={practiceUrl} className="lp-footer__link">
+                App
+              </a>
             </p>
             <p className="lp-footer__meta">
               <span className="lp-footer__status" aria-hidden />

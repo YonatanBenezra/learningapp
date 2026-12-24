@@ -28,12 +28,30 @@ const inter = Inter({
   display: "swap",
 });
 
+const siteUrl =
+  process.env.NEXT_PUBLIC_LANDING_SITE_URL?.replace(/\/$/, "") ?? "https://aiwarss.com";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: {
     default: `${site.name} · ${site.tagline}`,
     template: `%s · ${site.name}`,
   },
   description: site.description,
+  openGraph: {
+    type: "website",
+    locale: "en_US",
+    siteName: site.name,
+    title: `${site.name} · ${site.tagline}`,
+    description: site.description,
+    images: [{ url: "/brand/ai-warss-favicon.png", width: 128, height: 128, alt: site.name }],
+  },
+  twitter: {
+    card: "summary",
+    title: `${site.name} · ${site.tagline}`,
+    description: site.description,
+    images: ["/brand/ai-warss-favicon.png"],
+  },
   icons: {
     icon: [
       { url: "/brand/favicon.ico", sizes: "48x48" },

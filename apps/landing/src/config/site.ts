@@ -28,8 +28,18 @@ export const navLinks = [
   { label: "Platform", href: "/#product" },
   { label: "Practice", href: "/#practice" },
   { label: "Contests", href: "/#contests" },
-  { label: "Workflow", href: "/#how" },
+  { label: "How it works", href: "/#how" },
+  { label: "Why", href: "/#why" },
 ] as const;
+
+/** Product app paths (web hub). */
+export const appPaths = {
+  signIn: "/sign-in",
+  signUp: "/sign-up",
+  practice: "/practice",
+  contests: "/contests",
+  ranking: "/dashboard/ranking",
+} as const;
 
 export const landingAnchors = {
   platform: "/#product",
@@ -41,6 +51,10 @@ export const landingAnchors = {
 } as const;
 
 /** Main product app (login, dashboard, practice). */
+export function signUpAppUrl(): string {
+  return productAppUrl(appPaths.signUp);
+}
+
 export function productAppUrl(path = ""): string {
   const base = (
     process.env.NEXT_PUBLIC_WEB_APP_URL ?? "http://localhost:3000"

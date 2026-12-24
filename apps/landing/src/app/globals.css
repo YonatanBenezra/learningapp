@@ -298,6 +298,17 @@ html[data-theme="light"] .lp-brand-logo > .lp-brand-logo-light {
   gap: 1.5rem;
 }
 
+@media (min-width: 1024px) and (max-width: 1280px) {
+  .lp-nav__links {
+    gap: 0.85rem;
+  }
+
+  .lp-nav__link {
+    font-size: 0.8125rem;
+    letter-spacing: 0.08em;
+  }
+}
+
 @media (max-width: 1023px) {
   .lp-nav__start {
     gap: 0;

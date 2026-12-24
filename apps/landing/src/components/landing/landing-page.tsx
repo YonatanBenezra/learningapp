@@ -1,4 +1,4 @@
-import { productAppUrl, site } from "@/config/site";
+import { productAppUrl, signUpAppUrl, site } from "@/config/site";
 import { HeroStageBackground } from "./hero-stage-bg";
 import { ManifestoWorkflowSection } from "./manifesto-workflow-section";
 import { PlatformSection } from "./platform-section";
@@ -12,16 +12,13 @@ import { HeroItem, HeroStagger, ScrollReveal, StaggerGrid, StaggerItem } from ".
 import { FooterSection } from "./footer-section";
 import { CountUp, LandingScrollRoot } from "./scroll-effects";
 
-const loginUrl = productAppUrl("/login");
-const signupUrl = productAppUrl("/login");
+const signUpUrl = signUpAppUrl();
 const practiceUrl = productAppUrl("/practice");
-const contestsUrl = productAppUrl("/contests");
-const rankingUrl = productAppUrl("/dashboard/ranking");
 
 export function LandingPage() {
   return (
     <LandingScrollRoot>
-      <LandingNavbar signupUrl={signupUrl} />
+      <LandingNavbar signupUrl={signUpUrl} />
 
       <div className="lp-hero-stage">
         <HeroStageBackground />
@@ -81,14 +78,14 @@ export function LandingPage() {
           <div className="lp-inset">
           <StaggerGrid className="lp-stats__grid">
             {[
-              { v: 49, suffix: "+", label: "Graded scenarios" },
-              { v: 5, suffix: "", label: "Engineering tracks" },
-              { v: 100, suffix: "%", label: "Harness-first scoring" },
-              { v: 0, suffix: "", label: "Live events", text: "CTF-ready" },
+              { kind: "count" as const, v: 5, suffix: "", label: "Engineering tracks" },
+              { kind: "count" as const, v: 100, suffix: "%", label: "Harness-first scoring" },
+              { kind: "text" as const, text: "Trace-backed", label: "Grading artifacts" },
+              { kind: "text" as const, text: "CTF-ready", label: "Contest workflows" },
             ].map((s) => (
               <StaggerItem key={s.label}>
                 <article className="lp-stat-card">
-                  {s.text ? (
+                  {s.kind === "text" ? (
                     <span className="lp-stat-card__value">{s.text}</span>
                   ) : (
                     <CountUp value={s.v} suffix={s.suffix} />
@@ -121,7 +118,7 @@ export function LandingPage() {
                 Open an account, run your first lab, with harness-first scoring and contest-ready
                 workflows — no demo-chat reps.
               </p>
-              <a href={signupUrl} className="lp-btn lp-btn--cta-band">
+              <a href={signUpUrl} className="lp-btn lp-btn--cta-band">
                 Start practice
               </a>
             </ScrollReveal>
