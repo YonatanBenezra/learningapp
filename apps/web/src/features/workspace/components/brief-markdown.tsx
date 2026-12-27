@@ -43,6 +43,19 @@ export function BriefMarkdown({ text, compact = false }: { text: string; compact
   );
 }
 
+/** Longer explanation of a brief, closed until the learner asks for it. */
+export function BriefReadMore({ text }: { text?: string }) {
+  if (!text?.trim()) {
+    return null;
+  }
+  return (
+    <details className="lp-ws-read-more">
+      <summary>Read more</summary>
+      <BriefMarkdown text={text} compact />
+    </details>
+  );
+}
+
 function inline(text: string) {
   const parts = text.split(/(\*\*[^*]+\*\*|`[^`]+`)/g);
   return parts.map((part, index) => {

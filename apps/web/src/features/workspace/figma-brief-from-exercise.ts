@@ -1,7 +1,7 @@
 import type { HintList } from "@/types/hint";
 import type { Exercise, PublicSampleItem } from "@/types/exercise";
 import type { FigmaBriefContent, FigmaBriefSubmission } from "./components/brief-panel";
-import { briefAfterGoal, buildExerciseGuide } from "./exercise-brief-sections";
+import { briefAfterGoal, buildExerciseGuide, splitBriefDetails } from "./exercise-brief-sections";
 import { formatGateThreshold, gateMetricLabel, gradedGates } from "./gates";
 
 function schemaFieldKeys(schema: unknown): string[] {
@@ -67,6 +67,7 @@ export function buildFigmaBriefFromExercise(
   },
 ): FigmaBriefContent {
   const guide = buildExerciseGuide(exercise);
+  const { brief, details } = splitBriefDetails(exercise.briefMd ?? "");
   const fields = schemaFieldKeys(exercise.submissionSchema);
   const shortId = exercise.slug.replace(/^rag-(\d+).*/, "rag-$1");
   const submissionCount = options?.submissionCount ?? 0;
@@ -82,7 +83,8 @@ export function buildFigmaBriefFromExercise(
       solved: submissionCount > 0 ? `${submissionCount} submitted` : "Not submitted",
     },
     goal: guide.goal,
-    fullBriefMd: briefAfterGoal(exercise.briefMd ?? ""),
+    fullBriefMd: briefAfterGoal(brief),
+    detailsMd: details,
     constraint: {
       metric: primary?.metric ?? "Pass criteria",
       threshold: primary?.threshold ?? "",

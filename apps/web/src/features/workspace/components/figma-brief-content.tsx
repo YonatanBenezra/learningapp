@@ -16,7 +16,7 @@ import type { Exercise } from "@/types/exercise";
 import { cn } from "@/lib/utils";
 import type { FigmaBriefContent, FigmaBriefSubmission } from "./brief-panel";
 import { configChanges, gateDeltas } from "../submission-diff";
-import { BriefMarkdown } from "./brief-markdown";
+import { BriefMarkdown, BriefReadMore } from "./brief-markdown";
 import { CostQualityChart } from "./cost-quality-chart";
 
 const DIFFICULTY_LABELS = { E: "Easy", M: "Medium", H: "Hard" } as const;
@@ -138,6 +138,8 @@ export function FigmaBriefBody({ content }: FigmaBriefBodyProps) {
           <BriefMarkdown text={content.fullBriefMd} compact />
         </section>
       ) : null}
+
+      <BriefReadMore text={content.detailsMd} />
 
       <section className="rounded-lg border border-lp-border bg-[color-mix(in_srgb,var(--color-ink)_4%,var(--color-card))]">
         <button

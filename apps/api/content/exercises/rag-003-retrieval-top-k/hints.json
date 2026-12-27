@@ -1,6 +1,6 @@
 [
-  "Open the Probe tab: at which rank does the real page sit for each question?",
-  "For services with news pages, the real page is often second or third. One page is not enough.",
+  "Open the Probe tab: at which rank is the page with the answer for each question?",
+  "For services with news pages, the page with the answer is often second or third. One page is not enough.",
   "Each page costs about 55 tokens of context. Count how many pages fit in 200.",
-  "Two or three pages catch nearly every answer and stay under budget."
+  "Three pages catch nearly every answer and stay under budget. Two still miss some."
 ]

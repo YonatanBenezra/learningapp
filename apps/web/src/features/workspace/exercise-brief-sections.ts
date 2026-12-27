@@ -96,6 +96,22 @@ export function briefAfterGoal(briefMd: string): string {
   return hasProse ? rest.join("\n\n").trim() : "";
 }
 
+/**
+ * Splits briefMd at an optional `## Read more` heading. The part before it is
+ * always shown; the part after it goes behind a "Read more" toggle. Briefs
+ * without the heading are returned whole, with no details.
+ */
+export function splitBriefDetails(briefMd: string): { brief: string; details: string } {
+  const match = /^##\s+Read more\s*$/im.exec(briefMd);
+  if (!match) {
+    return { brief: briefMd, details: "" };
+  }
+  return {
+    brief: briefMd.slice(0, match.index).trim(),
+    details: briefMd.slice(match.index + match[0].length).trim(),
+  };
+}
+
 function plainGoalText(block: string): string {
   return block.replace(/\*\*([^*]+)\*\*/g, "$1").trim();
 }
