@@ -14,7 +14,7 @@ import { RagLabPanel } from "./rag-lab-panel";
 import { RunPanel } from "./run-panel";
 import { SubmissionSurface } from "./submission-surface";
 import type { FigmaBriefContent } from "./brief-panel";
-import { BriefMarkdown } from "./brief-markdown";
+import { BriefMarkdown, BriefReadMore } from "./brief-markdown";
 // Mobile layout styles (scoped to .lp-ws--mobile / .lp-ws-mobile-*).
 import "../demo/workspace-demo.css";
 
@@ -250,6 +250,12 @@ function MobileBriefPane({
             </h2>
             <BriefMarkdown text={content.fullBriefMd} compact />
           </section>
+        ) : null}
+
+        {content.detailsMd ? (
+          <div className="mt-4">
+            <BriefReadMore text={content.detailsMd} />
+          </div>
         ) : null}
 
         <button

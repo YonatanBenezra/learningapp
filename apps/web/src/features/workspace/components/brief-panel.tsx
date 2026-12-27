@@ -7,7 +7,7 @@ import { SIMULATOR_LABELS } from "@/config/simulators";
 import type { Exercise, PublicSampleItem } from "@/types/exercise";
 import type { HintList } from "@/types/hint";
 import { hintsApi } from "../hints-api";
-import { buildExerciseGuide } from "../exercise-brief-sections";
+import { briefAfterGoal, buildExerciseGuide, splitBriefDetails } from "../exercise-brief-sections";
 import { BriefMarkdown } from "./brief-markdown";
 import {
   FigmaBriefBody,
@@ -96,6 +96,8 @@ export type FigmaBriefContent = {
   goal: string;
   /** briefMd below the title and goal paragraph, rendered as "Full brief". */
   fullBriefMd?: string;
+  /** briefMd below a `## Read more` heading, shown behind a toggle. */
+  detailsMd?: string;
   constraint: {
     metric: string;
     threshold: string;
@@ -340,6 +342,11 @@ export function BriefPanel({
 }
 
 function DescriptionTab({ exercise, goal }: { exercise: Exercise; goal: string }) {
+  const { brief, details } = splitBriefDetails(exercise.briefMd ?? "");
+  // This view has no gates box, so the "Read more" part (with the pass criteria) stays visible.
+  const text = details
+    ? [briefAfterGoal(brief), details].filter(Boolean).join("\n\n")
+    : stripLeadingTitle(brief);
   return (
     <div className="lp-ws-tab-panel">
       <section className="lp-ws-info-block lp-ws-info-block--goal">
@@ -349,7 +356,7 @@ function DescriptionTab({ exercise, goal }: { exercise: Exercise; goal: string }
         </h2>
         <p className="lp-ws-info-text">{goal}</p>
       </section>
-      <BriefMarkdown text={stripLeadingTitle(exercise.briefMd ?? "")} />
+      <BriefMarkdown text={text} />
     </div>
   );
 }

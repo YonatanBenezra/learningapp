@@ -1,0 +1,5 @@
+[
+  "Look at one table row without its heading. Can you tell which product it is?",
+  "Heading-aware splitting adds the page title and the section heading to every chunk.",
+  "Right split but too many tokens? Make the chunks smaller. Two table rows per chunk is enough, about 60 characters."
+]

@@ -25,9 +25,9 @@ import {
 } from "lucide-react";
 import { useState } from "react";
 import type { Exercise } from "@/types/exercise";
-import { briefAfterGoal } from "../exercise-brief-sections";
+import { briefAfterGoal, splitBriefDetails } from "../exercise-brief-sections";
 import { useGuardrailsLevels } from "../guardrails-levels";
-import { BriefMarkdown } from "./brief-markdown";
+import { BriefMarkdown, BriefReadMore } from "./brief-markdown";
 import type { FigmaBriefContent } from "./brief-panel";
 import type { G1Debrief } from "../guardrails-g1-debrief";
 import {
@@ -94,7 +94,8 @@ export function GuardrailsLeftPanel({
       setHintPending(false);
     }
   };
-  const fullBrief = briefAfterGoal(exercise.briefMd ?? "");
+  const { brief, details } = splitBriefDetails(exercise.briefMd ?? "");
+  const fullBrief = briefAfterGoal(brief);
   const levels = useGuardrailsLevels(variant === "g2" ? "g2" : "g1");
   const activeMeta = levels.find((row) => row.level === activeLevel) ?? levels[0];
   const unlockedHints = hints.filter((h) => h.unlocked).length;
@@ -206,6 +207,8 @@ export function GuardrailsLeftPanel({
             <BriefMarkdown text={fullBrief} compact />
           </section>
         ) : null}
+
+        <BriefReadMore text={details} />
 
         {variant === "g3" ? (
           <>

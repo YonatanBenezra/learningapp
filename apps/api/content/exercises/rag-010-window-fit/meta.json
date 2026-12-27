@@ -20,7 +20,7 @@
       "name": "Content pipeline"
     }
   ],
-  "briefMd": "# Phase 2 · Keep the Heading with the Row\n\nThe hardware catalogue is markdown: one page per category (Laptops, Monitors, Headsets…), a section per range, and a table per section. Every table uses the same model names (Air, Pro, Max, Mini), so a row on its own, such as `| Pro | 32 GB | 929 euros |`, could be any category in any range. Only the page title and the section heading say which \"Pro\" it is.\n\nYou control **chunk size**, **overlap** and **split strategy**. Retrieval is BM25, top 5 chunks. A question counts when the chunk holding its table row is retrieved.\n\n**Gates:** recall@5 ≥ 0.90 and mean context tokens (top-5 chunks) ≤ 165 on the hidden set.\n",
+  "briefMd": "# Phase 2 · Keep the Heading with the Row\n\nTables reuse the same model names, so each row needs its headings. Choose how text is cut (chunkSize, splitStrategy) to keep them together without extra text.\n\n## Read more\n\nThe hardware catalogue is markdown: one page per category (Laptops, Monitors, Headsets…), a section per range, and a table per section. Every table uses the same model names (Air, Pro, Max, Mini), so a row on its own, such as `| Pro | 32 GB | 929 euros |`, could be any category in any range. Only the page title and the section heading say which \"Pro\" it is.\n\nYou control **chunk size**, **overlap** and **split strategy**. Retrieval is BM25, top 5 chunks. A question counts when the chunk holding its table row is retrieved.\n\n**Gates:** recall@5 ≥ 0.90 and mean context tokens (top-5 chunks) ≤ 165 on the hidden set.\n",
   "submissionSchema": {
     "type": "object",
     "additionalProperties": false,

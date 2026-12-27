@@ -1,0 +1,5 @@
+[
+  "The starter chunks are too big. Make them smaller, then open the Chunks tab: is an answer now cut in two?",
+  "Overlap repeats the end of one chunk at the start of the next. With sentence splitting it repeats whole sentences.",
+  "Make a chunk long enough for two sentences (about 180 to 200 characters) and the overlap long enough for one (about 100)."
+]
