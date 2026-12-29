@@ -1,0 +1,5 @@
+[
+  "bm25 matches words, so an English question cannot match a Bangla page.",
+  "dense compares meaning, but its model must know both languages.",
+  "Use dense with the multilingual model. Bangla pages cost more tokens, so keep topK low, about 2."
+]

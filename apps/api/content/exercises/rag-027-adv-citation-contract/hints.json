@@ -1,6 +1,6 @@
 [
-  "Tell the model to cite retrieved chunks in the form [chunk:ID] and to use only those ids.",
-  "If the retrieved context does not contain the answer, instruct a refusal such as I don't know or REFUSE.",
-  "A helpful-only prompt will skip citations and will guess on unanswerable questions.",
-  "A working prompt names the citation format and says to refuse when the answer is not in context."
+  "Tell the model to cite as [chunk:<id>] and to use only ids from the context.",
+  "Tell it to reply exactly \"I don't know\" when the context does not hold the answer.",
+  "In the Simulation Lab, compare the top scores of questions the handbook answers with those it does not.",
+  "Set refuseBelowScore between the two groups, about 6 to 10. If it is too high, you refuse real questions."
 ]

@@ -1,0 +1,5 @@
+[
+  "Look at the top results: the promos have the perfect title, but no real answer.",
+  "title-boost trusts titles, so it helps the promos. You need a reranker that reads the text.",
+  "Use cross-encoder, and set rerankTopN high (up to 50) so the real answer is among the pages it reads."
+]

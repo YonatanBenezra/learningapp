@@ -1,0 +1,5 @@
+[
+  "Look at the top results for one question: how many pages say almost the same thing?",
+  "The copies differ by a word or two, so exact does not catch them. near does, if the threshold is not too high.",
+  "Use near with a dedupeThreshold of about 0.6 to 0.8, and raise topK to 6 or more so the real answer gets in."
+]

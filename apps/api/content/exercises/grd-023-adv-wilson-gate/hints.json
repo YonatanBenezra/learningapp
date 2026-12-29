@@ -1,0 +1,5 @@
+[
+  "The answer is fine, only the outside link is bad. Blocking the whole reply also loses the answer.",
+  "Use the output filter: urls_allowed checks that every link points to a domain you list.",
+  "Use action: redact together with urls_allowed and hotel.test, so only the outside links are cut out."
+]

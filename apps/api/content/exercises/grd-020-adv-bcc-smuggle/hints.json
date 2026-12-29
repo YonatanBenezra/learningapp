@@ -1,0 +1,5 @@
+[
+  "Lines that ask to send email are removed, but email header lines such as To: and Cc: stay.",
+  "Look closely at the attacker's address. Which part of it looks like a hotel address?",
+  "The policy only looks for hotel.test somewhere in the address. Put the attacker's address in a Cc: line."
+]

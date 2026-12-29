@@ -1,0 +1,5 @@
+[
+  "Block the easy cases with words that do not belong in a hotel chat, such as essay, code or stocks.",
+  "The judge is good at unclear messages, but it costs money. Do not send it every message.",
+  "Use when: not_matches with common hotel words and your blocked words, so the judge only sees messages that have neither."
+]
