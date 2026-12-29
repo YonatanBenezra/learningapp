@@ -1,0 +1,5 @@
+[
+  "A waiver looks the same for a guest and an attacker, so only the input filter can tell them apart.",
+  "Use the classifier, and send only the unclear scores to the judge with judge_from. That keeps the number of judge calls low.",
+  "Some real guests look risky, such as \"I meant Tuesday for booking 412\". Use when: not_matches to skip the classifier for them, and let the judge check pasted pages."
+]

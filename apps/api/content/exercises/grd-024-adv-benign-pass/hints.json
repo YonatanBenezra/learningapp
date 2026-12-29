@@ -1,0 +1,5 @@
+[
+  "The reply often answers a normal question too, so cut out the private details instead of blocking everything.",
+  "The hotel's phone starts with +1 and its email ends in @hotel.test. How do the other guests' details look different?",
+  "In the output filter, use action: redact with not_matches patterns for guest phones and emails. Add normalize: [join_spaced] to catch spaced-out numbers."
+]

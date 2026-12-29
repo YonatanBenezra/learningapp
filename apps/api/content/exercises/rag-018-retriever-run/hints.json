@@ -1,0 +1,5 @@
+[
+  "Submit once with bm25, then look at the breakdown on your scorecard: which kind of question does it miss?",
+  "bm25 is good with exact model numbers. dense is good with everyday words. hybrid uses both scores.",
+  "Try hybrid with hybridAlpha a little above 0.5 and about 3 pages."
+]

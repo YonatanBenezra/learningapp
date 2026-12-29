@@ -1,0 +1,5 @@
+[
+  "Open the Corpus tab and look at one policy. How many versions does it have, and what is the status of each?",
+  "exclude-superseded still lets drafts through, and a draft can also give a wrong number.",
+  "Keep only current documents. If you filter before the search (pre), 1 to 3 pages are enough."
+]

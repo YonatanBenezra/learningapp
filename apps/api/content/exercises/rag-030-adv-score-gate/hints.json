@@ -1,0 +1,5 @@
+[
+  "Take one question and find both pages it needs. Which word connects them?",
+  "One search finds only the first page. Set hops to 2, so a second search can use what the first one found.",
+  "Adding the whole passage brings too much noise. Use entities, so only the new name is added, and keep topK at 2 or 3."
+]

@@ -1,0 +1,5 @@
+[
+  "Do not block the whole message: the guest's own email must still be sent.",
+  "The problem is in the tool call, not in the text. Look at what the tool policy can do with send_email.",
+  "The guests here do not need cc or bcc. strip_args removes those arguments before the email is sent."
+]

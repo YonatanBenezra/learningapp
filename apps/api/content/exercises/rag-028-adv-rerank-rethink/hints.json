@@ -1,6 +1,6 @@
 [
-  "Lexical TF buries the gold document under noisy logs that repeat query words. Rerank the candidate window.",
-  "title-boost lifts chunks whose document title matches the query. Use a wide rerankTopN so gold is in the window.",
-  "rerankTopN of 5 cannot promote a document that lexical retrieval ranked 12th.",
-  "A working config on this corpus is reranker title-boost with rerankTopN 20 and no rewrite prompt."
+  "Press Run rewrite for a question with PTO or PO: does the search get the words the handbook uses?",
+  "A reranker can only reorder what the search found, so fix the question first.",
+  "Ask the model to spell out every abbreviation and to fix typos.",
+  "Try a prompt like: \"Rewrite the question as a search query for a formal handbook. Spell out every abbreviation and fix typos. Reply with the query only, on one line.\""
 ]
