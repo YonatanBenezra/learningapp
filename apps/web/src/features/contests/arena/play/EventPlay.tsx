@@ -134,28 +134,38 @@ export function EventPlay({ initial }: { initial: ContestDetail }) {
     [filters, setFilters],
   );
 
+  const statusLines = useMemo(() => {
+    const lines: string[] = [];
+    if (personalOver && !scoringBanner) {
+      lines.push("Your personal timer has ended — challenges may still be open for capture.");
+    }
+    if (scoringBanner) {
+      lines.push(scoringBanner);
+    }
+    return lines;
+  }, [personalOver, scoringBanner]);
+
   return (
     <div className="arena-play ap-page min-h-full pb-10">
-      {personalOver ? (
-        <p className="ap-banner border-b py-2 text-center text-xs">
-          Your personal timer has ended — challenges may still be open for capture.
-        </p>
-      ) : null}
-
-      {scoringBanner ? (
-        <div className="ap-banner ap-banner--scoring border-b">
-          <div className="lp-play-container px-6 py-2 text-xs leading-relaxed">
-            {scoringBanner}{" "}
-            {virtualHref ? (
-              <Link href={virtualHref} className="ap-link-accent">
-                Virtual practice
-              </Link>
-            ) : null}
+      {statusLines.length > 0 ? (
+        <div className="ap-status-banner border-b">
+          <div className="lp-play-container px-4 py-2.5 sm:px-6">
+            <p className="ap-status-banner__text">
+              {statusLines.join(" ")}
+              {virtualHref ? (
+                <>
+                  {" "}
+                  <Link href={virtualHref} className="ap-link-accent">
+                    Virtual practice
+                  </Link>
+                </>
+              ) : null}
+            </p>
           </div>
         </div>
       ) : null}
 
-      <main className="lp-play-container mt-6 px-6">
+      <main className="lp-play-container mt-5 px-4 sm:mt-6 sm:px-6">
         <MobileCategoryChips
           state={filters}
           onChange={setFilters}
@@ -175,6 +185,9 @@ export function EventPlay({ initial }: { initial: ContestDetail }) {
           </aside>
 
           <div className="play-col-center min-w-0">
+            <div className="mb-3 lg:hidden">
+              <OperatorAvatarCard />
+            </div>
             <OperatorStatsRow hud={hud} />
             <ChallengeBoardTable
               board={board}

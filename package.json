@@ -23,6 +23,8 @@
     "test": "npm run test -w @ai-warss/api",
     "test:ci": "npm run test:ci -w @ai-warss/api",
     "content:validate": "npm run content:validate -w @ai-warss/api",
+    "content:ingest": "npm run content:ingest-local -w @ai-warss/api",
+    "content:sync": "npm run content:sync-catalogue -w @ai-warss/api && npm run content:seed-core-15 -w @ai-warss/api",
     "sandbox:smoke": "npm run sandbox:smoke -w @ai-warss/api",
     "prisma:generate": "npm run prisma:generate -w @ai-warss/api",
     "prisma:migrate": "npm run prisma:migrate -w @ai-warss/api",

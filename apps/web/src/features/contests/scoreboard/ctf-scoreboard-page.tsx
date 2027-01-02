@@ -6,12 +6,14 @@ import { contestsApi } from "@/features/contests/contests-api";
 import { LeaderboardTable } from "./components/leaderboard-table";
 import { Podium } from "./components/podium";
 import { ScoreChart } from "./components/score-chart";
+import { ScoreboardHero } from "./components/scoreboard-hero";
 import { ScoreboardEmpty } from "./components/scoreboard-empty";
 import { ScoreboardError } from "./components/scoreboard-error";
 import { TeamSearch } from "./components/team-search";
 import { mapLeaderboardItem, mapLeaderboardPage } from "./map-leaderboard";
 import type { ScoreboardEntry } from "./types";
 import { ScoreboardSkeleton } from "./scoreboard-skeleton";
+import "@/features/contests/arena/play/arena-play-theme.css";
 import "./scoreboard.css";
 
 const PAGE_SIZE = 100;
@@ -125,12 +127,16 @@ export function CtfScoreboardPage({ slug }: { slug: string }) {
   const isInitialLoading = boardQuery.isPending && allRows.length === 0 && !boardQuery.isError;
 
   if (isInitialLoading) {
-    return <ScoreboardSkeleton />;
+    return (
+      <div className="arena-play ap-page lp-sb-root">
+        <ScoreboardSkeleton />
+      </div>
+    );
   }
 
   if (boardQuery.isError && allRows.length === 0) {
     return (
-      <div className="bg-[#0F1520] pb-10 text-white">
+      <div className="arena-play ap-page lp-sb-root">
         <ScoreboardError onRetry={() => void boardQuery.refetch()} />
       </div>
     );
@@ -138,7 +144,7 @@ export function CtfScoreboardPage({ slug }: { slug: string }) {
 
   if (total === 0 && sortedRows.length === 0) {
     return (
-      <div className="bg-[#0F1520] min-h-[50vh] pb-10 text-white">
+      <div className="arena-play ap-page lp-sb-root min-h-[50vh]">
         <ScoreboardEmpty slug={slug} />
       </div>
     );
@@ -146,15 +152,34 @@ export function CtfScoreboardPage({ slug }: { slug: string }) {
 
   const showCountry = sortedRows.some((r) => r.country.length === 2);
 
-  return (
-    <div className="bg-[#0F1520] pb-10 font-[family-name:var(--font-inter,Inter,sans-serif)] text-white">
-      <ScoreChart entries={chartEntries} maxScore={maxScore} />
+  const leader = podiumEntries[0];
+  const showPodium = Boolean(podiumEntries[0] || podiumEntries[1] || podiumEntries[2]);
 
-      {(podiumEntries[0] || podiumEntries[1] || podiumEntries[2]) && (
-        <div className="border-t border-[#232C3D] bg-[#151C2B] pb-14 pt-4">
-          <Podium entries={podiumEntries} />
+  return (
+    <div className="arena-play ap-page lp-sb-root">
+      <ScoreboardHero
+        totalOperators={total}
+        leader={leader}
+        maxScore={maxScore}
+        isRefreshing={boardQuery.isFetching && page === 1}
+      />
+
+      <div className="lp-sb-container lp-sb-bento">
+        <div className="lp-sb-bento__main">
+          <ScoreChart entries={chartEntries} maxScore={maxScore} />
         </div>
-      )}
+        {showPodium ? (
+          <aside className="lp-sb-bento__aside">
+            <Podium entries={podiumEntries} variant="rail" />
+          </aside>
+        ) : null}
+      </div>
+
+      {showPodium ? (
+        <div className="lp-sb-podium-stage-mobile">
+          <Podium entries={podiumEntries} variant="stage" />
+        </div>
+      ) : null}
 
       <TeamSearch
         query={query}

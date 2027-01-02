@@ -1,96 +1,131 @@
 "use client";
 
+import type { CSSProperties } from "react";
 import Link from "next/link";
-import { Crown } from "lucide-react";
+import { Crown, Trophy } from "lucide-react";
 import type { ScoreboardEntry } from "../types";
 import { RANK_TINT } from "../types";
 import { operatorProfileHref } from "../lib/profile-href";
 import { Flag } from "./flag";
 import { TeamAvatar } from "./team-avatar";
+import { cn } from "@/lib/utils";
 
 type PodiumCardProps = {
   entry: ScoreboardEntry;
   place: 1 | 2 | 3;
+  variant?: "stage" | "compact";
 };
 
-const BADGE = {
+const PLACE_META = {
   1: {
-    bg: RANK_TINT.gold,
-    content: <Crown className="size-[22px] text-[#1a1200]" strokeWidth={2.35} />,
+    tint: RANK_TINT.gold,
+    label: "1st",
+    icon: Crown,
+    stageOffset: "md:-translate-y-4",
   },
   2: {
-    bg: RANK_TINT.silver,
-    content: <span className="text-[16px] font-bold text-[#1c2230]">2</span>,
+    tint: RANK_TINT.silver,
+    label: "2nd",
+    icon: Trophy,
+    stageOffset: "",
   },
   3: {
-    bg: RANK_TINT.bronze,
-    content: <span className="text-[16px] font-bold text-[#2a1400]">3</span>,
+    tint: RANK_TINT.bronze,
+    label: "3rd",
+    icon: Trophy,
+    stageOffset: "",
   },
 } as const;
 
-export function PodiumCard({ entry, place }: PodiumCardProps) {
+export function PodiumCard({ entry, place, variant = "stage" }: PodiumCardProps) {
   const profileHref = operatorProfileHref(entry.id);
-  const badge = BADGE[place];
-  const heightClass = place === 1 ? "h-[368px]" : "h-[340px]";
+  const meta = PLACE_META[place];
+  const Icon = meta.icon;
+  const pct = entry.total > 0 ? Math.round((entry.solved / entry.total) * 100) : 0;
+  const compact = variant === "compact";
 
   const flagsNode = (
-    <span className="text-[13px] font-normal text-[#A4B1CD] underline decoration-[#A4B1CD]/80 underline-offset-[3px]">
+    <span className="lp-sb-podium-flags">
       {entry.solved}/{entry.total} flags
     </span>
   );
 
   return (
-    <div
-      className={`lp-sb-podium-card ${place === 1 ? "lp-sb-podium-card--first" : ""} ${heightClass}`}
+    <article
+      className={cn(
+        "lp-sb-podium-tile",
+        `lp-sb-podium-tile--p${place}`,
+        compact && "lp-sb-podium-tile--compact",
+        !compact && meta.stageOffset,
+      )}
+      style={{ "--lp-sb-podium-tint": meta.tint } as CSSProperties}
     >
-      <div
-        className="lp-sb-podium-rank-badge"
-        style={{ backgroundColor: badge.bg }}
-        aria-label={`Rank ${place}`}
-      >
-        {badge.content}
-      </div>
+      <div className="lp-sb-podium-tile__rail" aria-hidden />
+      <RankBadge place={place} tint={meta.tint} Icon={Icon} label={meta.label} compact={compact} />
 
-      <div className="lp-sb-podium-outer relative h-full bg-[#18202F] p-[5px]">
-        <div className="lp-sb-podium-inner relative flex h-full flex-col bg-[#1B2434] shadow-[inset_0_0_0_1px_#232C3D]">
-          {place === 1 ? <div className="lp-sb-podium-avatar-glow" aria-hidden /> : null}
+      <div className={cn("lp-sb-podium-tile__body", compact && "lp-sb-podium-tile__body--compact")}>
+        <div className="lp-sb-podium-tile__avatar">
+          <TeamAvatar name={entry.name} avatarUrl={entry.avatarUrl} size={compact ? 44 : 72} />
+        </div>
 
-          <div className="relative flex flex-1 flex-col items-center px-5 pt-11 text-center">
-            <div className="rounded-full ring-[3px] ring-[#2A3446] ring-offset-2 ring-offset-[#1B2434]">
-              <TeamAvatar name={entry.name} avatarUrl={entry.avatarUrl} size={76} />
-            </div>
-
-            <p className="mt-5 max-w-full truncate text-[20px] font-semibold leading-tight tracking-[-0.02em] text-white">
-              {entry.name}
-            </p>
-
-            <div className="mt-4 flex flex-wrap items-center justify-center gap-x-5 gap-y-1 text-[14px] text-[#A4B1CD]">
-          {entry.country ? (
-            <span className="inline-flex items-center gap-1.5">
-              <Flag country={entry.country} size={18} />
+        <div className="lp-sb-podium-tile__copy">
+          <p className="lp-sb-podium-tile__name">{entry.name}</p>
+          {!compact && entry.country ? (
+            <p className="lp-sb-podium-tile__locale">
+              <Flag country={entry.country} size={16} />
               <span>{entry.country}</span>
-            </span>
+            </p>
           ) : null}
-              <span className="font-mono text-[14px] tabular-nums tracking-tight text-[#A4B1CD]">
-                {entry.points.toLocaleString()} pts
-              </span>
-            </div>
+          <p className="lp-sb-podium-tile__score">
+            {entry.points.toLocaleString()}
+            <span className="lp-sb-podium-tile__score-unit">pts</span>
+          </p>
+          {compact ? (
+            <p className="lp-sb-podium-flags lp-sb-podium-flags--inline">{flagsNode}</p>
+          ) : null}
+        </div>
 
-            <div className="mt-auto pb-12 pt-6">
-              {profileHref ? (
-                <Link
-                  href={profileHref}
-                  className="transition-colors hover:text-[#FF4D4D] hover:decoration-[#FF4D4D]"
-                >
-                  {flagsNode}
-                </Link>
-              ) : (
-                flagsNode
-              )}
-            </div>
+        <div className="lp-sb-podium-tile__footer">
+          <div className="lp-sb-podium-tile__progress" aria-hidden>
+            <PodiumProgress pct={pct} />
           </div>
+          {profileHref ? (
+            <Link href={profileHref} className="lp-sb-podium-tile__link">
+              {flagsNode}
+            </Link>
+          ) : (
+            flagsNode
+          )}
         </div>
       </div>
+    </article>
+  );
+}
+
+function RankBadge({
+  place,
+  tint,
+  Icon,
+  label,
+  compact,
+}: {
+  place: 1 | 2 | 3;
+  tint: string;
+  Icon: typeof Crown;
+  label: string;
+  compact: boolean;
+}) {
+  return (
+    <div
+      className={cn("lp-sb-podium-tile__badge", compact && "lp-sb-podium-tile__badge--compact")}
+      style={{ backgroundColor: tint }}
+      aria-label={`Rank ${place}`}
+    >
+      {place === 1 ? <Icon className="size-4 text-[#1a1200]" strokeWidth={2.35} /> : <span>{label}</span>}
     </div>
   );
+}
+
+function PodiumProgress({ pct }: { pct: number }) {
+  return <div className="lp-sb-podium-tile__progress-fill" style={{ width: `${pct}%` }} />;
 }

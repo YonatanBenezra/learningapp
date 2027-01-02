@@ -11,7 +11,7 @@ export function OperatorAvatarCard() {
   return (
     <div className="ap-avatar-card">
       <span
-        className="flex size-20 items-center justify-center rounded-md text-2xl font-bold text-[var(--ap-accent-on)]"
+        className="flex size-[4.5rem] items-center justify-center rounded-full text-xl font-semibold text-white shadow-sm ring-2 ring-[var(--ap-border)] ring-offset-2 ring-offset-[var(--ap-surface)]"
         style={{ backgroundColor: avatarColorForName(label) }}
         aria-hidden
       >

@@ -1,3 +1,5 @@
+/* Contest arena / scoreboard topbar — tokens follow data-theme via data-arena-nav */
+
 html[data-workspace="catalog"][data-arena-nav="1"],
 html[data-arena-nav="1"] {
   --lp-dash-nav-h: 3.5rem;
@@ -5,6 +7,36 @@ html[data-arena-nav="1"] {
   --lp-dash-nav-gap: 0px;
   --lp-dash-nav-offset: calc(var(--lp-dash-nav-h) + env(safe-area-inset-top, 0px));
   --arena-event-nav-top: calc(var(--lp-dash-nav-h) + env(safe-area-inset-top, 0px));
+
+  --ap-accent: var(--color-brand, #ff4d4d);
+  --ap-accent-on: #0f1520;
+  --ap-bg: #0f1520;
+  --ap-nav-bg: #0f1520;
+  --ap-nav-border: #1a2232;
+  --ap-nav-text: #ffffff;
+  --ap-nav-muted: #6b7891;
+  --ap-nav-hover: #a4b1cd;
+  --ap-surface-elevated: #151c2b;
+  --ap-border-input: #2a3446;
+  --ap-text: #ffffff;
+  --ap-text-secondary: #a4b1cd;
+  --ap-text-muted: #6b7891;
+  --ap-radius-pill: 9999px;
+}
+
+html[data-theme="light"][data-arena-nav="1"] {
+  --ap-accent-on: #ffffff;
+  --ap-bg: var(--dash-content-bg, #f6f5f2);
+  --ap-nav-bg: #ffffff;
+  --ap-nav-border: color-mix(in srgb, var(--lp-border-subtle, #e6e3dc) 88%, transparent);
+  --ap-nav-text: var(--dash-content-ink, #0f172a);
+  --ap-nav-muted: #64748b;
+  --ap-nav-hover: #334155;
+  --ap-surface-elevated: #f1f5f9;
+  --ap-border-input: color-mix(in srgb, var(--lp-border-subtle, #e6e3dc) 95%, transparent);
+  --ap-text: var(--dash-content-ink, #0f172a);
+  --ap-text-secondary: #475569;
+  --ap-text-muted: #64748b;
 }
 
 .arena-event-nav {
@@ -14,8 +46,13 @@ html[data-arena-nav="1"] {
 }
 
 .arena-event-nav__bar {
-  border-bottom: 1px solid #1a2232;
-  background: #0f1520;
+  border-bottom: 1px solid var(--ap-nav-border);
+  background: var(--ap-nav-bg);
+  color: var(--ap-nav-text);
+}
+
+html[data-theme="light"][data-arena-nav="1"] .arena-event-nav__bar {
+  box-shadow: 0 1px 0 color-mix(in srgb, var(--ap-nav-text) 4%, transparent);
 }
 
 .arena-event-nav__inner {
@@ -43,12 +80,12 @@ html[data-arena-nav="1"] {
   font-size: 1rem;
   font-weight: 600;
   line-height: 1.25;
-  color: #fff;
+  color: var(--ap-nav-text);
   transition: opacity 0.15s ease;
 }
 
 .arena-event-nav__title:hover {
-  opacity: 0.92;
+  opacity: 0.88;
 }
 
 .arena-event-nav__tabs {
@@ -74,17 +111,17 @@ html[data-arena-nav="1"] {
   font-size: 0.875rem;
   font-weight: 500;
   line-height: 1;
-  color: #6b7891;
+  color: var(--ap-nav-muted);
   background: transparent;
   transition: color 0.15s ease;
 }
 
 .arena-event-nav__tab:hover {
-  color: #a4b1cd;
+  color: var(--ap-nav-hover);
 }
 
 .arena-event-nav__tab.is-active {
-  color: #fff;
+  color: var(--ap-nav-text);
 }
 
 .arena-event-nav__tab.is-active::after {
@@ -94,7 +131,7 @@ html[data-arena-nav="1"] {
   right: 0.35rem;
   bottom: 0;
   height: 2px;
-  background: #FF4D4D;
+  background: var(--ap-accent);
 }
 
 .arena-event-nav__tab-icon {
@@ -115,7 +152,6 @@ html[data-arena-nav="1"] {
   }
 }
 
-
 .arena-event-nav__icon-btn {
   display: none;
   align-items: center;
@@ -124,7 +160,7 @@ html[data-arena-nav="1"] {
   height: 2.25rem;
   border: none;
   border-radius: 999px;
-  color: #a4b1cd;
+  color: var(--ap-nav-hover);
   background: transparent;
   cursor: pointer;
   transition:
@@ -139,11 +175,84 @@ html[data-arena-nav="1"] {
 }
 
 .arena-event-nav__icon-btn:hover {
-  background: #151c2b;
-  color: #fff;
+  background: var(--ap-surface-elevated);
+  color: var(--ap-nav-text);
 }
 
 html[data-arena-nav="1"] .lp-app-main {
   padding-top: 0;
-  background: #0f1520;
+  background: var(--ap-bg);
+}
+
+/* Countdown pill */
+.arena-event-nav .ap-countdown {
+  display: inline-flex;
+  max-width: 100%;
+  flex-wrap: wrap;
+  align-items: center;
+  border-radius: var(--ap-radius-pill);
+  border: 1px solid var(--ap-border-input);
+  background: color-mix(in srgb, var(--ap-nav-bg) 88%, var(--ap-surface-elevated));
+  padding: 0.5rem 1rem 0.5rem 1.25rem;
+  font-size: 0.8125rem;
+  color: var(--ap-text-secondary);
+}
+
+html[data-theme="light"][data-arena-nav="1"] .arena-event-nav .ap-countdown {
+  background: var(--ap-surface-elevated);
+}
+
+.arena-event-nav .ap-countdown--ended {
+  padding-inline: 1.25rem;
+  color: var(--ap-text-muted);
+}
+
+.arena-event-nav .ap-countdown--compact {
+  padding: 0.375rem 0.75rem;
+}
+
+.arena-event-nav .ap-countdown__label {
+  color: var(--ap-text-muted);
+}
+
+.arena-event-nav .ap-countdown__value {
+  color: var(--ap-text);
+}
+
+.arena-event-nav .ap-countdown__value.is-urgent,
+.arena-event-nav .ap-countdown--compact.is-urgent {
+  color: #ff5a5f;
+}
+
+.arena-event-nav .ap-countdown__divider {
+  height: 1rem;
+  width: 1px;
+  flex-shrink: 0;
+  background: var(--ap-border-input);
+}
+
+/* Theme toggle — match nav chrome in light + dark */
+.arena-event-nav .lp-theme-topbar {
+  --lp-theme-topbar-accent: var(--ap-accent);
+  flex-shrink: 0;
+  border: 1px solid var(--ap-border-input);
+  background: var(--ap-surface-elevated);
+}
+
+.arena-event-nav .lp-theme-topbar-btn {
+  color: var(--ap-nav-muted);
+}
+
+.arena-event-nav .lp-theme-topbar-btn:hover {
+  color: var(--ap-nav-hover);
+  background: color-mix(in srgb, var(--ap-nav-text) 6%, transparent);
+}
+
+.arena-event-nav .lp-theme-topbar-btn.is-active {
+  background: var(--ap-accent);
+  color: var(--ap-accent-on);
+}
+
+html[data-theme="light"][data-arena-nav="1"] .arena-event-nav .lp-theme-topbar {
+  background: color-mix(in srgb, var(--ap-nav-bg) 70%, var(--ap-surface-elevated));
 }

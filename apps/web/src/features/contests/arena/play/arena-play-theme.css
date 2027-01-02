@@ -14,7 +14,7 @@
   --ap-accent-on: #0f1520;
   --ap-unsolved-accent: #ffaf00;
   --ap-progress-track: #2e3b1a;
-  --ap-radius: 0.5rem;
+  --ap-radius: 0.625rem;
   --ap-radius-pill: 9999px;
   --ap-shadow: none;
 }
@@ -74,14 +74,27 @@ html[data-arena-nav="1"] .lp-app-main {
   color: var(--ap-text-secondary);
 }
 
-.arena-play .ap-banner {
-  border-color: var(--ap-border-strong);
-  background: var(--ap-surface);
-  color: var(--ap-text-muted);
+html[data-theme="light"] .arena-play.ap-page {
+  background: linear-gradient(180deg, var(--ap-bg) 0%, color-mix(in srgb, var(--ap-bg) 88%, #fff) 100%);
 }
 
-.arena-play .ap-banner--scoring {
-  background: color-mix(in srgb, var(--ap-bg) 92%, var(--ap-surface));
+.arena-play .ap-status-banner {
+  border-color: var(--ap-border);
+  background: color-mix(in srgb, var(--ap-surface) 94%, var(--ap-accent) 6%);
+}
+
+.arena-play .ap-status-banner__text {
+  margin: 0;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  color: var(--ap-text-secondary);
+  text-align: center;
+}
+
+@media (min-width: 640px) {
+  .arena-play .ap-status-banner__text {
+    text-align: left;
+  }
 }
 
 .arena-play .ap-link-accent {
@@ -99,6 +112,10 @@ html[data-arena-nav="1"] .lp-app-main {
   box-shadow: var(--ap-shadow);
 }
 
+.arena-play .ap-stats-row {
+  margin-bottom: 1.25rem;
+}
+
 .arena-play .ap-stat-card {
   position: relative;
   display: flex;
@@ -106,6 +123,7 @@ html[data-arena-nav="1"] .lp-app-main {
   flex-direction: column;
   align-items: center;
   justify-content: center;
+  border: 1px solid var(--ap-border);
   border-radius: var(--ap-radius);
   background: var(--ap-surface);
   padding: 0 0.75rem;
@@ -154,6 +172,7 @@ html[data-arena-nav="1"] .lp-app-main {
   height: 4.875rem;
   align-items: center;
   gap: 0.75rem;
+  border: 1px solid var(--ap-border);
   border-radius: var(--ap-radius);
   background: var(--ap-surface);
   padding: 0 1rem;
@@ -176,15 +195,15 @@ html[data-arena-nav="1"] .lp-app-main {
 
 .arena-play .ap-avatar-card {
   display: flex;
-  aspect-ratio: 1;
   width: 100%;
   max-width: 9.375rem;
   flex-direction: column;
   align-items: center;
   justify-content: center;
+  border: 1px solid var(--ap-border);
   border-radius: var(--ap-radius);
   background: var(--ap-surface);
-  padding: 0.75rem;
+  padding: 1.25rem 0.75rem;
   box-shadow: var(--ap-shadow);
 }
 
@@ -205,6 +224,7 @@ html[data-arena-nav="1"] .lp-app-main {
   max-height: 45rem;
   flex-direction: column;
   overflow: hidden;
+  border: 1px solid var(--ap-border);
   border-radius: var(--ap-radius);
   background: var(--ap-surface);
   box-shadow: var(--ap-shadow);
@@ -295,13 +315,48 @@ html[data-arena-nav="1"] .lp-app-main {
 
 .arena-play .ap-section-panel {
   overflow: hidden;
+  border: 1px solid var(--ap-border);
+  border-radius: 0 var(--ap-radius) var(--ap-radius) var(--ap-radius);
   background: var(--ap-surface);
   box-shadow: var(--ap-shadow);
 }
 
+.arena-play .ap-challenge-head {
+  display: grid;
+  height: 2rem;
+  grid-template-columns: minmax(0, 1fr) 80px 110px 1fr;
+  align-items: center;
+  gap: 0.5rem;
+  border-bottom: 1px solid var(--ap-border-strong);
+  padding: 0 1rem;
+  font-size: 0.625rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ap-text-muted);
+}
+
+.arena-play .ap-challenge-head span:last-child {
+  text-align: right;
+}
+
+.arena-play .ap-difficulty-pill {
+  display: inline-flex;
+  width: fit-content;
+  align-items: center;
+  border-radius: var(--ap-radius-pill);
+  background: var(--ap-diff-bg, color-mix(in srgb, var(--ap-text-muted) 12%, transparent));
+  padding: 0.15rem 0.5rem;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: capitalize;
+  color: var(--ap-diff-color, var(--ap-text-secondary));
+}
+
 .arena-play .ap-challenge-row {
   display: grid;
-  height: 2.375rem;
+  height: 2.625rem;
   width: 100%;
   grid-template-columns: minmax(0, 1fr) 80px 110px 1fr;
   align-items: center;
@@ -356,25 +411,30 @@ html[data-arena-nav="1"] .lp-app-main {
 
 .arena-play .ap-section-tab {
   display: flex;
-  height: 2.25rem;
-  width: 7rem;
+  height: 2.125rem;
+  min-width: 6.75rem;
   align-items: center;
   justify-content: center;
   gap: 0.25rem;
-  border-radius: 0.25rem 0.25rem 0 0;
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
+  border: 1px solid var(--ap-border);
+  border-bottom: none;
+  border-radius: var(--ap-radius) var(--ap-radius) 0 0;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--ap-accent-on);
+  color: var(--ap-text);
+  background: var(--ap-surface);
 }
 
 .arena-play .ap-section-tab.is-unsolved {
-  background: var(--ap-unsolved-accent);
+  border-color: color-mix(in srgb, var(--ap-unsolved-accent) 42%, var(--ap-border));
+  background: color-mix(in srgb, var(--ap-unsolved-accent) 14%, var(--ap-surface));
 }
 
 .arena-play .ap-section-tab.is-solved {
-  background: var(--ap-accent);
+  border-color: color-mix(in srgb, var(--ap-accent) 38%, var(--ap-border));
+  background: color-mix(in srgb, var(--ap-accent) 10%, var(--ap-surface));
 }
 
 .arena-play .ap-fab {
@@ -455,87 +515,6 @@ html[data-arena-nav="1"] .lp-app-main {
 
 .arena-play .play-activity-scroll::-webkit-scrollbar-thumb {
   background: var(--ap-border-strong);
-}
-
-/* Event nav */
-.arena-event-nav__bar {
-  border-bottom-color: var(--ap-nav-border);
-  background: var(--ap-nav-bg);
-}
-
-.arena-event-nav__title {
-  color: var(--ap-nav-text);
-}
-
-.arena-event-nav__tab {
-  color: var(--ap-nav-muted);
-}
-
-.arena-event-nav__tab:hover {
-  color: var(--ap-nav-hover);
-}
-
-.arena-event-nav__tab.is-active {
-  color: var(--ap-nav-text);
-}
-
-.arena-event-nav__tab.is-active::after {
-  background: var(--ap-accent);
-}
-
-.arena-event-nav__icon-btn {
-  color: var(--ap-nav-hover);
-}
-
-.arena-event-nav__icon-btn:hover {
-  background: var(--ap-surface-elevated);
-  color: var(--ap-nav-text);
-}
-
-html[data-arena-nav="1"] .lp-app-main {
-  background: var(--ap-bg);
-}
-
-/* Countdown (arena event nav) */
-.arena-event-nav .ap-countdown {
-  display: inline-flex;
-  max-width: 100%;
-  flex-wrap: wrap;
-  align-items: center;
-  border-radius: var(--ap-radius-pill);
-  border: 1px solid var(--ap-border-input);
-  padding: 0.5rem 1rem 0.5rem 1.25rem;
-  font-size: 0.8125rem;
-  color: var(--ap-text-secondary);
-}
-
-.arena-event-nav .ap-countdown--ended {
-  padding-inline: 1.25rem;
-  color: var(--ap-text-muted);
-}
-
-.arena-event-nav .ap-countdown--compact {
-  padding: 0.375rem 0.75rem;
-}
-
-.arena-event-nav .ap-countdown__label {
-  color: var(--ap-text-muted);
-}
-
-.arena-event-nav .ap-countdown__value {
-  color: var(--ap-text);
-}
-
-.arena-event-nav .ap-countdown__value.is-urgent,
-.arena-event-nav .ap-countdown--compact.is-urgent {
-  color: #ff5a5f;
-}
-
-.arena-event-nav .ap-countdown__divider {
-  height: 1rem;
-  width: 1px;
-  flex-shrink: 0;
-  background: var(--ap-border-input);
 }
 
 .arena-play .ap-skel {

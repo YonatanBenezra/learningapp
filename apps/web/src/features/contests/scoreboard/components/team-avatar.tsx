@@ -31,7 +31,7 @@ export function TeamAvatar({ name, avatarUrl, size = 24, className }: TeamAvatar
   return (
     <span
       className={cn(
-        "inline-flex shrink-0 items-center justify-center rounded-full font-semibold text-[#0F1520]",
+        "inline-flex shrink-0 items-center justify-center rounded-full font-semibold text-[var(--ap-bg)]",
         className,
       )}
       style={{
