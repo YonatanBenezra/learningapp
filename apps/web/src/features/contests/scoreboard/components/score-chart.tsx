@@ -55,12 +55,12 @@ function ChartTooltip({
   const point = op?.series.find((p) => p.time === row.time);
   const timeLabel = point?.label?.replace("\n", " ") ?? "";
   return (
-    <div className="rounded-lg border border-[#2A3446] bg-[#0F1520] px-3 py-2 shadow-lg">
-      <p className="text-[11px] text-[#6B7891]">{timeLabel}</p>
+    <div className="lp-sb-tooltip shadow-lg">
+      <p className="text-[11px] text-[var(--ap-text-muted)]">{timeLabel}</p>
       <div className="mt-1 flex items-center gap-2">
         <span className="size-2 rounded-full" style={{ backgroundColor: op?.color }} aria-hidden />
-        <span className="text-[13px] text-white">{op?.name}</span>
-        <span className="font-mono text-[13px] tabular-nums text-white/80">
+        <span className="text-[13px] text-[var(--ap-text)]">{op?.name}</span>
+        <span className="font-mono text-[13px] tabular-nums text-[var(--ap-text-secondary)]">
           {row.points.toLocaleString()} pts
         </span>
       </div>
@@ -144,25 +144,21 @@ export function ScoreChart({
   }
 
   return (
-    <section className="border-b border-[#232C3D] bg-[#151C2B] py-8">
-      <div className="lp-sb-container">
-        <div className="flex flex-wrap items-center justify-between gap-4">
-          <h2 className="text-[18px] font-semibold text-white">Top 10 Operators</h2>
+    <section className="lp-sb-panel lp-sb-panel--chart h-full" aria-labelledby="lp-sb-chart-title">
+      <div className="flex flex-wrap items-start justify-between gap-4">
+        <div>
+          <h2 id="lp-sb-chart-title" className="lp-sb-panel__title">
+            Score race
+          </h2>
+          <p className="lp-sb-panel__hint">Top 10 operators over time</p>
+        </div>
           <div className="flex flex-wrap items-center gap-3">
-            <div
-              className="inline-flex rounded-md bg-[#0F1520] p-0.5"
-              role="group"
-              aria-label="Chart time range"
-            >
+            <div className="lp-sb-segment" role="group" aria-label="Chart time range">
               {RANGES.map((r) => (
                 <button
                   key={r.id}
                   type="button"
-                  className={`rounded px-3 py-1.5 text-[13px] font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF4D4D] ${
-                    range === r.id
-                      ? "bg-[#232C3D] text-[#FF4D4D]"
-                      : "text-[#A4B1CD] hover:text-white"
-                  }`}
+                  className={`lp-sb-segment__btn ${range === r.id ? "is-active" : ""}`}
                   onClick={() => setRange(r.id)}
                   aria-pressed={range === r.id}
                 >
@@ -174,7 +170,7 @@ export function ScoreChart({
               <button
                 type="button"
                 disabled={!canPrev}
-                className="inline-flex size-8 items-center justify-center rounded-full border border-[#2A3446] text-[#A4B1CD] transition-colors hover:border-[#FF4D4D] hover:text-white disabled:opacity-40"
+                className="lp-sb-icon-btn"
                 aria-label="Previous operators"
                 onClick={() => setWindowStart((s) => Math.max(1, s - 10))}
               >
@@ -183,7 +179,7 @@ export function ScoreChart({
               <button
                 type="button"
                 disabled={!canNext}
-                className="inline-flex size-8 items-center justify-center rounded-full border border-[#2A3446] text-[#A4B1CD] transition-colors hover:border-[#FF4D4D] hover:text-white disabled:opacity-40"
+                className="lp-sb-icon-btn"
                 aria-label="Next operators"
                 onClick={() => setWindowStart((s) => s + 10)}
               >
@@ -191,11 +187,11 @@ export function ScoreChart({
               </button>
             </div>
           </div>
-        </div>
+      </div>
 
-        <div className="mt-4 h-px w-full bg-[#232C3D]" role="presentation" />
+      <div className="lp-sb-divider mt-4" role="presentation" />
 
-        <div className="mt-4 h-[220px] md:h-[300px]" role="img" aria-label="Operator score progression chart">
+      <div className="mt-4 h-[220px] md:h-[300px]" role="img" aria-label="Operator score progression chart">
           <ResponsiveContainer width="100%" height="100%">
             <LineChart margin={{ top: 8, right: 12, left: 4, bottom: 4 }}>
               <defs>
@@ -207,7 +203,7 @@ export function ScoreChart({
                   </feMerge>
                 </filter>
               </defs>
-              <CartesianGrid vertical={false} stroke="#232C3D" />
+              <CartesianGrid vertical={false} stroke="var(--ap-border-strong)" />
               <XAxis
                 type="number"
                 dataKey="time"
@@ -223,7 +219,7 @@ export function ScoreChart({
                   }
                   return "";
                 }}
-                tick={{ fill: "#6B7891", fontSize: 11 }}
+                tick={{ fill: "var(--ap-text-muted)", fontSize: 11 }}
                 axisLine={false}
                 tickLine={false}
                 interval={0}
@@ -233,7 +229,7 @@ export function ScoreChart({
                 domain={[0, yMax]}
                 ticks={yTicks}
                 tickFormatter={formatPointsK}
-                tick={{ fill: "#6B7891", fontSize: 11 }}
+                tick={{ fill: "var(--ap-text-muted)", fontSize: 11 }}
                 axisLine={false}
                 tickLine={false}
                 width={40}
@@ -264,7 +260,7 @@ export function ScoreChart({
                     activeDot={{
                       r: 5,
                       fill: team.color,
-                      stroke: "#fff",
+                      stroke: "var(--ap-text)",
                       strokeWidth: 2,
                     }}
                     filter="url(#lp-sb-line-glow)"
@@ -274,16 +270,15 @@ export function ScoreChart({
               })}
             </LineChart>
           </ResponsiveContainer>
-        </div>
-
-        <ChartLegend
-          operators={chartSeries}
-          hidden={hidden}
-          highlightId={highlightId}
-          onToggle={toggleSeries}
-          onHighlight={setHighlightId}
-        />
       </div>
+
+      <ChartLegend
+        operators={chartSeries}
+        hidden={hidden}
+        highlightId={highlightId}
+        onToggle={toggleSeries}
+        onHighlight={setHighlightId}
+      />
     </section>
   );
 }

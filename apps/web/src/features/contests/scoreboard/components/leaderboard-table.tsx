@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { ScoreboardEntry } from "../types";
+import { cn } from "@/lib/utils";
 import { LeaderboardRow } from "./leaderboard-row";
 
 type LeaderboardTableProps = {
@@ -12,6 +13,10 @@ type LeaderboardTableProps = {
   showCountry?: boolean;
 };
 
+const GRID_WITH_COUNTRY =
+  "grid-cols-[56px_1fr_100px_88px] md:grid-cols-[80px_1fr_180px_160px_140px]";
+const GRID_DEFAULT = "grid-cols-[56px_1fr_88px_72px] md:grid-cols-[80px_1fr_160px_140px]";
+
 export function LeaderboardTable({
   rows,
   hasMore,
@@ -21,6 +26,7 @@ export function LeaderboardTable({
 }: LeaderboardTableProps) {
   const [useInfinite, setUseInfinite] = useState(false);
   const sentinelRef = useRef<HTMLDivElement | null>(null);
+  const grid = showCountry ? GRID_WITH_COUNTRY : GRID_DEFAULT;
 
   const load = useCallback(() => {
     if (!loadingMore && hasMore) {
@@ -49,17 +55,10 @@ export function LeaderboardTable({
   }, [load, useInfinite]);
 
   return (
-    <section className="lp-sb-container mt-6 pb-24" aria-label="Leaderboard">
-      <div className="overflow-x-auto">
+    <section className="lp-sb-container pb-24" aria-label="Leaderboard">
+      <div className="lp-sb-table-shell overflow-x-auto">
         <div className="min-w-[520px]" role="table" aria-rowcount={rows.length}>
-          <div
-            className={`sticky top-[64px] z-10 grid border-b border-[#232C3D] bg-[#0F1520] py-3 text-[11px] font-medium uppercase tracking-wider text-[#A4B1CD] ${
-              showCountry
-                ? "grid-cols-[56px_1fr_100px_88px] md:grid-cols-[80px_1fr_180px_160px_140px]"
-                : "grid-cols-[56px_1fr_88px_72px] md:grid-cols-[80px_1fr_160px_140px]"
-            }`}
-            role="row"
-          >
+          <div className={cn("lp-sb-table-head", grid)} role="row">
             <div className="text-center" role="columnheader">
               Rank
             </div>
@@ -74,7 +73,13 @@ export function LeaderboardTable({
           </div>
 
           {rows.map((entry) => (
-            <LeaderboardRow key={`${entry.rank}-${entry.id}`} entry={entry} mobile showCountry={showCountry} />
+            <LeaderboardRow
+              key={`${entry.rank}-${entry.id}`}
+              entry={entry}
+              mobile
+              showCountry={showCountry}
+              gridClass={grid}
+            />
           ))}
         </div>
       </div>
@@ -91,7 +96,7 @@ export function LeaderboardTable({
                 load();
                 setUseInfinite(true);
               }}
-              className="rounded-md border border-[#2A3446] px-5 py-2.5 text-[14px] font-medium text-[#A4B1CD] transition-colors hover:border-[#FF4D4D] hover:text-white disabled:opacity-50"
+              className="lp-sb-btn-ghost px-5"
             >
               {loadingMore ? "Loading…" : "Load more"}
             </button>

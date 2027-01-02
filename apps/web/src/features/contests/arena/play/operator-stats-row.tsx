@@ -1,6 +1,5 @@
 "use client";
 
-import { authUserInitials, useAuthSession } from "@/features/auth/use-auth-session";
 import type { PlayEntryHud } from "@/features/contests/arena/lib/play-types";
 import { cn } from "@/lib/utils";
 
@@ -48,23 +47,11 @@ function StatCard({
 }
 
 export function OperatorStatsRow({ hud }: { hud: PlayEntryHud }) {
-  const { user, signedIn } = useAuthSession();
-  const name = user?.displayName?.trim() || user?.email?.split("@")[0] || "Operator";
-  const initials = signedIn && user ? authUserInitials(user) : "LP";
   const scenarioPct =
     hud.totalFlags > 0 ? Math.round((hud.flags / hud.totalFlags) * 100) : 0;
 
   return (
-    <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-[1.6fr_1fr_1fr_1fr_1fr]">
-      <div className="ap-operator-strip col-span-2 sm:col-span-3 xl:col-span-1">
-        <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-[var(--ap-surface-elevated)] text-sm font-bold text-[var(--ap-text)] ring-1 ring-[var(--ap-border)]">
-          {initials}
-        </span>
-        <div className="min-w-0">
-          <p className="ap-operator-strip__name">{name}</p>
-          <p className="ap-operator-strip__meta">Solo operator</p>
-        </div>
-      </div>
+    <div className="ap-stats-row grid grid-cols-2 gap-2.5 sm:grid-cols-4 sm:gap-3">
       <StatCard label="Rank" monoMuted>
         {ordinalRank(hud.rank)}
         {hud.rankDelta !== 0 && hud.rank != null ? (
@@ -75,11 +62,11 @@ export function OperatorStatsRow({ hud }: { hud: PlayEntryHud }) {
         ) : null}
       </StatCard>
       <StatCard label="Points">{hud.points.toLocaleString()}</StatCard>
-      <StatCard label="Scenarios" progress={scenarioPct}>
+      <StatCard label="Captures" progress={scenarioPct}>
         {hud.flags}/{hud.totalFlags}
       </StatCard>
-      <StatCard label="Flags" progress={scenarioPct}>
-        {hud.flags}/{hud.totalFlags}
+      <StatCard label="Completion" progress={scenarioPct}>
+        {scenarioPct}%
       </StatCard>
     </div>
   );

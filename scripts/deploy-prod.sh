@@ -5,6 +5,11 @@ set -euo pipefail
 APP_DIR="${APP_DIR:-$HOME/learningapp}"
 cd "$APP_DIR"
 
+if [[ -f apps/api/.env ]] && grep -q 'young-morning' apps/api/.env 2>/dev/null; then
+  echo "ERROR: apps/api/.env still points at DEV Neon (young-morning). Use prod ep-billowing-hill — see docs/operations/neon-dev-prod-databases.md" >&2
+  exit 1
+fi
+
 npm ci
 npm run prisma:generate -w @ai-warss/api
 npm run prisma:migrate:deploy -w @ai-warss/api

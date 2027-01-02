@@ -16,13 +16,13 @@ export function Flag({ country, size = 18, className }: FlagProps) {
     return (
       <span
         className={cn(
-          "inline-flex shrink-0 items-center justify-center rounded-full border border-[#FF4D4D]/30 bg-[#FF4D4D]/10",
+          "inline-flex shrink-0 items-center justify-center rounded-full border border-[color-mix(in_srgb,var(--ap-accent)_30%,transparent)] bg-[color-mix(in_srgb,var(--ap-accent)_10%,transparent)]",
           className,
         )}
         style={{ width: size, height: size }}
         title="Worldwide"
       >
-        <Box className="size-[55%] text-[#FF4D4D]" strokeWidth={2.25} aria-hidden />
+        <Box className="size-[55%] text-[var(--ap-accent)]" strokeWidth={2.25} aria-hidden />
       </span>
     );
   }

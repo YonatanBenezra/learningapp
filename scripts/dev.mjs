@@ -65,9 +65,11 @@ function shutdown(code = 0) {
 console.log(`
 \x1b[1mAI Warss local stack\x1b[0m
   • API     http://localhost:3001
-  • Web     http://localhost:3000
+  • Web     http://localhost:3000  → proxies /backend to API (see apps/web/.env.local)
   • Worker  required for grading (submits stay queued without it)
   • Agents  need: docker compose up -d sandbox-gateway
+  • Content after editing apps/api/content/* run: npm run content:ingest
+    (production deploy runs content:sync + seed-core-15 automatically)
 `);
 
 start("api", "npm", ["run", "dev:api"], "\x1b[34m");

@@ -3,13 +3,14 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useLayoutEffect, useMemo, useState } from "react";
-import { BarChart3, Bell, Flag, HelpCircle } from "lucide-react";
+import { BarChart3, Flag } from "lucide-react";
 import { routes } from "@/config/routes";
 import { ctfEventDisplayTitle } from "@/features/contests/arena/lib/ctf-event-title";
 import { contestsApi } from "@/features/contests/contests-api";
 import { globalEventEnded } from "@/features/contests/arena/play/play-contest-phase";
 import { CountdownPill } from "@/features/contests/arena/play/countdown-pill";
 import type { ContestDetail } from "@/types/contest";
+import { ThemeToggle } from "@/features/theme/theme-toggle";
 import { cn } from "@/lib/utils";
 import "./arena-event-nav.css";
 import "./play-htb.css";
@@ -130,16 +131,7 @@ export function ArenaEventNav() {
               compact
               className="md:hidden"
             />
-            <button type="button" className="arena-event-nav__icon-btn" aria-label="Help">
-              <HelpCircle className="size-[18px] stroke-[1.75]" aria-hidden />
-            </button>
-            <button
-              type="button"
-              className="arena-event-nav__icon-btn"
-              aria-label="Notifications"
-            >
-              <Bell className="size-[18px] stroke-[1.75]" aria-hidden />
-            </button>
+            <ThemeToggle variant="topbar" />
           </div>
         </div>
       </div>

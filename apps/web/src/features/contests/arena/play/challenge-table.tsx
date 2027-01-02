@@ -2,7 +2,7 @@
 
 import { Check, ChevronDown, Frown, Search } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { useMemo, useState } from "react";
+import { useMemo, useState, type CSSProperties } from "react";
 import { ARENA_CATEGORIES } from "@/features/contests/arena/lib/categories";
 import { HTB_DIFFICULTY } from "@/features/contests/arena/play/htb-tokens";
 import type { PlayBoardChallenge } from "@/features/contests/arena/lib/play-types";
@@ -12,6 +12,24 @@ import type { PlayFilterState } from "./FilterSidebar";
 
 function difficultyLabel(d: string) {
   return d.toLowerCase();
+}
+
+function DifficultyPill({ difficulty }: { difficulty: string }) {
+  const key = difficulty.charAt(0).toUpperCase() + difficulty.slice(1).toLowerCase();
+  const tone = HTB_DIFFICULTY[key as keyof typeof HTB_DIFFICULTY] ?? HTB_DIFFICULTY.Medium;
+  return (
+    <span
+      className="ap-difficulty-pill"
+      style={
+        {
+          "--ap-diff-color": tone.color,
+          "--ap-diff-bg": tone.bg,
+        } as CSSProperties
+      }
+    >
+      {difficultyLabel(difficulty)}
+    </span>
+  );
 }
 
 function ChallengeRow({
@@ -24,8 +42,6 @@ function ChallengeRow({
   onSelect: () => void;
 }) {
   const solved = challenge.variant === "solved";
-  const tone = HTB_DIFFICULTY[challenge.difficulty as keyof typeof HTB_DIFFICULTY];
-
   return (
     <button
       type="button"
@@ -54,12 +70,7 @@ function ChallengeRow({
       >
         {challenge.currentPoints}
       </span>
-      <span
-        className="text-sm lowercase"
-        style={{ color: tone?.color ?? "var(--ap-text-secondary)" }}
-      >
-        {difficultyLabel(challenge.difficulty)}
-      </span>
+      <DifficultyPill difficulty={challenge.difficulty} />
       <span className="ap-challenge-row__status">
         {solved ? "Captured" : challenge.variant === "attempted" ? "In progress" : "Not started"}
       </span>
@@ -112,11 +123,19 @@ function TableSection({
             transition={{ duration: reduce ? 0 : 0.22 }}
             className="ap-section-panel"
           >
+            {challenges.length > 0 ? (
+              <div className="ap-challenge-head" aria-hidden>
+                <span>Challenge</span>
+                <span>Pts</span>
+                <span>Level</span>
+                <span>Status</span>
+              </div>
+            ) : null}
             {challenges.length === 0 && kind === "solved" ? (
               <div className="ap-empty-state flex h-[180px] flex-col items-center justify-center gap-2 text-center">
                 <Frown className="size-6" aria-hidden />
                 <p className="text-sm">No challenges solved yet.</p>
-                <p className="text-sm">Start hacking!</p>
+                <p className="text-sm">Open a scenario from the list above.</p>
               </div>
             ) : null}
             {challenges.map((ch) => (
@@ -157,7 +176,7 @@ export function ChallengeBoardTable({
       : `${filtered.length} ${ARENA_CATEGORIES[filters.category].name} challenges`.toUpperCase();
 
   return (
-    <div className="min-w-0">
+    <div className="min-w-0 lg:mt-1">
       <label className="ap-search">
         <Search
           className="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2"

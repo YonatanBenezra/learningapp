@@ -1,5 +1,7 @@
 # Deploy AI Warss to the GCP Compute Engine VM (PM2 + nginx on the server).
 # Server keeps apps/api/.env — this job never overwrites secrets.
+# Prod Postgres must be Neon ep-billowing-hill-br8fimtw (see docs/operations/neon-dev-prod-databases.md).
+# Local dev uses ep-young-morning-b3tamrly — do not point the VM at the dev project.
 #
 # GitHub repo → Settings → Secrets and variables → Actions:
 #   GCP_DEPLOY_HOST     e.g. 34.165.94.58
